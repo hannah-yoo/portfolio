@@ -78,6 +78,7 @@ const fieldAliases = {
   images: ["images", "photos", "photo gallery", "detail images", "gallery", "attachments", "상세 이미지", "이미지", "사진"],
   category: ["category", "type", "tag", "tags", "분류", "카테고리"],
   tags: ["tags", "subcategories", "work types", "disciplines", "labels"],
+  tagsKo: ["tags ko", "tags korean", "korean tags", "태그 한국어"],
   medium: ["medium", "mediums", "design disciplines", "매체"],
   mediumKo: ["medium ko", "medium korean", "korean medium", "매체 한국어"],
   featured: ["featured", "highlight", "대표", "추천"],
@@ -367,6 +368,10 @@ const normalizeRecord = async ({ id, fields }) => {
     externalUrl: asText(findField(fields, fieldAliases.externalUrl)),
     images,
     tags: asText(findField(fields, fieldAliases.tags))
+      .split(",")
+      .map((tag) => tag.trim())
+      .filter(Boolean),
+    tagsKo: asText(findField(fields, fieldAliases.tagsKo))
       .split(",")
       .map((tag) => tag.trim())
       .filter(Boolean),

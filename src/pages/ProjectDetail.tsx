@@ -219,6 +219,18 @@ const ProjectDetail = () => {
                     </span>
                   </h2>
                 )}
+                {!!project.tags?.length && (
+                  <ul className="portfolio-project-tags" aria-label="Project tags">
+                    {project.tags.map((tag, index) => (
+                      <li className="portfolio-project-tag" key={`${tag}-${index}`}>
+                        <span>{tag}</span>
+                        {project.tagsKo?.[index] && (
+                          <span lang="ko">{project.tagsKo[index]}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </FadeIn>
             </div>
           </div>

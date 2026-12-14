@@ -78,6 +78,7 @@ export interface Project {
   /** Which work section this project belongs to */
   category: ProjectCategory;
   tags?: string[];
+  tagsKo?: string[];
   medium?: string[];
   mediumKo?: string[];
 }
