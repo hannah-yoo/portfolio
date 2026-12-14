@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { useEffect } from "react";
 import { AnimatePresence } from "framer-motion";
+import { ThemeProvider } from "next-themes";
 import { SkipToContent } from "@/components/accessibility/SkipToContent";
 import { PortfolioHeader } from "@/components/navigation/PortfolioChrome";
 import Index from "./pages/Index";
@@ -79,14 +80,16 @@ const routerBasename = rawBase.endsWith("/") && rawBase.length > 1 ? rawBase.sli
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter basename={routerBasename === "/" ? undefined : routerBasename}>
-        <SkipToContent />
-        <AnimatedRoutes />
-      </BrowserRouter>
-    </TooltipProvider>
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter basename={routerBasename === "/" ? undefined : routerBasename}>
+          <SkipToContent />
+          <AnimatedRoutes />
+        </BrowserRouter>
+      </TooltipProvider>
+    </ThemeProvider>
   </QueryClientProvider>
 );
 

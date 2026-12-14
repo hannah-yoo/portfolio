@@ -6,6 +6,8 @@ import { PageTransition } from "@/components/animations/PageTransition";
 import { PortfolioFooter } from "@/components/navigation/PortfolioChrome";
 import { getCv, loadCv, CvContent } from "@/data/cv";
 import { designer } from "@/data/designer";
+import { useTheme } from "next-themes";
+import { Moon, Sun } from "lucide-react";
 
 interface HyParticle {
   id: number;
@@ -22,6 +24,7 @@ const Index = () => {
   const particleId = useRef(0);
   const lastPointer = useRef<{ x: number; y: number } | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const { resolvedTheme, setTheme } = useTheme();
 
   useEffect(() => {
     let active = true;
@@ -91,7 +94,19 @@ const Index = () => {
             <p className="portfolio-lede">{cvContent.intro || designer.bio}</p>
             {cvContent.introKo && <p className="portfolio-lede bilingual-secondary" lang="ko">{cvContent.introKo}</p>}
             {cvContent.postscript && <p className="portfolio-postscript">{cvContent.postscript}</p>}
-            {cvContent.postscriptKo && <p className="portfolio-postscript" lang="ko">{cvContent.postscriptKo}</p>}
+            <div className="about-built-by">
+              {cvContent.postscriptKo && <p className="portfolio-postscript" lang="ko">{cvContent.postscriptKo}</p>}
+              <button
+                type="button"
+                className="theme-toggle"
+                onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+                aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+                aria-pressed={resolvedTheme === "dark"}
+              >
+                {resolvedTheme === "dark" ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+                <span>{resolvedTheme === "dark" ? "Light" : "Dark"}</span>
+              </button>
+            </div>
           </section>
 
           <section className="about-cv" aria-labelledby="cv-heading">

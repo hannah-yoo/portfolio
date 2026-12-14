@@ -24,53 +24,62 @@ const WorkCard = ({ project, index }: { project: Project; index: number }) => {
   return (
     <motion.div
       className="work-card-shell"
-      initial={prefersReducedMotion ? false : { opacity: 0, x: index % 2 === 0 ? "-100vw" : "100vw" }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      layout={!prefersReducedMotion}
+      initial={prefersReducedMotion ? false : "hidden"}
+      whileInView={prefersReducedMotion ? undefined : "visible"}
+      variants={prefersReducedMotion ? undefined : { hidden: {}, visible: {} }}
       exit={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.65, delay: (index % 4) * 0.07, ease: [0.22, 0.61, 0.36, 1] }}
     >
-      <Link className="work-card group" to={`/projects/${project.slug}`}>
-        {(websiteUrl || project.heroImage) && (
-          <div className="work-image" style={{ aspectRatio: imageAspectRatio }}>
-            {websiteUrl ? (
-              <iframe
-                className="work-site-thumbnail"
-                src={websiteUrl}
-                title={`${project.title} website thumbnail`}
-                loading="lazy"
-                tabIndex={-1}
-                aria-hidden="true"
-                referrerPolicy="no-referrer"
-                sandbox="allow-forms allow-popups allow-scripts allow-same-origin"
-              />
-            ) : (
-              <ProjectImageFrame
-                src={resolveAssetUrl(project.heroImage)}
-                alt={project.title}
-                onDimensionsLoad={({ width, height }) => {
-                  if (width > 0 && height > 0) setImageAspectRatio(width / height);
-                }}
-              />
-            )}
+      <motion.div
+        variants={prefersReducedMotion ? undefined : {
+          hidden: { opacity: 0, x: index % 2 === 0 ? "-100vw" : "100vw" },
+          visible: { opacity: 1, x: 0 },
+        }}
+        transition={{ duration: 0.65, delay: (index % 4) * 0.07, ease: [0.22, 0.61, 0.36, 1] }}
+      >
+        <Link className="work-card group" to={`/projects/${project.slug}`}>
+          {(websiteUrl || project.heroImage) && (
+            <div className="work-image" style={{ aspectRatio: imageAspectRatio }}>
+              {websiteUrl ? (
+                <iframe
+                  className="work-site-thumbnail"
+                  src={websiteUrl}
+                  title={`${project.title} website thumbnail`}
+                  loading="lazy"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  referrerPolicy="no-referrer"
+                  sandbox="allow-forms allow-popups allow-scripts allow-same-origin"
+                />
+              ) : (
+                <ProjectImageFrame
+                  src={resolveAssetUrl(project.heroImage)}
+                  alt={project.title}
+                  onDimensionsLoad={({ width, height }) => {
+                    if (width > 0 && height > 0) setImageAspectRatio(width / height);
+                  }}
+                />
+              )}
+            </div>
+          )}
+          <div className="work-card-caption">
+            <div>
+              <h2 className="project-bilingual-line">
+                <span>{project.title}</span>
+                {project.titleKo && <span className="project-inline-ko" lang="ko">{project.titleKo}</span>}
+              </h2>
+              {(project.subtitle || project.subtitleKo) && (
+                <p className="project-bilingual-line">
+                  {project.subtitle && <span>{project.subtitle}</span>}
+                  {project.subtitleKo && <span className="project-inline-ko" lang="ko">{project.subtitleKo}</span>}
+                </p>
+              )}
+            </div>
+            <span>{project.year}</span>
           </div>
-        )}
-        <div className="work-card-caption">
-          <div>
-            <h2 className="project-bilingual-line">
-              <span>{project.title}</span>
-              {project.titleKo && <span className="project-inline-ko" lang="ko">{project.titleKo}</span>}
-            </h2>
-            {(project.subtitle || project.subtitleKo) && (
-              <p className="project-bilingual-line">
-                {project.subtitle && <span>{project.subtitle}</span>}
-                {project.subtitleKo && <span className="project-inline-ko" lang="ko">{project.subtitleKo}</span>}
-              </p>
-            )}
-          </div>
-          <span>{project.year}</span>
-        </div>
-      </Link>
+        </Link>
+      </motion.div>
     </motion.div>
   );
 };
