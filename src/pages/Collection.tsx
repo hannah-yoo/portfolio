@@ -24,8 +24,7 @@ const WorkCard = ({ project, index }: { project: Project; index: number }) => {
   return (
     <motion.div
       className="work-card-shell"
-      layout={!prefersReducedMotion}
-      initial={prefersReducedMotion ? false : { opacity: 0, x: index % 2 === 0 ? -42 : 42, y: 8 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, x: index % 2 === 0 ? "-100vw" : "100vw" }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       exit={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
       viewport={{ once: true, amount: 0.15 }}

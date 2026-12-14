@@ -7,7 +7,7 @@ const navigation = [
   { label: "About", to: "/" },
   { label: "Design", to: "/design" },
   { label: "Fine Arts", to: "/fine-arts" },
-  { label: "Photography & Video", to: "/photography-video" },
+  { label: "Photography & Video", to: "/photography-video", disabled: true },
 ];
 
 export const PortfolioHeader = () => {
@@ -61,8 +61,16 @@ export const PortfolioHeader = () => {
       <div ref={rulerRef} className="portfolio-ruler" aria-hidden="true" />
       <nav ref={navRef} className="portfolio-nav" aria-label="Primary navigation">
         <LayoutGroup id="portfolio-navigation">
-          {navigation.map(({ label, to }) => {
+          {navigation.map(({ label, to, disabled }) => {
             const isActive = activePath === to;
+
+            if (disabled) {
+              return (
+                <span key={to} className="portfolio-nav-link portfolio-nav-link-disabled" aria-disabled="true">
+                  <span className="portfolio-nav-label">{label}</span>
+                </span>
+              );
+            }
 
             return (
               <Link
