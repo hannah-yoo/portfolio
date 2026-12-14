@@ -729,7 +729,7 @@ All colors MUST be HSL.
 .collection-heading-copy {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  align-items: stretch;
+  align-items: baseline;
   column-gap: clamp(18px, 2.25vw, 33px);
 }
 
@@ -744,11 +744,15 @@ All colors MUST be HSL.
   line-height: 1.05;
 }
 
+.collection-heading-copy .project-title-bilingual .bilingual-inline > .project-inline-ko {
+  position: static;
+  top: auto;
+}
+
 .collection-heading-copy .collection-description {
   display: grid;
   grid-template-rows: auto auto;
   align-content: end;
-  align-self: stretch;
   grid-column: 2;
   grid-row: 1;
   max-width: 600px;
@@ -1443,6 +1447,7 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   .collection-heading-copy {
     grid-template-columns: 1fr;
     row-gap: 6px;
+    align-items: start;
   }
 
   .collection-heading-copy .portfolio-title,
@@ -1523,6 +1528,7 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   .collection-heading-copy {
     grid-template-columns: 1fr;
     gap: 6px;
+    align-items: start;
   }
 
   .collection-heading-copy .collection-description {
