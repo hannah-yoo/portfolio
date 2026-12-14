@@ -356,15 +356,6 @@ body[data-surface="photography-video"] * {
   color: #111;
 }
 
-.portfolio-nav-link-disabled {
-  color: #b8b8b8;
-  cursor: not-allowed;
-}
-
-.portfolio-nav-link-disabled:hover {
-  color: #b8b8b8;
-}
-
 .portfolio-nav-indicator {
   position: absolute;
   z-index: -1;
