@@ -75,4 +75,50 @@ export const getNextProject = (currentSlug: string): Project | null => {
   return projects[currentIndex + 1];
 };
 
+const normalizeProjectTitle = (title: string): string =>
+  title
+    .normalize("NFKC")
+    .toLocaleLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+
+const resolveRelatedProjectIds = (value: string | undefined, allProjects: Project[]): Set<string> => {
+  const entries = (value ?? "").split(",").map((entry) => entry.trim());
+  const relatedIds = new Set<string>();
+
+  for (let start = 0; start < entries.length;) {
+    let match: Project | undefined;
+    let matchEnd = start;
+
+    for (let end = entries.length; end > start; end -= 1) {
+      const title = normalizeProjectTitle(entries.slice(start, end).join(", "));
+      match = allProjects.find((project) => normalizeProjectTitle(project.title) === title);
+      if (match) {
+        matchEnd = end;
+        break;
+      }
+    }
+
+    if (match) {
+      relatedIds.add(match.id);
+      start = matchEnd;
+    } else {
+      start += 1;
+    }
+  }
+
+  return relatedIds;
+};
+
+export const getRelatedProjects = (project: Project, allProjects: Project[] = projects): Project[] => {
+  const relatedIds = resolveRelatedProjectIds(project.relatedWork, allProjects);
+
+  return allProjects.filter((candidate) => {
+    if (candidate.id === project.id) return false;
+    return relatedIds.has(candidate.id) || resolveRelatedProjectIds(candidate.relatedWork, allProjects).has(project.id);
+  });
+};
+
 export const getCollections = () => airtableCollections;

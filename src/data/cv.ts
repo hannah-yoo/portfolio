@@ -21,14 +21,24 @@ export type CvContent = {
 
 const fallbackCv: CvContent = {
   intro: "Hannah Yoo is an artist and designer working across visual identity, digital experiences, illustration, and painting. Her practice moves between precise systems and intuitive image-making, with each project shaped by close observation and clear visual language.",
-  introKo: "",
+  introKo: "한나 유는 시각 아이덴티티, 디지털 경험, 일러스트레이션, 회화를 넘나들며 작업하는 아티스트이자 디자이너입니다. 정교한 시스템과 직관적인 이미지 표현을 오가며, 세심한 관찰과 명확한 시각 언어로 각 프로젝트를 만들어갑니다.",
   entries: [],
 };
 
-let cv: CvContent = cvData && typeof cvData === "object" ? (cvData as CvContent) : fallbackCv;
+const getCvContent = (): CvContent => {
+  if (!cvData || typeof cvData !== "object") return fallbackCv;
+  const content = cvData as CvContent;
+  return {
+    ...fallbackCv,
+    ...content,
+    introKo: content.introKo || fallbackCv.introKo,
+  };
+};
+
+let cv = getCvContent();
 
 export const loadCv = async (): Promise<CvContent> => {
-  cv = cvData && typeof cvData === "object" ? (cvData as CvContent) : fallbackCv;
+  cv = getCvContent();
   return cv;
 };
 

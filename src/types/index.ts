@@ -64,6 +64,9 @@ export interface Project {
   roleKo?: string;
   team: string;
   teamKo?: string;
+  personalWork?: string;
+  personalWorkKo?: string;
+  relatedWork?: string;
   timeline: string;
   timelineKo?: string;
   heroImage: string;

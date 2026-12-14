@@ -9,6 +9,7 @@ import { Project } from "@/types";
 import { resolveAssetUrl } from "@/lib/utils";
 import { getCollections } from "@/data/projects";
 import { getProjectWebsiteUrl } from "@/lib/projectWebsite";
+import { bilingualLayoutClass } from "@/lib/bilingual";
 
 type CollectionKind = "design" | "fine-arts" | "photography-video";
 
@@ -33,10 +34,10 @@ const WorkCard = ({ project, index }: { project: Project; index: number }) => {
     >
       <motion.div
         variants={prefersReducedMotion ? undefined : {
-          hidden: { opacity: 0, x: index % 2 === 0 ? "-100vw" : "100vw" },
-          visible: { opacity: 1, x: 0 },
+          hidden: { opacity: 0, y: 32 },
+          visible: { opacity: 1, y: 0 },
         }}
-        transition={{ duration: 0.65, delay: (index % 4) * 0.07, ease: [0.22, 0.61, 0.36, 1] }}
+        transition={{ duration: 0.65, delay: (index % 4) * 0.08, ease: [0.22, 0.61, 0.36, 1] }}
       >
         <Link className="work-card group" to={`/projects/${project.slug}`}>
           {(websiteUrl || project.heroImage) && (
@@ -66,13 +67,17 @@ const WorkCard = ({ project, index }: { project: Project; index: number }) => {
           <div className="work-card-caption">
             <div>
               <h2 className="project-bilingual-line">
-                <span>{project.title}</span>
-                {project.titleKo && <span className="project-inline-ko" lang="ko">{project.titleKo}</span>}
+                <span className={bilingualLayoutClass(project.title, project.titleKo)}>
+                  <span>{project.title}</span>
+                  {project.titleKo && <span className="project-inline-ko" lang="ko">{project.titleKo}</span>}
+                </span>
               </h2>
               {(project.subtitle || project.subtitleKo) && (
                 <p className="project-bilingual-line">
-                  {project.subtitle && <span>{project.subtitle}</span>}
-                  {project.subtitleKo && <span className="project-inline-ko" lang="ko">{project.subtitleKo}</span>}
+                  <span className={bilingualLayoutClass(project.subtitle, project.subtitleKo)}>
+                    {project.subtitle && <span>{project.subtitle}</span>}
+                    {project.subtitleKo && <span className="project-inline-ko" lang="ko">{project.subtitleKo}</span>}
+                  </span>
                 </p>
               )}
             </div>
@@ -110,8 +115,11 @@ const Collection = ({ kind }: CollectionProps) => {
         <main id="main-content" className="portfolio-page">
           <div className="portfolio-page-heading">
             <div className="collection-heading-copy">
-              <h1 className="portfolio-title">
-                {details?.title}
+              <h1 className="portfolio-title project-title-bilingual">
+                <span className={bilingualLayoutClass(details?.title, details?.titleKo)}>
+                  {details?.title}
+                  {details?.titleKo && <span className="project-inline-ko" lang="ko">{details.titleKo}</span>}
+                </span>
               </h1>
               <div className="collection-description">
                 <p className="collection-description-en">{details?.description}</p>
@@ -130,11 +138,15 @@ const Collection = ({ kind }: CollectionProps) => {
             </div>
           ) : (
             <div className="portfolio-empty">
-              <h2>No entries yet</h2>
+              <h2 className="project-bilingual-line">
+                <span>No entries yet</span>
+                <span className="project-inline-ko" lang="ko">아직 등록된 작업이 없습니다</span>
+              </h2>
               <p>
                 Add records to the Airtable <code>collections</code> table and set Category to{" "}
                 <code>{kind}</code>.
               </p>
+              <p lang="ko">Airtable의 <code>collections</code> 테이블에 항목을 추가하고 Category를 설정하세요.</p>
             </div>
           )}
         </main>

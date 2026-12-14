@@ -8,6 +8,7 @@ import { getCv, loadCv, CvContent } from "@/data/cv";
 import { designer } from "@/data/designer";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
+import { bilingualLayoutClass } from "@/lib/bilingual";
 
 interface HyParticle {
   id: number;
@@ -79,10 +80,26 @@ const Index = () => {
                 opacity: 0.9,
                 scale: 1,
                 left: particle.endX,
-                top: particle.endY,
+                top: [
+                  particle.y,
+                  particle.endY - 18,
+                  particle.endY,
+                  particle.endY - 10,
+                  particle.endY,
+                ],
                 rotate: particle.rotation + 90,
               }}
-              transition={{ duration: 1.25, ease: [0.22, 0.61, 0.36, 1] }}
+              transition={{
+                opacity: { duration: 0.18 },
+                scale: { duration: 0.3, ease: "easeOut" },
+                left: { duration: 1.25, ease: "easeOut" },
+                top: {
+                  duration: 1.35,
+                  times: [0, 0.68, 0.82, 0.92, 1],
+                  ease: ["easeIn", "easeOut", "easeOut", "easeIn"],
+                },
+                rotate: { duration: 1.25, ease: "easeOut" },
+              }}
             >
               HY
             </motion.span>
@@ -92,10 +109,11 @@ const Index = () => {
           <section className="about-intro">
             <h1 className="portfolio-title">{designer.name}</h1>
             <p className="portfolio-lede">{cvContent.intro || designer.bio}</p>
-            {cvContent.introKo && <p className="portfolio-lede bilingual-secondary" lang="ko">{cvContent.introKo}</p>}
+            {cvContent.introKo && (
+              <p className="portfolio-lede bilingual-secondary" lang="ko">{cvContent.introKo}</p>
+            )}
             {cvContent.postscript && <p className="portfolio-postscript">{cvContent.postscript}</p>}
             <div className="about-built-by">
-              {cvContent.postscriptKo && <p className="portfolio-postscript" lang="ko">{cvContent.postscriptKo}</p>}
               <button
                 type="button"
                 className="theme-toggle"
@@ -111,7 +129,9 @@ const Index = () => {
 
           <section className="about-cv" aria-labelledby="cv-heading">
             <div className="about-section-heading">
-              <h2 id="cv-heading">CV</h2>
+              <h2 id="cv-heading">
+                CV
+              </h2>
             </div>
             {cvContent.entries.length > 0 ? (
               <ul className="about-cv-list">
@@ -119,20 +139,26 @@ const Index = () => {
                   <li key={entry.id}>
                     <span className="about-cv-year">{entry.year}</span>
                     <div>
-                      <h3>{entry.title}</h3>
-                      {entry.titleKo && <p lang="ko">{entry.titleKo}</p>}
-                      <p>{entry.organization}</p>
-                      {entry.organizationKo && <p lang="ko">{entry.organizationKo}</p>}
-                      {entry.description && <p className="about-cv-description">{entry.description}</p>}
-                      {entry.descriptionKo && <p className="about-cv-description" lang="ko">{entry.descriptionKo}</p>}
+                      <h3 className={bilingualLayoutClass(entry.title, entry.titleKo)}>
+                        <span>{entry.title}</span>
+                        {entry.titleKo && <span lang="ko" className="project-inline-ko">{entry.titleKo}</span>}
+                      </h3>
+                      <p className={bilingualLayoutClass(entry.organization, entry.organizationKo)}>
+                        <span>{entry.organization}</span>
+                        {entry.organizationKo && <span lang="ko" className="project-inline-ko">{entry.organizationKo}</span>}
+                      </p>
+                      {(entry.description || entry.descriptionKo) && (
+                        <p className={`about-cv-description ${bilingualLayoutClass(entry.description, entry.descriptionKo)}`}>
+                          {entry.description && <span>{entry.description}</span>}
+                          {entry.descriptionKo && <span lang="ko" className="project-inline-ko">{entry.descriptionKo}</span>}
+                        </p>
+                      )}
                     </div>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="portfolio-muted">
-                CV entries managed in Airtable will appear here.
-              </p>
+              <p className="portfolio-muted">CV entries managed in Airtable will appear here.</p>
             )}
           </section>
 

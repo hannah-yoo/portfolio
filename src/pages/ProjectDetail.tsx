@@ -2,7 +2,7 @@ import { Fragment, type CSSProperties } from "react";
 import { useParams, Navigate, Link } from "react-router-dom";
 import { FadeIn, FadeInStagger } from "@/components/animations/FadeIn";
 import { PageTransition } from "@/components/animations/PageTransition";
-import { getAllProjects, getNextProject, loadProjects } from "@/data/projects";
+import { getAllProjects, getNextProject, getRelatedProjects, loadProjects } from "@/data/projects";
 import { useIntersectionObserver } from "@/hooks/useIntersectionObserver";
 import { useEffect, useState } from "react";
 import { cn, resolveAssetUrl } from "@/lib/utils";
@@ -11,6 +11,7 @@ import { ProjectImageFrame } from "@/components/projects/ProjectImageFrame";
 import { ArrowUpRight } from "lucide-react";
 import { PortfolioFooter } from "@/components/navigation/PortfolioChrome";
 import { getProjectWebsiteUrl, removeProjectWebsiteUrl } from "@/lib/projectWebsite";
+import { bilingualLayoutClass } from "@/lib/bilingual";
 
 /**
  * ProjectDetail Page
@@ -44,7 +45,10 @@ const ProjectDetail = () => {
     return (
       <div className="portfolio-shell">
         <main id="main-content" className="portfolio-project">
-          <p className="portfolio-muted">Loading project…</p>
+          <p className="portfolio-muted project-bilingual-line">
+            <span>Loading project…</span>
+            <span lang="ko">프로젝트를 불러오는 중…</span>
+          </p>
         </main>
         <PortfolioFooter />
       </div>
@@ -57,13 +61,17 @@ const ProjectDetail = () => {
 
   const projectWithStaticGalleryGifs = withStaticGalleryGifs(project);
   const media = projectWithStaticGalleryGifs.images ?? [];
+  const personalWork = project.personalWork?.trim() ?? "";
+  const personalWorkKo = project.personalWorkKo?.trim() ?? "";
+  const hasPersonalWork = Boolean(personalWork || personalWorkKo);
+  const relatedProjects = getRelatedProjects(project);
   const localizedTeam = project.teamKo !== project.team ? project.teamKo : "";
   const localizedTimeline =
     project.timelineKo !== project.timeline ? project.timelineKo : "";
   const teamText = `${project.team} ${project.teamKo ?? ""}`.toLocaleLowerCase();
   const showClientLabel =
     Boolean(project.team) &&
-    !/personal\s*(work|freelance|commission)|개인\s*(작업|외주)/.test(teamText) &&
+    !/personal\s*(work|freelance|commission)|graduation\s*(work|project)|개인\s*(작업|외주)/.test(teamText) &&
     !/collaboration|협업/.test(teamText);
   const websiteUrl = getProjectWebsiteUrl(project);
   const descriptions = [
@@ -132,52 +140,83 @@ const ProjectDetail = () => {
               <FadeIn>
                 {project.year && <p className="portfolio-eyebrow">{project.year}</p>}
                 <h1 className="portfolio-title project-title-bilingual">
-                  {project.title}
-                  {project.titleKo && <span className="project-inline-ko" lang="ko">{project.titleKo}</span>}
+                  <span className={bilingualLayoutClass(project.title, project.titleKo)}>
+                    {project.title}
+                    {project.titleKo && <span className="project-inline-ko" lang="ko">{project.titleKo}</span>}
+                  </span>
                 </h1>
                 {(project.subtitle || project.subtitleKo) && (
                   <p className="portfolio-lede project-bilingual-line">
-                    {project.subtitle && <span>{project.subtitle}</span>}
-                    {project.subtitleKo && <span className="project-inline-ko" lang="ko">{project.subtitleKo}</span>}
+                    <span className={bilingualLayoutClass(project.subtitle, project.subtitleKo)}>
+                      {project.subtitle && <span>{project.subtitle}</span>}
+                      {project.subtitleKo && <span className="project-inline-ko" lang="ko">{project.subtitleKo}</span>}
+                    </span>
                   </p>
                 )}
-                {[project.team, project.timeline].some(Boolean) && (
+                {[project.team, personalWork, personalWorkKo, project.timeline].some(Boolean) && (
                   <p className="portfolio-project-top-meta project-bilingual-line">
-                    {project.team && (
-                      <span>{showClientLabel ? `Client: ${project.team}` : project.team}</span>
-                    )}
-                    {localizedTeam && (
-                      <span className="project-inline-ko" lang="ko">
-                        {showClientLabel ? `클라이언트: ${localizedTeam}` : localizedTeam}
+                    {(hasPersonalWork || project.team || localizedTeam) && (
+                      <span className={`project-bilingual-pair ${bilingualLayoutClass(
+                        hasPersonalWork ? personalWork : project.team,
+                        hasPersonalWork ? personalWorkKo : localizedTeam
+                      )}`}>
+                        {hasPersonalWork ? (
+                          <>
+                            {personalWork && <span>{personalWork}</span>}
+                            {personalWorkKo && <span className="project-inline-ko" lang="ko">{personalWorkKo}</span>}
+                          </>
+                        ) : (
+                          <>
+                            {project.team && (
+                              <span>{showClientLabel ? `Client: ${project.team}` : project.team}</span>
+                            )}
+                            {localizedTeam && (
+                              <span className="project-inline-ko" lang="ko">
+                                {showClientLabel ? `클라이언트: ${localizedTeam}` : localizedTeam}
+                              </span>
+                            )}
+                          </>
+                        )}
                       </span>
                     )}
-                    {project.timeline && (
-                      <span>{project.team ? ` · ${project.timeline}` : project.timeline}</span>
-                    )}
-                    {localizedTimeline && (
-                      <span className="project-inline-ko" lang="ko">
-                        {project.timeline && project.team ? ` · ${localizedTimeline}` : localizedTimeline}
+                    {(project.timeline || localizedTimeline) && (
+                      <span className={`project-bilingual-pair ${bilingualLayoutClass(
+                        project.timeline,
+                        localizedTimeline
+                      )}`}>
+                        {project.timeline && <span>{project.timeline}</span>}
+                        {localizedTimeline && (
+                          <span className="project-inline-ko" lang="ko">{localizedTimeline}</span>
+                        )}
                       </span>
                     )}
                   </p>
                 )}
                 {project.externalUrl && (
                   <a className="portfolio-project-link" href={project.externalUrl} target="_blank" rel="noreferrer">
-                    Open original <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                    <span className="project-action-label bilingual-inline">
+                      <span>Open original</span>
+                      <span className="project-inline-ko" lang="ko">원본 보기</span>
+                    </span>
+                    <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                   </a>
                 )}
                 {(project.medium?.length || project.mediumKo?.length) && (
                   <p className="portfolio-project-medium project-bilingual-line">
-                    {project.medium && project.medium.length > 0 && <span>{project.medium.join(" · ")}</span>}
-                    {project.mediumKo?.length ? (
-                      <span className="project-inline-ko" lang="ko">{project.mediumKo.join(" · ")}</span>
-                    ) : null}
+                    <span className={bilingualLayoutClass(project.medium?.join(" · "), project.mediumKo?.join(" · "))}>
+                      {project.medium && project.medium.length > 0 && <span>{project.medium.join(" · ")}</span>}
+                      {project.mediumKo?.length ? (
+                        <span className="project-inline-ko" lang="ko">{project.mediumKo.join(" · ")}</span>
+                      ) : null}
+                    </span>
                   </p>
                 )}
                 {(project.role || project.roleKo) && (
                   <h2 className="portfolio-project-role project-bilingual-line">
-                    {project.role && <span>{project.role.split(",")[0]}</span>}
-                    {project.roleKo && <span className="project-inline-ko" lang="ko">{project.roleKo}</span>}
+                    <span className={bilingualLayoutClass(project.role?.split(",")[0], project.roleKo)}>
+                      {project.role && <span>{project.role.split(",")[0]}</span>}
+                      {project.roleKo && <span className="project-inline-ko" lang="ko">{project.roleKo}</span>}
+                    </span>
                   </h2>
                 )}
               </FadeIn>
@@ -226,13 +265,68 @@ const ProjectDetail = () => {
         <section className="portfolio-project-next">
           <FadeIn>
             {nextProject ? (
-              <Link to={`/projects/${nextProject.slug}`}>Next: {nextProject.title}</Link>
+              <Link to={`/projects/${nextProject.slug}`}>
+                <span className={`project-next-label ${bilingualLayoutClass("Next work", "다음 작업")}`}>
+                  <span>Next work</span>
+                  <span lang="ko">다음 작업</span>
+                </span>
+                <span className={`project-next-title ${bilingualLayoutClass(nextProject.title, nextProject.titleKo)}`}>
+                  <span>{nextProject.title}</span>
+                  {nextProject.titleKo && (
+                    <span className="project-inline-ko" lang="ko">{nextProject.titleKo}</span>
+                  )}
+                </span>
+              </Link>
             ) : (
-              <Link to="/design">Back to work</Link>
+              <Link to="/design">
+                <span className="project-next-label bilingual-stacked">
+                  <span>Back to work</span>
+                  <span lang="ko">작업으로 돌아가기</span>
+                </span>
+              </Link>
             )}
-            <Link to="/design">All work</Link>
+            <Link to="/design">
+              <span className={`project-next-label ${bilingualLayoutClass("All work", "전체 작업")}`}>
+                <span>All work</span>
+                <span lang="ko">전체 작업</span>
+              </span>
+            </Link>
           </FadeIn>
         </section>
+        {relatedProjects.length > 0 && (
+          <section className="portfolio-related-work">
+            <FadeIn>
+              <h2 className="project-bilingual-line">
+                <span className={`project-next-title ${bilingualLayoutClass("Related work", "관련 작업")}`}>
+                  <span>Related work</span>
+                  <span className="project-inline-ko" lang="ko">관련 작업</span>
+                </span>
+              </h2>
+              <div className="portfolio-related-grid">
+                {relatedProjects.map((relatedProject) => (
+                  <Link
+                    className="portfolio-related-card"
+                    key={relatedProject.id}
+                    to={`/projects/${relatedProject.slug}`}
+                  >
+                    {(relatedProject.heroThumbnail || relatedProject.heroImage) && (
+                      <div className="portfolio-related-image">
+                        <ProjectImageFrame
+                          src={resolveAssetUrl(relatedProject.heroThumbnail || relatedProject.heroImage)}
+                          alt={relatedProject.title}
+                        />
+                      </div>
+                    )}
+                    <span className={`project-bilingual-line ${bilingualLayoutClass(relatedProject.title, relatedProject.titleKo)}`}>
+                      <span>{relatedProject.title}</span>
+                      {relatedProject.titleKo && <span className="project-inline-ko" lang="ko">{relatedProject.titleKo}</span>}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </FadeIn>
+          </section>
+        )}
         </main>
 
         <PortfolioFooter />
@@ -288,8 +382,10 @@ const ProjectDescription = ({
   <div className="portfolio-project-gallery-description">
     {(description || descriptionKo) && (
       <p className="portfolio-project-description">
-        {description && <span>{removeProjectWebsiteUrl(description, websiteUrl)}</span>}
-        {descriptionKo && <span className="project-inline-ko" lang="ko">{removeProjectWebsiteUrl(descriptionKo, websiteUrl)}</span>}
+        <span className={bilingualLayoutClass(description, descriptionKo)}>
+          {description && <span>{removeProjectWebsiteUrl(description, websiteUrl)}</span>}
+          {descriptionKo && <span className="project-inline-ko" lang="ko">{removeProjectWebsiteUrl(descriptionKo, websiteUrl)}</span>}
+        </span>
       </p>
     )}
   </div>

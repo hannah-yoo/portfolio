@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { designer } from "@/data/designer";
@@ -13,52 +12,11 @@ export const PortfolioHeader = () => {
   const { pathname } = useLocation();
   const activePath = pathname === "/about" || pathname === "/cv" ? "/" : pathname;
   const prefersReducedMotion = useReducedMotion();
-  const navRef = useRef<HTMLElement>(null);
-  const rulerRef = useRef<HTMLDivElement>(null);
-  const activeLinkRef = useRef<HTMLAnchorElement>(null);
-
-  useEffect(() => {
-    const nav = navRef.current;
-    const activeLink = activeLinkRef.current;
-    const ruler = rulerRef.current;
-    if (!nav || !activeLink || !ruler) return;
-
-    const updateRuler = () => {
-      const navBounds = nav.getBoundingClientRect();
-      const linkBounds = activeLink.getBoundingClientRect();
-      if (linkBounds.left < navBounds.left) {
-        nav.scrollLeft += linkBounds.left - navBounds.left;
-      } else if (linkBounds.right > navBounds.right) {
-        nav.scrollLeft += linkBounds.right - navBounds.right;
-      }
-
-      const updatedLinkBounds = activeLink.getBoundingClientRect();
-      const rulerBounds = ruler.getBoundingClientRect();
-      const markerPosition =
-        updatedLinkBounds.left + updatedLinkBounds.width / 2 - rulerBounds.left;
-      ruler.style.setProperty("--ruler-indicator-position", `${markerPosition}px`);
-      ruler.style.setProperty("--ruler-tick-offset", `${markerPosition % 8}px`);
-    };
-
-    requestAnimationFrame(updateRuler);
-    nav.addEventListener("scroll", updateRuler, { passive: true });
-    window.addEventListener("resize", updateRuler);
-    const observer = new ResizeObserver(updateRuler);
-    observer.observe(nav);
-    observer.observe(activeLink);
-    observer.observe(ruler);
-
-    return () => {
-      nav.removeEventListener("scroll", updateRuler);
-      window.removeEventListener("resize", updateRuler);
-      observer.disconnect();
-    };
-  }, [activePath]);
 
   return (
     <header className="portfolio-header">
-      <div ref={rulerRef} className="portfolio-ruler" aria-hidden="true" />
-      <nav ref={navRef} className="portfolio-nav" aria-label="Primary navigation">
+      <div className="portfolio-ruler" aria-hidden="true" />
+      <nav className="portfolio-nav" aria-label="Primary navigation">
         <LayoutGroup id="portfolio-navigation">
           {navigation.map(({ label, to }) => {
             const isActive = activePath === to;
@@ -69,7 +27,6 @@ export const PortfolioHeader = () => {
                 to={to}
                 className="portfolio-nav-link"
                 aria-current={isActive ? "page" : undefined}
-                ref={isActive ? activeLinkRef : undefined}
               >
                 {isActive && (
                   <motion.span
