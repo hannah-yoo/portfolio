@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { PageTransition } from "@/components/animations/PageTransition";
 import { PortfolioFooter } from "@/components/navigation/PortfolioChrome";
 import { ProjectImageFrame } from "@/components/projects/ProjectImageFrame";
@@ -14,7 +14,7 @@ import { bilingualLayoutClass } from "@/lib/bilingual";
 type CollectionKind = "design" | "fine-arts" | "photography-video";
 
 interface CollectionProps {
-  kind: CollectionKind;
+  kind?: CollectionKind;
 }
 
 const WorkCard = ({ project, index }: { project: Project; index: number }) => {
@@ -90,9 +90,26 @@ const WorkCard = ({ project, index }: { project: Project; index: number }) => {
 };
 
 const Collection = ({ kind }: CollectionProps) => {
+  const { tag } = useParams<{ tag: string }>();
   const [projects, setProjects] = useState<Project[]>(getAllProjects());
   const prefersReducedMotion = useReducedMotion();
-  const details = getCollections().find((collection) => collection.category === kind);
+  const details = kind ? getCollections().find((collection) => collection.category === kind) : undefined;
+  const normalizeTag = (value: string) => value.trim().normalize("NFKC").toLocaleLowerCase();
+  const tagProjects = tag
+    ? projects.filter((project) =>
+        project.tags?.some((projectTag) => normalizeTag(projectTag) === normalizeTag(tag))
+      )
+    : [];
+  const localizedTag = tag
+    ? tagProjects
+        .map((project) => {
+          const index = project.tags?.findIndex(
+            (projectTag) => normalizeTag(projectTag) === normalizeTag(tag)
+          ) ?? -1;
+          return index >= 0 ? project.tagsKo?.[index] : undefined;
+        })
+        .find(Boolean)
+    : undefined;
 
   useEffect(() => {
     let active = true;
@@ -107,8 +124,14 @@ const Collection = ({ kind }: CollectionProps) => {
   }, []);
 
   const collectionProjects = useMemo(() => {
+    if (tag) {
+      return projects.filter((project) =>
+        project.tags?.some((projectTag) => normalizeTag(projectTag) === normalizeTag(tag))
+      );
+    }
+    if (!kind) return [];
     return projects.filter((project) => project.category === kind);
-  }, [kind, projects]);
+  }, [kind, projects, tag]);
   return (
     <PageTransition>
       <div className="portfolio-shell">
@@ -116,15 +139,24 @@ const Collection = ({ kind }: CollectionProps) => {
           <div className="portfolio-page-heading">
             <div className="collection-heading-copy">
               <h1 className="portfolio-title project-title-bilingual">
-                <span className={bilingualLayoutClass(details?.title, details?.titleKo)}>
-                  {details?.title}
-                  {details?.titleKo && <span className="project-inline-ko" lang="ko">{details.titleKo}</span>}
+                <span className={bilingualLayoutClass(tag ?? details?.title, tag ? localizedTag : details?.titleKo)}>
+                  {tag ?? details?.title}
+                  {(tag ? localizedTag : details?.titleKo) && (
+                    <span className="project-inline-ko" lang="ko">{tag ? localizedTag : details?.titleKo}</span>
+                  )}
                 </span>
               </h1>
-              <div className="collection-description">
-                <p className="collection-description-en">{details?.description}</p>
-                <p className="collection-description-ko" lang="ko">{details?.descriptionKo}</p>
-              </div>
+              {tag ? (
+                <div className="collection-description">
+                  <p className="collection-description-en">Projects tagged with</p>
+                  <p className="collection-description-ko" lang="ko">이 태그가 포함된 작업</p>
+                </div>
+              ) : (
+                <div className="collection-description">
+                  <p className="collection-description-en">{details?.description}</p>
+                  <p className="collection-description-ko" lang="ko">{details?.descriptionKo}</p>
+                </div>
+              )}
             </div>
           </div>
 
@@ -142,11 +174,17 @@ const Collection = ({ kind }: CollectionProps) => {
                 <span>No entries yet</span>
                 <span className="project-inline-ko" lang="ko">아직 등록된 작업이 없습니다</span>
               </h2>
-              <p>
-                Add records to the Airtable <code>collections</code> table and set Category to{" "}
-                <code>{kind}</code>.
-              </p>
-              <p lang="ko">Airtable의 <code>collections</code> 테이블에 항목을 추가하고 Category를 설정하세요.</p>
+              {tag ? (
+                <p>No projects use this tag yet.</p>
+              ) : (
+                <>
+                  <p>
+                    Add records to the Airtable <code>collections</code> table and set Category to{" "}
+                    <code>{kind}</code>.
+                  </p>
+                  <p lang="ko">Airtable의 <code>collections</code> 테이블에 항목을 추가하고 Category를 설정하세요.</p>
+                </>
+              )}
             </div>
           )}
         </main>

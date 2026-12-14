@@ -343,28 +343,21 @@ All colors MUST be HSL.
 }
 
 .portfolio-nav {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  display: flex;
+  justify-content: center;
   align-items: center;
-  column-gap: clamp(12px, 4vw, 48px);
+  overflow: hidden;
   padding: 12px 0;
   font-family: inherit;
   letter-spacing: normal;
 }
 
-.portfolio-nav-side {
+.portfolio-nav-track {
   display: flex;
+  width: max-content;
   min-width: 0;
   align-items: center;
   gap: clamp(12px, 4vw, 48px);
-}
-
-.portfolio-nav-before {
-  justify-content: flex-end;
-}
-
-.portfolio-nav-after {
-  justify-content: flex-start;
 }
 
 .portfolio-nav-link {
@@ -1000,6 +993,13 @@ All colors MUST be HSL.
   font-size: 11px;
   font-weight: 400;
   line-height: 1.5;
+  text-decoration: none;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.portfolio-project-tag:hover {
+  border-color: var(--portfolio-muted);
+  background: var(--portfolio-highlight);
 }
 
 .project-hero-image {
@@ -1389,17 +1389,11 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   }
 
   .portfolio-nav {
-    column-gap: 4px;
     padding: 10px 0;
-    overflow-x: auto;
-    scrollbar-width: none;
+    overflow: hidden;
   }
 
-  .portfolio-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .portfolio-nav-side {
+  .portfolio-nav-track {
     gap: 4px;
   }
 

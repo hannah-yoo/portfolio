@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { designer } from "@/data/designer";
@@ -14,15 +15,48 @@ export const PortfolioHeader = () => {
   const prefersReducedMotion = useReducedMotion();
   const activeIndex = navigation.findIndex(({ to }) => to === activePath);
   const centerIndex = activeIndex >= 0 ? activeIndex : 1;
-  const activeItem = navigation[centerIndex];
-  const previousItem = navigation[(centerIndex + navigation.length - 1) % navigation.length];
-  const nextItem = navigation[(centerIndex + 1) % navigation.length];
-  const renderLink = ({ label, to }: (typeof navigation)[number], isActive: boolean) => (
+  const navRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const activeLinkRef = useRef<HTMLAnchorElement>(null);
+  const [offset, setOffset] = useState(0);
+
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    const track = trackRef.current;
+    const activeLink = activeLinkRef.current;
+    if (!nav || !track || !activeLink) return;
+
+    const centerActiveLink = () => {
+      const navBounds = nav.getBoundingClientRect();
+      const linkBounds = activeLink.getBoundingClientRect();
+      const delta = navBounds.left + navBounds.width / 2 - (linkBounds.left + linkBounds.width / 2);
+      const currentOffset = new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
+      setOffset(currentOffset + delta);
+    };
+
+    centerActiveLink();
+    const observer = new ResizeObserver(centerActiveLink);
+    observer.observe(nav);
+    observer.observe(activeLink);
+    window.addEventListener("resize", centerActiveLink);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", centerActiveLink);
+    };
+  }, [activePath]);
+
+  const renderLink = (
+    { label, to }: (typeof navigation)[number],
+    isActive: boolean,
+    isCentered: boolean
+  ) => (
     <Link
       key={to}
       to={to}
       className="portfolio-nav-link"
       aria-current={isActive ? "page" : undefined}
+      ref={isCentered ? activeLinkRef : undefined}
     >
       {isActive && (
         <motion.span
@@ -43,15 +77,22 @@ export const PortfolioHeader = () => {
   return (
     <header className="portfolio-header">
       <div className="portfolio-ruler" aria-hidden="true" />
-      <nav className="portfolio-nav" aria-label="Primary navigation">
+      <nav ref={navRef} className="portfolio-nav" aria-label="Primary navigation">
         <LayoutGroup id="portfolio-navigation">
-          <span className="portfolio-nav-side portfolio-nav-before">
-            {renderLink(previousItem, false)}
-          </span>
-          {renderLink(activeItem, activeIndex >= 0)}
-          <span className="portfolio-nav-side portfolio-nav-after">
-            {renderLink(nextItem, false)}
-          </span>
+          <motion.div
+            ref={trackRef}
+            className="portfolio-nav-track"
+            animate={{ x: offset }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { type: "spring", stiffness: 220, damping: 30 }
+            }
+          >
+            {navigation.map((item, index) =>
+              renderLink(item, index === activeIndex, index === centerIndex)
+            )}
+          </motion.div>
         </LayoutGroup>
       </nav>
     </header>

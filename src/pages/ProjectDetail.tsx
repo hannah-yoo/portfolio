@@ -201,7 +201,7 @@ const ProjectDetail = () => {
                     <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                   </a>
                 )}
-                {(project.medium?.length || project.mediumKo?.length) && (
+                {Boolean(project.medium?.length || project.mediumKo?.length) && (
                   <p className="portfolio-project-medium project-bilingual-line">
                     <span className={bilingualLayoutClass(project.medium?.join(" · "), project.mediumKo?.join(" · "))}>
                       {project.medium && project.medium.length > 0 && <span>{project.medium.join(" · ")}</span>}
@@ -222,11 +222,13 @@ const ProjectDetail = () => {
                 {!!project.tags?.length && (
                   <ul className="portfolio-project-tags" aria-label="Project tags">
                     {project.tags.map((tag, index) => (
-                      <li className="portfolio-project-tag" key={`${tag}-${index}`}>
-                        <span>{tag}</span>
-                        {project.tagsKo?.[index] && (
-                          <span lang="ko">{project.tagsKo[index]}</span>
-                        )}
+                      <li key={`${tag}-${index}`}>
+                        <Link className="portfolio-project-tag" to={`/tags/${encodeURIComponent(tag)}`}>
+                          <span>{tag}</span>
+                          {project.tagsKo?.[index] && (
+                            <span lang="ko">{project.tagsKo[index]}</span>
+                          )}
+                        </Link>
                       </li>
                     ))}
                   </ul>

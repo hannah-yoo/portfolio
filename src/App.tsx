@@ -46,6 +46,7 @@ function AnimatedRoutes() {
           <Route path="/design" element={<Collection kind="design" />} />
           <Route path="/fine-arts" element={<Collection kind="fine-arts" />} />
           <Route path="/photography-video" element={<Collection kind="photography-video" />} />
+          <Route path="/tags/:tag" element={<Collection />} />
           <Route path="/articles" element={<Navigate to="/fine-arts" replace />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/projects/:slug" element={<ProjectDetail />} />

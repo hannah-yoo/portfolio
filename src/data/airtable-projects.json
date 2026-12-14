@@ -1,8 +1,8 @@
 [
   {
     "id": "reckhgZDvtR7wlugE",
-    "slug": "drawers",
-    "title": "Drawers",
+    "slug": "wardrobes-spaces-documents",
+    "title": "Wardrobes, Spaces, Documents.",
     "titleKo": "장, 장, 장.",
     "subtitle": "",
     "subtitleKo": "",
@@ -17,57 +17,127 @@
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Graduation work",
-    "teamKo": "학부 졸업작품",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "BFA Graduation project",
+    "personalWorkKo": "학사 졸업작품",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/_jVb_kAu7O8frTcqBe2bCA/uJmx5BY2wLLHXQJdFeMQLeaVMIk_K75uqznsWisJZCfG2LXF9fNVljxilxsdbKxeI1U_rvVrHWwJPmH0i6Zgk6CsipjHDCxgDIx9dyal8aSQPr7wqGROygYfbcORZgePMb3y3XHlHTOXhSct9NTV-Q/01gzzIsZx_NRUtbjq6FpZxP6d4-NEtYHguTFQ05rd34",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/Kx9zXVY_4Du5Z59CtSB4eQ/EJZA53l5HHsAMMDEuWl0bSlSw6Y1oaVYbxJfP73amvL-FvKPTHHAeAwYB33-WGEDs6z_l5cLr1VZzkdUEyJbORXkiz_6AMdJRjn2AbDRBWVERzFSv97PEO4n_Sir_u2PL-AvgpZLqAFJjQX9SJNmiw/7BOmf5B6cr5h1ef3M-qswoF9H6IR0qAzZhWyVfOjfwo",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/d6bPc4K8GGVMXiTRjtUMIA/o6G97dOeexG1uhshK5ky8Ep7U7NFcuTeNzbOWdFKo0t58Y1ko-vqotGvFdQIDI4QjW5_zdlzv-Ak4wfbnV8woHEEQnvj8Ab9VoHRq3z-iFS2cekXtt_mQyThr2SG08ZGGBG2GZlZhgVOAJ18ASkaxg/IURg7b3S--C0RkNEneYcPUwyPrc-W8_ORT4CUskx2z4",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/lxVpFx3ZY57gCFbdiwUDrg/YVLyy5RiGKz_3trE6mhsVueVtz_7M9bqsWcQ_T4MfWlAwW3nwylwGzjHhlJ4T_C2bR1_6TUmu8IXSEy0X-wWoxE48pzoHDQXvEXJ12psfLFRn91_HKVTkY7CwC5vj6GmSh7p4_TVWPK7I54fIDHG-g/ipU8t5m8BryVLvDuzutB3QYYrikfONUvLPcLJ2CCqpo",
     "externalUrl": "",
     "images": [
       {
-        "id": "drawers-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/ghUltuGDR7kxxEk1MoxCew/ojNstBzq1qaFjsf9RX3dcd7Alq0azktLnUPUGyEUkSWkAikUGXBhQAHzV_0WDGLZ4jdhyoGLPKIggr9vYbex3eFFYbyg43qdrTKpWFZy4eGsiQcI9zkp6uwaHizOiuULUpWBmsSmCriR6_YlAco-Fw/4d8ktks3ViaaGYaTXOVG-UcIgBiHNLhMhknGa1k9vVI",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/llzvZEX1qvqtWLFYBkCuCA/vjd729RBQMu-LXQo5GkYrT84w8t9aCX6B88PtwAPmeY9NWCxyfokuG5ACWOhGyxV2qHAfVO0rEyUQZhr_GWiCwKy3iN1EkvYIKhsw4K8xBS0383qfcid_qDqzkjMIBUI4ulEqC_xS55yP6qR5NKhww/jCo6clS1qG02tSTS-GHCJFSqlycfjM5aT_CUSR9YxL8",
+        "id": "wardrobes-spaces-documents-2-1",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/P7tS3RjJ8tigOAB42bJNSg/NZP-FfQ8444_tcQZfxay8KRUkgPuh3xD3F9yLE4FrJjPW2Ah2nU8Lvmn0l63qyA76XAx2QU02PxJwnjuuVjsgOiLOOkemk2LqPTF4ioqXdYe5YJgqphGjSySCQKIryiC2j5bSgLVC56s3AfC1BdgFw/NpKbNs8TZ8Z-ul4y3UJ5Tvy71vwoq0YRdrVa_mIVGXc",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/Knk95S9O0fbCMavOfeNV_A/5kQpZWg6Czwz_HoiKfq4sSRb5YL19582GnhIH3ViFRjGMSqmmIgI0cQ3uhKNMYr7G_OAlEJLCTDnY02PnfwK8c9JnWJdQsufOA1rbRut_AgVTIT7vf0T9GCmbRSJjM2DdpjRWw3-Yx_K835o3SjdaA/GPlcFGVyxrqVcp9ycL2c36N1pT1XkCQG3mnODPD_OvY",
         "alt": "장장장_23 복사.webp",
         "isAnimatedGif": false,
         "width": "full",
         "aspectRatio": 1.499843211037943,
-        "groupId": "drawers-2",
+        "groupId": "wardrobes-spaces-documents-2",
         "layout": "single"
       },
       {
-        "id": "drawers-4-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/MPkdAeW2WS-y3R9i_Ocj4Q/WzufR-g6wCup4iPh5C1ROFMWA9qh7xoB6lo0rhCOWE9RLjoN4wTCDZqS1Mkq_tygeGE6TgtKjD62NAEoOsbQBmIb0QuebnKj5_D3Lu-g9m31ZEa9GSd5sjjRhngnIu38leKGbZ3lAbzQieY2f6NePw/2zMCGHUGiJ_bmu9qZ7ncOYp-TMXiNAoxhc2O-EYe0vw",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/UyP-fewsG5iZjeEhKaVgPg/5km0_jjSFOu2osGzE3dOyKyvmLMjJLnqIH8bu08XeJQDnglDOHU3tU_UsbEsKjkJXQFmrxrAd8ZQyiXQr8klsfEO4hNI7aD7L1c2SBvXRX4t1n6VlapXEOOBGZSzJLvRNireDsDc5Ed1si9uM5bmOw/SE2OrvaWbgdYahXUo3keQVFA6Jvib-5rPIKWEUHF4H4",
+        "id": "wardrobes-spaces-documents-3-1",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/cdzcFUJumNnBx9zDqnQJ_Q/Jsx9d8Ztd1UlRm0-iSfnZZtcm7k8Qt3vTtG5pESVB5CwDAI8tkescTdLBEGAGf_ZKLcNtYdjizfSqglEFxMaUt_n0fhvyC3F0WRbpRgHjk5m7Jvm8IbnhyTm1fqBDuD28rfVKbkg83qRXH5Fngt5EA/hEgxbrSHwKNDPwQoAw6Qx0ttcODzCvw8aoE265i58DI",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/RroDjqJjUZnJH-ht87D4Cw/LFiOYQBswAyZzEW8XnL_909iLEOPYy2L0W-voRYBkz0Vy1_9EKirKvd8fbLebQO2Dj19YIST5WJnE8qStj18-P78FaBFF6F88Dad1CwqxIE1bOV-iD2Rc6XiVbxS10b9UiI2QAny5a9pFuzfhdYYjA/8ln8QfMEgTghWEjRsT_VXXd-1aDdnOl0GcsATWIRge0",
+        "alt": "장장장_103 복사.webp",
+        "isAnimatedGif": false,
+        "width": "full",
+        "aspectRatio": 0.6666666666666666,
+        "groupId": "wardrobes-spaces-documents-3",
+        "layout": "single"
+      },
+      {
+        "id": "wardrobes-spaces-documents-4-1",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/SOXUR0h0qZrW-rJQQ8n7Dw/lO90FWaJXKWU85fYa1ITqu8bxQwIqWj3xioc3rVAui7qoiLbCSCwqTKjF5n3WMbVkmgn7Xn3QpOQS_Qu-0TnZcxux7qfA285rnXt_so_06TJKq3kuIvdlmvEF_eDHNF2JFwc9io7VRF7r4TSGMixcg/HhKrBPHPoTt8Ffpu98RA2zY4W9qy8StcbwaBVR3z9wQ",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/DW1j2ODzx19WsRt607B_gA/vGaZ9g7kXwCTEykW9rdaLsxqjYXn6nebc7GzuHfe9rdpVNffH2rENNIdLMJG2ulsm9HhoUheYiTeix9M9_ht6yyj9Z0R9GxpCfP-SoP6fQBW4MmyQHCkYQSaxlvFrN-fOS6Dhp9fjL7-mEGGsf_0bw/3yKUstvbjBrmnjiZQCl3tC9mBwnTrFo543vYiH2gKOY",
         "alt": "장장장_100 복사.webp",
         "isAnimatedGif": false,
         "width": "full",
         "aspectRatio": 0.6666666666666666,
-        "groupId": "drawers-4",
+        "groupId": "wardrobes-spaces-documents-4",
         "layout": "single"
       },
       {
-        "id": "drawers-6-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/f93ogBQ0LvB-JFEXjdf7PQ/xF09x71zcFeA9lclxGRBEFF5wBcBqHk5R1FRDyM0e0L8MDB7n-_cFO-kXB0Aojc9Fdd1rBFRmpFB61Jw222ly3g8H9f_SJzhcXvtG2rt3LSXsmNFtxfEz7cXdoQAJRw6L47DrVDI5wL1S92WYDc0ig/SYcvVQBVmJEMJk6_1mJ73tbPlXo07AL4-dz1zjNQJX4",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/hMGnwWlNl1kRRiH3N9CNcg/5mMNeSsEvHlHeT5_0vTULAXwaaFD9oq8M1v2CadIFfqI6QUTwMV1rjeyVFWkKpsuy2STmPuf4tMpxjsghQZ4LRW8xjgC9lHYoFQ4YaM5Vf7nLSc3itCeTxH-u28zjZa6d43mHOaKyCjvb1JjwEGA9g/fEf-puPD9krQOGAod6E4FTvxjJGVY6Hfx0ppXovip-8",
+        "id": "wardrobes-spaces-documents-5-1",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/IGouinQ7sHIXBY6wabTUuA/ujHZxvhny0cjQxWYVt92JD_bv0qXXswkFR7OjIc5WSx-cgqCJHVXaErKHxDQJcppHc2QaZM9MMaR_niCIH1jVnz10QoMyUUU-dB6IuRtUByyEFNF8vvWUeezCuhoblmrM2DPk-EhXbJCj1A3dlM-KQ/4ei52RcoD_gn6muc_0e0qCwtQ2YojmsN7FpPOcN45gk",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/-U6HQIbn7Qlu4SjqAGte7A/Uwq-XBUTataStNNMGU34sdeOlUT1dYPLe_qXEG-A03-Ew9ZAPxDzMjHUcT-P8rt300bgGCBIe8sLayhJtB28aeYPStsYuj9uUI9zq5_znidcHxiPl1HMKaMOuX6FYeBEtLuNbcG9H8LSSRSAjJubZw/Zg9oV6tgwE268QVNWIVIpeZHU60MEX-H5_JGa4vc2jE",
+        "alt": "장장장_38 복사.webp",
+        "isAnimatedGif": false,
+        "width": "full",
+        "aspectRatio": 1.5001387732445184,
+        "groupId": "wardrobes-spaces-documents-5",
+        "layout": "single"
+      },
+      {
+        "id": "wardrobes-spaces-documents-6-1",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/iTCRv3ndognE4Tg7RNhOfA/NfIb4OL7M6M_EvJxG8oXU9Yi4BjPvE0iH-a06bPOzqTLGFDWhwR35kyjy7urZaxLP9z8k97foHQyEVvSP1D7J5S8kyxc_UST7PDDeBHu8VHCjppdzsaYrYUtzFmCovTMu7_Xbtj2ZA_RZ3GJleuj6A/voysKavJQEF-fgrLz9CQFkLv0fDgOB0pAlNNyXLegCY",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/l_R_WAx93bWmyctO_f4U6Q/CJZGVkzF1nikX23nHC0pxhyLqmzSGUen8YcLExfmxT3FX7CsqT1P0LeAG-Y7Rq1UejxVV-RvaPRagEc2aXtm3rrkP7qTAA6cvpEl-kWPLV4xebZ9RvCIv596GiAKHocUAFWtyi9zHbFq-gIcFV2jCA/ZtzOZL63bRD2O9LCJpQxbu17XOFLKi0co_OTdVKnw-0",
         "alt": "장장장_74 복사.webp",
         "isAnimatedGif": false,
         "width": "full",
         "aspectRatio": 0.7143375022657241,
-        "groupId": "drawers-6",
+        "groupId": "wardrobes-spaces-documents-6",
+        "layout": "single"
+      },
+      {
+        "id": "wardrobes-spaces-documents-7-1",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/kiI2hOMn7R7rDQoWYsxiDw/h8AAlH_z1zocUOWYgTwLxjIybAQm0A1j9nrMxOd0lCHjxYo3EfWP07hLck93ufZckoBj8QPwQ5HZFxI3NDRTl-g4Wa44GraFpK6-OJHN3HjFM9LL94hkXm-1ySEfszsTtkIc8vm-V59goynPnJoOdg/SlqBHt-3Jez0yRTjhWCOFRJafSTD9T4d9oK0TqLwrm0",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/LjQAR0FVVBcMVhZx8CSQZw/SDB6XGiOnHjgpNgiMRETOFW9JCzGEA2_W4UR0wT5rBjWAOgwoqbOymDPM7sTFbTCPzbtLjPgRcMV9SpBouoHXFjqkiVwvk6nRogsRjq-7MmN1Ak7Xkks0tDzrRdWFEXX3kRTEpxYNvLI3MwV9KKR8A/kDiToMLFqDS3Yotw-blqwGpuwhharssSy3IwidSBKzc",
+        "alt": "장장장_69 복사.webp",
+        "isAnimatedGif": false,
+        "width": "full",
+        "aspectRatio": 1.499685336689742,
+        "groupId": "wardrobes-spaces-documents-7",
+        "layout": "single"
+      },
+      {
+        "id": "wardrobes-spaces-documents-8-1",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/usE6aHin2Gk4fNpW4Dn_VQ/vv0VEplDN5vWJPAOGtsQxlixORJrlRPO_vi_1KIo3QvmurBr4bCWAE2rj4JN2GXRKHbroCE76rOgKsoXL1aLqKgN-Mf8IBg7mT4DOwVGoW9WjL7fNYPFPQsrdCxceKfaXbikMWhgAbguQwXFApksMA/mPaV6MPzwcW4sPlxOagVkIQolteeNbHqga4vbjkj2tI",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/TqDryzvGbMijEnJ4DcllPA/BB04T3jXGwcz9I8cXlyNdyiOLfdmhb5kb-jr-2I1lqmW1omi8b-4C0cSeEPMrzeSsE1f69BJL7g9SPw1jxMJh66DGnZ1mGDHzGy32gc1AwG8pQYzZznfLuTDji0_rJXDFcYszJOnkexhip3rTx8SZQ/CSpbJILRIAzvlq-e8EnYtjrm8dHdWr96OcF998dpcDY",
+        "alt": "장장장_71 복사.jpg",
+        "isAnimatedGif": false,
+        "width": "full",
+        "aspectRatio": 1.5,
+        "groupId": "wardrobes-spaces-documents-8",
+        "layout": "single"
+      },
+      {
+        "id": "wardrobes-spaces-documents-9-1",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/abR9W1nK5q1O5rINM8Dsng/hjIG08clIopoDJMvGknTnw1ZaV2lQFdR4iY5J5fki8RlezATSaJk5KRtJu4bY7GhrioagiYoyyeFBREVDQVL7ZPpEEnXz54yjc_dRIKYOBf_v6_wGOwNfe5mTnngqOBinHv0mtNfff7T2Be_sAFcVA/RNsRBXoHPUyijh-EJjFyQ67-idDJiXY5FteQNTozwUo",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/RPOtuFEaqmHur99gsk-CEw/qKsDCV5hfmKo7ELbEOwtIGRU7ARMVRF3D0WH68ojxtsSPoIvnbFGXHP2xluSs4jN01Nf7vBF_VgT6xVNaQSE4tJyHf47TRdVM5PgswESX-rfCL_rTd0BcOuA7FZgHYf7yefOjvPv0h6hwYgi8C-Jtg/63eZTQ78nY7f3mhwYvfEeKsr8ZjeDO7tdNgcRjhWqSc",
+        "alt": "장장장_31 복사.webp",
+        "isAnimatedGif": false,
+        "width": "full",
+        "aspectRatio": 1.5,
+        "groupId": "wardrobes-spaces-documents-9",
+        "layout": "single"
+      },
+      {
+        "id": "wardrobes-spaces-documents-10-1",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/RU64D6WNh3GJBMgI9edUyQ/JxsdKix4Xu3zXJ5IuSuNLWcuNOdedWmI2iRrHuXj3_I9K1OqaJk8AmrkrygAm9_jxYpnnGObvenNY0y8WUxnOWmNaPjVsOykqXx62WWDZK4B8DIxZPqivHLVKrPmOpnVFkRIHLxDpK11x2MGclEIKQ/l8LRWfOGQxNQqLXBth1EhSxkEb0PCmniqpftra-a-N4",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/asrGSTL32ReeqYGnLbDRjg/pPa7QhtTt3OYv6nA6ArVwTCs_zZQMTdvHPNkfduvUibiBB61nlbJp_EUOCIKFnrubBm-Ox4SUYov2XIzZSyNP6S1r5sFeFX88vSNKkMYmr7xWex2rCuba5AsNGgu3dzqexqyYg06rI1WQbcN3Ruoew/2F3_guNxinox5qx9-4niLWf1y7OfR7uqBT5HF4oHRdQ",
+        "alt": "장장장_76 복사.webp",
+        "isAnimatedGif": false,
+        "width": "full",
+        "aspectRatio": 0.6666067577282531,
+        "groupId": "wardrobes-spaces-documents-10",
         "layout": "single"
       }
     ],
     "tags": [
-      "Editorial Design"
+      "Editorial Design",
+      "3D Installation"
     ],
-    "medium": [
-      "Editorial Design"
+    "tagsKo": [
+      "편집 디자인",
+      "입체물 제작"
     ],
-    "mediumKo": [
-      "편집 디자인과 설치"
-    ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "design"
@@ -92,16 +162,19 @@
     "roleKo": "",
     "team": "Seoul Youth Center Gwanak branch",
     "teamKo": "서울 광역청년센터 관악",
+    "personalWork": "",
+    "personalWorkKo": "",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/BLk1gLyxxlrgC6MMre5i_w/nTlksL8Qe6-vTfaTAH7iZHsu2kqkDdZH-FKEv8RGMjLfZC12okigntqypl4CeW2U5DGW-pyhBlByiMUMHCnSapkRGgHRVQFbqxY3ZGyg-vio2lqB2vcKDESFW0spAKwaYrSl24bUVEaz81ENz50zOQ/RTHDGbojJwJrYi_JV4NvOQbVwaKE3JjOd0uiXuvt_OQ",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/BW7-RoP60H-ZUIrXq7chaw/Uo76lEEssL4IyfdKDXf51MmX6wWyPt7uJgZJ-myWAbWSu-9-9okjtjrb9PxTj6QvHbUw_UkWfOvsAGLAzfYiFOpeTEDzc_zXpIhrFesbSsLO0IBCE5rhU8E-ooCaTlX8l5vlMwza1Xv2pG81NgrSYQ/JNgGrMaFZGpd5Wnu66YqtzCDQFpzUs8Ym31xhi24TB8",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/yPpZFO0LR3ir4a_Olbx-AA/BejI0AFPDzCxFq7eiTlPT6u_9VXq6MRBvxyWEoBzEzyXCVDsNwdJa5nzRmUTLcu1Q3d1j7ON5Nlguqn1ZKAiWETj1tdI24Wf2QT1D6CHMFUL2HRz788v8H-sRHLeZXy-sXqBH6ZUZMEolpn1bz4TqQ/G77ZWIECHGiQQNgJyufXnbn2OSRpFEb2LnRNV-cFp7k",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/8z8hghghhgKT3LwWDv56jg/WmyX6aKqEi0V854bcXwpxa3dVRy7iwpE9L2IkB8AubloVBvgOZZEXmM_N2B-ZxGKC0UgD8A90r-p7wqaIdru6oe3e3RdsGvxFNnwLHOlOttLlNDNstpJkZuNJNqWKoEvKu1HcFs0UWZ7PfS3qDbPeg/YijwtPOs2ma9WwtpDIEiPB-gElKKDNHo6bHMBwta7JY",
     "externalUrl": "",
     "images": [
       {
         "id": "field-notes-on-gwanak-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/Ce4z7XwIiER8wmamgnAEAQ/3v7-HCoHQlmBGqBvtJcQpGnwBrjKX59r4LMH-m87aY8Q501z9vZlUa5Ql5TeWoW10smlAB5wxIfYeCSeXcE3QQ2wOfjzm985WxYQiYH7VT3PRlFfUU0vQGUDkP0u-hKGFrfLceXyiV41B7o1FOHL9671vJu2IwtXDv_Aj_SdqKw/hudNupEAwfomWPoE7zr-uj3ezpJm4_vOA6N_PBa6wcU",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/wyAPhvAB0GJjuS35tYrujg/Hi-JWBOEgKCHFEzGJ1YnjNSugDnbJOETGrQ0ymdIXHPQ8LchpqNnTU7MPPS2RdyFKJnhjFRqm52aCqGzU_Zhb_HvrtFKPDTj6ohMi1v4y6uPljD0g5QrGhYNsYqCbso-PdVxWcIocjrwa_w3jHKybg/z1gelEn4DW9_LCI_RDUYAd-7GDWHCWEgVwbGvxBA0HE",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/CJi0ZkJCjvg9SQSJB92vbw/Qtz6JOgcStk6OW7enB6DDFE7hJ3QUi_XZr6TJMl-ECHivCYf6edkZlHwIee02Swg7tIRicWCnxiLnUqw3uktC8IYUJFY1UiZDhoJnP2sPuuVrpzWGJFYAe4T0VrZlDcvj0hBRVptKSpLOEOIzzzIFf5eL3hQ2myJY0_z8b_lVak/p4lEtq9uInc_ASx7VdztL1hgvUWvF7YuG59JZfq8NMg",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/ZuNUAEnA0HoWdtKYYaGkAw/ySYW-hNZbPn4pG-cj9cb4Gca45spoJ1nmErMUnPySaRHRsakkh5dKhiNt_2XGeIZuqfSyJL-LeXeJnF886JBu94s-ngSRvz6xLvAwaKwp4TmvlvMtQNw1svj7GO4i_QD-FGylD6awBFKke-pCu72Mg/_tYoNNGRSMgQzaPghgMi1wQBo3cbE1rE7eju5VTW_Z0",
         "alt": "스캔20250901_08.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -111,8 +184,8 @@
       },
       {
         "id": "field-notes-on-gwanak-3-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/75OBcEqnSkdq1dGSY7yLwQ/HmDW0LEtAYTJGhM-0HOW6vUp-746z4iW9dyqKgXPp5xCvX-VjbDN1tpL_XIDeigzmw07z0UYYXUtow0P2_wf-YYoQobbnjo1p3d_lxoxXUfF7YqsHiFDN32iobC6rO7Wg9W8DTLQNNsW5UfnlaAWOEJ1Fvl6ZXEkpsVIOeqZazE/SHZdIS5epCSkuJuy03U22v3Aiu3e1Q73O2ldr0sUDSA",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/EFugQjX8YJs-GiKvWsLcOg/6Sf5uoFBN73lsotUU858XBnM0ra6BpEhtQQTXEzVq6h9MovcV9gMOwe2knITuwEBAkom1_7wDotTXmU_yYABOKNOvSbmQIfDoNe7TfusYHdHFMq7r5kNOJEz2SzTtBht0JYjJ-hoE96_yWuKO4BwEQ/htrOd5fvYTFOgiCC8H6gUzbKLttJJHA3iQ0cxCJS468",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/Kfk-5S8NwTyLHDa6kgJfaA/n-2wZ9saI0A3himXeYakV1zXfOERsWHXwUS43d1qcwKTSmuV86jCOo0De_WoJsBW_nRx4MNyH86r8DRXqSHbH4521_Paziofj6iKwp4KczmX1ipCWW3P7AWJaYb84BtTVgzhokUQPEwrCgne3Uy4NtcU_veaMi8yW4qaWhpdOtE/VM1e5V62ewZ-WpkP8TNTaezYZV3N6vwyqaKOCpoBRac",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/iHamfSvDdc9DS6l16vu3JQ/LagqtCCovNuz9XiXgpnkJOpN40KNPlZQH3MH43vOrA_cKo-au-mN0B-ni9ZhqzMAoXu_9tyICD8Z1UZD51wt0TEW_3w4Wvgy91lMWMME7xF8GFKsRUsN01vWi_iCDbN_B4xNe_GFXdkZ95TvBAxNfg/SxMUWSByKtnAFtOr4B0B1zwVjuXBAeeLLvyFfzqHHBc",
         "alt": "스캔20250901_06.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -121,13 +194,14 @@
         "layout": "single"
       }
     ],
-    "tags": [],
-    "medium": [
+    "tags": [
       "Editorial Design"
     ],
-    "mediumKo": [
+    "tagsKo": [
       "편집 디자인"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "design"
@@ -136,7 +210,7 @@
     "id": "recScBrsgz8v4GVcC",
     "slug": "birthday-cafe-pop-up",
     "title": "Birthday Cafe pop-up",
-    "titleKo": "키보디스트 오다준 생일 기념 원데이 팝업 카페",
+    "titleKo": "생일 카페",
     "subtitle": "",
     "subtitleKo": "",
     "year": "2026",
@@ -152,16 +226,19 @@
     "roleKo": "",
     "team": "Fansite 「Aerod」",
     "teamKo": "팬사이트 Aerod",
+    "personalWork": "",
+    "personalWorkKo": "",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/yfFYHt8V3A2QcUlV8ATukA/yonRrBoYJWjvqEXuOlrH4r6GLUQ4G6AM38sur0nBWM1Odl5JBszUpAdgi_Xa858qbYXNow26IE3fFxRcsA0o5DvmM_GjGHaAdeNACnWaLSQNjAJ4UzlFv9IoODxvvT79TmHSYo4kQ0He9Bfziw8LQdgzWu5BReM0O3O5G7oeLDuLjtk8tNLJ8jHwmZiqjuW6/3_qasuFZrWWYTEDh83tDXhOshVJYUcdmf0CVKIm5qZQ",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/1o2G0rjXEKoBjSfQoy_S2A/L1cpvcMxWPurXZHXNkqqvawOEUF-8Lp9ahs-9D84-HTL4MBjtyg_ufdV1qI898BCBZOw97TgFWzy_BiirbZuqlTT0Bg6hdNR1z9tVoEGW4EKniLxp10Q-4J22-GKX5CnjKXRNeOYsMvJwtzSfB598g/02hCjpTM8A-H1Z7mZUo93-96jxhjYFgFmL8WgFR5q20",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/c4fRlQ-y5OT95J6GWJxigA/zEERDawwdIfFHv9uyYpd5oPTR-t6RirkOwuFHZcHk3-S9eLDHKf5VAuOUXlAjP8hBRSSn3Yo7Vtqc_T8GneD5cSaQGdQ1SRRxqq1WydwfB-t6Wc0lExHnu_f6zXx8ZpPapY_z-bHllbVihjnyTywwmqbFtV8D6ukyi8q8XL7ZrcrmnCReHYWA_QaiR-2qlKF/iSm-sEp_8KLwgy-Ky8l7-PGna01usBY5EGeFuj4BNc8",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/phKnw9VpXDVPoJH34CzkkQ/oEsmY4k1CighytTdMdUCUPVce_r_5kHDQ40k4U6G86dhH6H6LWZTdtF2TAd6pKgCNkiI3uk-8WL99irkoTYwFP40FECvOm_S3N115YwqtpCcmlKcHQYq0JZXiD4JUlGFjYnsOX6XQKiLot8-QXrg1Q/vIDqIC6S44u2SsVLEkXG39b2yTT23FSyNVXG9WFqZhs",
     "externalUrl": "",
     "images": [
       {
         "id": "birthday-cafe-pop-up-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/QqzHly6mSAplrdFKnzhtAw/I_xlEpVaLcRbOCuTb5f54B4SnhvNpajSLRaXjpUBGRqte6HJlIta4GKf3bZ4dEjhM38-NuWN4XYS-9yy6buh7PPrkrpLwcNnV0IewnfNfOW0hy25A_ZCesKMJd0r-uUKrgaOosD6RtK6_9laXLBJvQ/0ckfNwbmUNFjL6yGErIE1jFfD6zY-qe7LhCrKM74pwo",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/0sR8_SYg0F0IuxYiVnK7lg/0xbgZEdpY5U85c7wrMzeedB2EiPfSZGdjGv5yZ9FpDKFuXS0nzJzTNtlEPKQOdPDZjLa5LmVmfCaYYoRG8bgnzZeg2ZsiADHpL8OaXWimKnYHb9ecQDDhM6Ehg0cdpieliJuFZLgHes5xhwH_2M_IQ/8ERbz2g5lAizO8K33BBEAHQ6ASIwy-w3gZgU_-RVSUc",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/ttU3NBJD7dB5jDEVnv8xMQ/ooAHgxHKHzKbpLLWRR9qxQLXqiQR9Tx5Td0gZoJRLnGF8ytfhNQlJnNOg8v7lP6_Djx_1YHDodeEUidaShj-cyOY07ZHVd0XPTruD3Q0ltwLyrPficZ6gudBKNtDCCyIqKVx4kai-QM9kECqy9jklA/RNfFF_2JJJ4K4_v8kvHSfFfC72v6OiZSV9HbN2mqJz0",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/PKx8Ih132WUkwxmcV64ePA/moStGTsv7YZ4SrHU9ezwRrZOR7zhdV_Br6HLX5atL5_OuO5_K5VrDnEI0z52Bbwo8m6WNUTapvNK--NaJ5Gxj6FIcKmCL3nHDSXRfcR7NgSamfMUATFKbjNK6yTiR_g3comWLk-FkQS7MVPMlFZwjw/kur47lXUvrKOTQxDJcpnKTzMOZVkJz5ZzyS_lVo3P9E",
         "alt": "생카_135.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -171,8 +248,8 @@
       },
       {
         "id": "birthday-cafe-pop-up-3-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/I71cGdw9Jg4R36aKTRSxGw/FLrZivrN5O2LQb6LDQueY8iUQnhLHz_THhdL_OtVJSH7lEMA3UnJROgCndMRCuDfmBpKYkz4SGEotos6k5Gik_n1kIpukWPvH3vtXE6xQpp4TDHd2FkqLRhTC3DPabnuvHn5s2se8LIKyetXbW3vdZPu5yi2NoUgzPK4_bf_FtBy5IutFmLmWjdlpdnxponY/I3Z3n3UJbaMV6xPYTGWm2zyyx37D41TA7H7_DafpxSw",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/uB0aD6GEDPEXEVFiXdX9nA/rebcQIPNRRrVNmKwFE6pkOpLq4NQYN3S4NpIYldFxRvuHCQcADGW1XZNODdsdL4sxIHc8a11MIQhETQhNFVzM53Di2IsUBx-cpSeJbwXMXV1bJDe2--9VMRZ3WOCLk_hRZtOAHV0ydpM2YBLgTEroQ/UiEgny8kWM-CJZP3IgBh51ewMpM3oovy-OUymhK6UzU",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/2OWnUYcbdBdoX_xAUDi9yA/ulDVgvtqSVjQZtOJY0GWYMpBIOAMUcKd7R8dp9SwkGG1EplK9dc4od5pu2qznkT717zAQZmApyaB9YtyVz2OVw6BK62sOncOXGCwoyAu1NACMkM1ufcIes_4uO7KxjdQsXXAeVxqdXcKxZsqDlBG8FrbFgv1nlQn7kE2Bkbeh9nWsYgb0UkRFVc5EZKurWJ3/BWhhEIEn98WknL2QjsmWjK_0bASO0F7wQhYhQrR2LEQ",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/3GagmcGQkyo1FuGQ017UlQ/IOKJfWEUTaDGRnVfKE9geNkiTLWB-QFBqyxsnanDY3CMM9btOnYudvqQra-W4YQkVuNUnLDpGbndoNupZ9pxshFOOyWEj6pKFX8aP1J_vzHjlCnA7ws2HDT4j7PNOMIzjtY_eYM8E7LVP9LD76b58w/lC4MFHTBuCju7WShkIFczkpkeWRmhahLKuyEwVXNaPQ",
         "alt": "TalkMedia_BW0Oxr9naInk.jpg.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -182,8 +259,8 @@
       },
       {
         "id": "birthday-cafe-pop-up-4-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/Q4REb66lE6ZbcV_HD_pDVg/NXqDskTIErHzEcCBfJ4FAaT7AqujSkJhtqktWlV2F95dSoL5dcyU4PgIvwjd52xOJmQV5Mal8UPzrZkcaaoMhu7fGpoW2VzLauYTzgSXIXHK9NeOssJKNAu_B8fnV4dn1EITmTRC0vCsD6gSruOT4A/njWPLkkSLtWJmGuaWJDAe8qjONDSpbfDD-555Tkgv3c",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/85sYC-jxJgJx43MzdGim3w/8a8KsfAab89OISR23oOX1rWPVhJFlamwgQz53YWkGegrKOIrg8B5Ek8Pfp-DARYPRlVbQG7uHHpF1XaUbDNMlwIIMy-lm_GsUbuY-BMiEXVSOrLRcUpan6Pq5p5KKypF7xw7MTdH0NYRc7o0E6SCIg/A6_USvTwKuoDXobft932BzoYLIGmBG5WKkiuzZ0ytXA",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/eCbMzZTV29D1CjIIi6gMKA/n8XPz8c-UfBwVGM_gml9IPi59Iwb1Rk2AJQIaBoLGUIDG5jb93s-p1I-frr1IkpifXzWS1Wn_uWURHkutQCHDZ4pqcrMkaR2KH7i23vBy5IjEgdMytqFGID0Q8YhnyuWxkuHhy5GDNkIkmp1GkrWxQ/O6qwdiRAZWBN6-bpBfNDjjS-YifulSEJnw3Dj_HhzOU",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/kndQ0_JLrp2sig4zq_Sq0A/iIorGAuGGgsNnzhXd0ytQNDdI6_vua-dqkWCLg0GEVfxSD4oQFAt6eVnekgSvcVxAiQbTxP7YSOoDDap2KkhS07ZF6IH-IRsAgHHWqF6zBhgxZggTWHqJb6veeaosWVe-MwQCw37I-b9uO_JCYLc2w/ua_0qkjI0tQPIY39D-5Vv6-x8sBGUvljLnLdBpEk4Sg",
         "alt": "생카_076.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -193,8 +270,8 @@
       },
       {
         "id": "birthday-cafe-pop-up-5-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/hMVGdxUidNqJfFsneaxaUg/cPdWWn0340iwkkiFvzkci9koVxBtKuLh4b60udZklJWef1EUelrhwHOoKlEinrssWlrRqAO9DNj4MBlN9ccPSb1I745uMqL1swxUNbn0kw9h6fakp85s_tI8hcCejSs871KeNRDu0tHSUJMWmC_738nLjNkQmqgvdwUq4uWx4K0/9oYyn1b530-h1K0O2fR7PRBPwa8QgEgU-gX2zZoQk9Y",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/0GEC1GQItTaxlo9nMpNdhg/epiEt9Vh1p6sTYNSSsSauFAewA51l1wIgoG7n4b1jlrEyYAmrfTTqBrXUiQZiw_L3lOZ4ot07Rzug3na7NTOgx_OOf_8FOT5WRPjCo1HJtOE1FodNw2zA7Xc7bUmUmDMieo6efgqOwE4vCXLaGifGA/k_ZkqxBywzRNBtteDwwEcT0cChqzPRyHJ20H7SdCBVs",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/XwrqUd4PdA1Fz6S5P40l-w/KHKvMiUoTTjLmH4c5SOvieLOX-imw9_a0fx_H3r_lRLkdWGMRAswr4I_1nFcPTq6hhTrWdcauWDOTSviI2moMf1VmPG4JiXxxP4TlLC4sIFfsUtDfM5ND6_Xjc1JYWWJzUgUPotNow2nNM1FSQ9P3V-KQfmKaRPxUNgzi1CnitU/f9MUG04KEnvV4TXdX_-st9uYq1uEkM8E_M6nIqOvxpE",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/NYG6Hf3rdY0HFoE6vRosCA/jf3NB62G4QrJFOe7pZAe81gDHivXT1AfDbPRKa7Qt2Mkhfv4fztJBwU-uBdFPRgigXMaOUgcLpem0irEbOzHrjcwqCm1XmCsQ2nURKqgMSq5FIJ4jLtLn2mW_jJ8TwQxkw-KUc1lQHfvcbQ8d8RYuw/qrgoaENjybRx08JWz3W9pelKiQQC8yO8Dr2qSBD-OC4",
         "alt": "IMG_8339.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -203,13 +280,16 @@
         "layout": "single"
       }
     ],
-    "tags": [],
-    "medium": [
+    "tags": [
       "Graphic Design"
     ],
-    "mediumKo": [
-      "아트디렉팅과 디자인"
+    "tagsKo": [
+      "아트디렉팅",
+      "타이포그래피",
+      "제품 디자인"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "design"
@@ -232,8 +312,11 @@
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Personal work",
-    "teamKo": "개인 작업",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Personal work",
+    "personalWorkKo": "개인 작업",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
     "heroImage": "",
@@ -243,12 +326,11 @@
     "tags": [
       "Web Design"
     ],
-    "medium": [
-      "Web Design"
-    ],
-    "mediumKo": [
+    "tagsKo": [
       "웹 디자인"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "design"
@@ -273,16 +355,19 @@
     "roleKo": "",
     "team": "Boksun",
     "teamKo": "작가 복순",
+    "personalWork": "",
+    "personalWorkKo": "",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/y-hzqjA1ffAVgwJxg0oZ4g/Pq4Wya1v0-kOcs7a1tvuvE-Zwc6dQr2Tr0XU_zDNf2-VJduHV3Jfog_xM4V_2jiTKN7WvUe2x_J0uL_RRykVrEinOVlBI7Wly03TcZJukXI79IPMarxYQqXlRTisq_INIKqRedrzi4jgISGH2mM9yduf9wI1BfaXpIlG5NlPSW4/lfpbbU5pM9oNxGQxuD6kGECKHWkNhXkCZnfPI1xrXbY",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/Ds2UuHIj05YRCXyq77C7zw/0oIllNbH8hQMNUD3yMtFmcpXDE_9kxs8cue5EqCuux7wjESrE9f85k3fHeL3KYgCh3TZJ8wcIn9X2XIinOjUkbZp8lUSSbnFz3cyBx88EpNft3P5e9ZD7DCL6dY6hUHL96tE0YAGld_QNDwZy6nxpw/dnDFxAw2HqfHO69quasOwvSd803nU0JOn7kvTl1faig",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/Yom66N6x-cV_O8boyRdEqg/lSX7LhfgDJ73LmGU1ltOc7VDYtl_HdYQBHp_pqMVXJRoayRLq5WI2mPFn4QTthC5R-S-4ur2kMSE1lLZKqOwU_QVf6FpdwACZC6lVBJ9qSrD06H39FNRDd2wcfdTHvZl-UFdE9YS-VtMVFnuEcgWTErt_qtvXGc_zHx66cSq3wM/m0tY37yR0EXOeuhDuSo13ONAjvKH0RfpYTpjkd4RmeU",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/kZqcjKa5aQhdGb1Sc9se0g/6B2GBWojjn0CnyXEE5RRcnc-vkBMc94P_BknXHtSL8Jy0PvzgZ_SsfzYTu1_aFZ8Asql75h7B85SqzU7xYG26JNKeDC14i3paKqH6KURCOsk0alFdtFvOSfUaRXs37aVK77CX_hOlDMD-XV15_NaAQ/w8lkdvRbYkcQJZncHP0gXQZohSnSknd3x55bpXroeZY",
     "externalUrl": "",
     "images": [
       {
         "id": "indie-novel-doggy-b-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/83xWalqb12BDHGKroUceCA/MnH3_J8hfr7gemqPpQhnV6x8nxeSq8wDJfBXacpRli4haPVKji64fgGjoT3aWs21hBgQVQQ8CCU6xF_Ggoc2CfuGikWrMx6lfkfZU0mQU3v-heLWqL9ccZzyNt72Ymm7XoFTmIJ7VyTlsb7iDB3jjCFjme0HvH40Gzo1EaGORzo/yh9kaZkcD7CQrzA4zQCWE7k0psR61SIeEdEvEWZKhbo",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/IUrygqki_h5bZv6X8uQ4Ig/xvHl_YSFPW-JUFMnBYuRSBFbHIrffPk35tg99bzKaSt6BRGUg0jkRbwrft0udL6RKP1rJ4KmVCTeQdg-WpNSStK9y_SBVGuSg3sNuxsMXdp0FaBi58UQfT4iW0m8zbKzNbWwfV7QzyQsZrFVRR9Yiw/qG-hJaTvTJzJAZkMtvcGNXym8kLB-41u39zdpfURmLA",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/29UJxOWmwBhlPDP8O_flmA/DVKyMTzbWcKhhIkcw8M2-ai9M--Jitl1e7Yi-fVGW09JkPj_whtdE-j1AylGpoZ3-UdHg00dm_BBhAakz7Y6qzTTRP0zLOjWVKYxONev88t44D0lJECnUjHa0f6a4INAo0IFdBzew0kA-iDsGZJai7_1Su7GyorYNe-7lO__EEU/A1_I2yWpWVR3i99dfW2aInfgDmgAK6_CtmbUxoi56q4",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/_b6pIBzJXTCGc17EW-w01w/nvR4U2I5TQosZmUpYDf0R9OUa5DFAbLs5e5IBBHzqsTbZE0a0S2uOFyiqCACBbs4OvATlgJAnrY1QDQxvphMSsBOciIvGXKU0d46S5XCkVWiTfUBrnaK22CuCz9ekp73CzpxIBYRRQcltnn6VMbGJQ/V5nA67y8XtZkkRYMQ7C--KKGJkxdRHaXtQQUV1Csa9M",
         "alt": "Frame 2.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -292,8 +377,8 @@
       },
       {
         "id": "indie-novel-doggy-b-3-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/zcjRVDs5MX-2byj9ezdbPw/V3rUeuxxQ-2c4JVMTDlQcpFw074c4cCTlvayEEM5PJ7GHL9y-zQiAoGu12NaZKtDISi6bYTaeEjQsO2IzTf5up7Wbi3bsMV5gYtqfqLyq372GxjvQs2IiCKWIDlcBVYKOmThbWvfC48oCNgt9zDJHmuScGfb9h_DTIB3yzSpynQ/kExUILOqN69Q0K3Xu8Paz9waBeKrScpAA3oUvE9Wb14",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/sfGaf7i_oNoXsOPHUy-ycg/oCHOie2X4q9NDZq6CJW3d6rNaw_64xwgZvjzqtIsFZ0n3kUMrXv948VjHWRQ9tdXjQeRiacP7M7R7GDUbcPEfEo5dD4H8NhAArpsQYxdGfL-jMjxoutMpCdfwqiHQMDUYxV-qLq4vk_7AhddF6nHVA/G4uebOa4NEHtul-wXaHoHeUcxlX7pximunB7zHvwYmA",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/qxSeXjAEViHIeGsAg6ouvA/AMIbBSiboBKHuxVtJmcxE-oZaHJQjX0rcFKi6HDFMgAIpsc0A67fQMVC7XxzMkL_dAbY8D5KwTIALh5ttGp0HRW-VtWRPAYVgM2Gt15DGgQOtWBWe3a--wl8XJ8wWSiNlJb8VDH_V1Wjj7-HEgAXmZw_TX_qvZtgxYj2JtcErRw/aJvb5B68xh-QqV52Qm21XpUoGH8UAsITOVdFhooRvoU",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/E1KSB6zw2HSNikNO6fw-CA/9vHXkh6LADFl7_hk6pBP3Rru1nU4gqxiYmmHKHs5ZyG37UA1qYC3l22ZYs5kUXUf__uLL23nA70B4nnyY_RHHjpGqbcF12EUTZZ5H00FEF5wRLk5wWEx5G9NDk5swTazsM14Ri0vxdz_rOQrUfzPHQ/zzuWvrobciN71VBIDv1aRkuJFSjr07cN7q8c0S13Oek",
         "alt": "Frame 1.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -302,14 +387,16 @@
         "layout": "single"
       }
     ],
-    "tags": [],
-    "medium": [
-      "Book cover Design",
-      "Goods Design"
+    "tags": [
+      "Editorial Design",
+      "Product Design"
     ],
-    "mediumKo": [
-      "책표지와 엽서 디자인"
+    "tagsKo": [
+      "편집 디자인",
+      "드로잉"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "design"
@@ -332,8 +419,11 @@
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Personal work",
-    "teamKo": "개인 작업",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Personal work",
+    "personalWorkKo": "개인 작업",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
     "heroImage": "",
@@ -343,12 +433,11 @@
     "tags": [
       "Web Design"
     ],
-    "medium": [
-      "Web Design"
-    ],
-    "mediumKo": [
+    "tagsKo": [
       "웹 디자인"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "design"
@@ -371,18 +460,21 @@
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Personal work",
-    "teamKo": "개인 작업",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Personal work",
+    "personalWorkKo": "개인 작업",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/N_eNCpJglt2rGf7A-FDh7Q/Chrp3n8nSm6gtG6i4zGFvrZn1hDYAvACUa54-iUEZj5nhdo0CMDzpo_wJQAbI65AB8gkFpE8WKSh38u2Jg9h5gRccWMOH-WP6vbO-la1VPvaoz7RngSyValfnC2qKt2WT8MmjnVRUc8nfcrfQVXl3PEbUbClZ1ja7rAXZAebkD0/6s2FM4rMcMX0P57BpX15kzD1beft1CxrLHfDgMA_jXE",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/BVpIyy2iSrhkwkZI7p-xaA/8SKhK0Ppy6maBytzkLQdaUh4pfN1be17V1ZLNZURl5CilD-UY0i7MSWH7Xa41LKconcaqtb-P7D4YjghduEseWk9QZAclUIqoyiSyamhdTnyefKMeIbU5Qj3DIQfziTsm98T8mMYCYLX75tsu4EtEg/-jtg6l0P9qXiQirsGDut2K12_Ih_biiO50hoRUbKIYk",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/GWJYGo6VDzXByR37bzH-AQ/o2hkoH-pq8v7yHehzSuZQp0IqHYIVBDzvDf0Nn7ZxzLZX3KK2y2sDUyEt9cqnujrDOe4WHJ3ng-IREfcHeA4XVgySQt9PvnqxeDtZE67GgdDKojopPoVv-I-aTQIchKF7CFlwSgz7QJ2my4h3S90u2wtFBI7wBXLH2Eecs8hQHU/0fmF8JBvsGh4mPQZlcoJU9ZrwKowUKMLI2i9ZCFTZvo",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/HCADMl62ueD293UzIAwTQA/HCpJCg2x0Amp6Zxp2m2nI4uhChBGzeJ7rivJfErL9thRP_73rGTcbCiiOhnCmGPSGe-D_P78xSeA9CDjDpLGHonZasz9mP1NtJTyOrX6RWTayMTJ7AF3i-2s-KOyadce6btg7hAs1oYEDurCyJcvEQ/T7_Ik6BkfpItmJRKb2UiZ3Zr7QeoxRlFTmT9cSgsJmg",
     "externalUrl": "",
     "images": [
       {
         "id": "frozen-pollock-fisheries-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/KmkueJ_IneJdkhXE59XlJQ/2WY5oAjOuzmO6jm3h60TpzVuDXa3IoZNVKRKyA08RKgIi5051Ij3SmcDgcIRTqVvTrhEhjlC9Pdu_hT6uZL0AYSMiieE5iygHaXb1i7_erK_fn825yaClOftxlXY8TCxFBXVCaGNnYykIxY9n1YX5Isd9EKINbccnW4zz5Lkm3s/2cAsmZdPfxbJ79CdpjQ2qk_ENaXzC3zdj9P0Rn2_dVs",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/b_8Ej-pN8NtWVok1Wwajgw/UYSo_c3JdL5aCWEmhK0pZNxUs7YmvVN6zb17j4yMOuM3dVcpVZi7WW6PsvdrnYq_08UPkpTA9j_fmUXFgV_ejgieBIQalBAELlXk0zOv3LF54TIemCN4grt1AUI51b77f-GDggZmcHVT9Tk6HPUa2A/JopLrjvzzTwDOUOhryXYyedLUoMo7g8YS2WXI7ZwKUg",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/LdxvbVXoiYXOFoBlBBf9vg/JBOEjbahwq7u_OYncFz7QE5UJDkRP5198yjiqNxjR4uH3Vuo8chlK3-Ed9FhScZxE96A8O_KIjcor5WeU8c_dQ3bvk2LTMVotJrAbKSoClBVO-fq-Y-jM5bipaoylU9LC3o-73EmZI3Iy_VSClEFIFNvYcT-REedHphzYED4a_M/zAaFQG6ky7yl2cMhWzflF0Pbtw9PoGYxYDspCrq6Xxk",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/hQUeyaEYOzG_Mz-o9Igxhw/hvvmn7CtuwYDyVQP_uSzee7s4362cmZSvEko_87RXPy19U1Dv8Zr9gBqPjf21oP8JX1l1nTs7mCjgxNfNtfeN9MAVFg2LYIjyiVJGNEja6wG2gbwhjPdNm_kY3Hmwin5zDPPEeDRpOurlMTP5CH0VA/9NSwO3OcG9E-3qMArzjHynM622lBAgmo55HANgdMFT0",
         "alt": "IMG_8110-2.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -392,8 +484,8 @@
       },
       {
         "id": "frozen-pollock-fisheries-3-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/rN88vYbYYaXoPfSlux0-WA/6zqxlr4jk9hMSmXLUXFNeVojmXVVnbaTVCwdeSZmxu7VcEqgNgeo9hcIHCGfTeIbyyJjG_5pgu7-lyg0mgMruBn4ri6E6zMGGslAX2nffWwA2P890tguyvPNDET_wSjha3r8ZyabM2BK3Vil-jpdoATLs12xR3OAoD74D3FFh68/zPvo1RejZWfcdrbUPXWfaZ9ov4kI1_EA0zPAn95ApFc",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/_-Ok__yPuJz0kV5Ia1mozg/XUPFIwc7ZJCeFpM7RgnOhuwIBonb4760gwViTK6pXLIgfR46eUt3R34sLGyTBS2SxTlIOWIFiIf8r_dxUjFs1Yq0OZwnpp3viEYOTxDe0kbFrujxrookjrzV-7VE1cZWdVdLlAKqiLRU9QnV63GUHw/f-gKI0PH6RnfQcwqYbVBFxFAXn40sqTzUiHAyG9s3bo",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/racyWwHRixNqm6ZGF5gn4g/C-izrNnnDXf4jy-jU_Ehzp6COPTGJWyBhQ02FNH-iPKYCXQvg1YX5AC3RNRJoEIKN6wy-0t7epI_SuArPWKGLODnBItzKsQT1u6_DTKmkdalQlT25esu1sOsHiPAgxlH45ylK-wwEVXr9EpmXhMWoVUpbrj3P82NoH-pyU8cCkk/p7WZ6OHTmgUnOw8u1fhD7xOuJ5l-fjHjWQF8tzyVhFo",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/vHTjL5GrOcgbopatrTkjBA/lDtPvmYFcLCrQp15kn-ikW0tSJbvff4u7KwC6ZJqg4HHIpOyvPMacECG1NZtmVc0xMn4oXyhFas1hlcoiHhD_if3G5oyS2JYJstbL6jfD9zlCO5zAS4Ib7c8jkjd5YpV_iqgNW-ursj6FzPgEMxMGw/focjlCKFa0FXpACZJ4xvNjg7OgEIv7ikCurimnfewmI",
         "alt": "IMG_8120-2.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -403,8 +495,8 @@
       },
       {
         "id": "frozen-pollock-fisheries-4-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/GcxXOs8IrvAcyPeRg880tA/lz9TOkOeRuxoM0ES5Yf3e6kgVeutN9cO8FuDB0w7ZC37Vy65dMuT5lJURTw-8mYiSs5z-NCkWV5pHE9bJU6wjiFHX7SZRRcqq90qjj2xJ4tKsL2DjDleesHyG2uKXTFQTO5t1mB6Nx88NzDU17YfDw/Jazo2r8qhS9VvzH5hGePs6Yoh8HWNlBsJ6yCGq457EE",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/RE6ahYFS6RHOzV86V1Tsxw/CPSKR3hA7Fq5RF8aQx9sY94Y0BiRY84e_ixlUzNVxqtrLqYjju_JVsJViN8WZRGYs4lwcPgAE05xnjhBouLqXZB7QLGdFE3P_SgTDWQEwshxW5Uod-fVaeTFD1WWIbXxaTbXKmOrGK--SPJqjWkCvQ/Vb-SPAnPwCOUDFSW3krEcYc9D8GEfGzauqndvOg6GrY",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/dLwtdZJvg9HSgkUbfJpnvg/0pPvohqhf0dDld0DbPdNaGm6N4BLehY2ZxVMlicJMAc1oR5VRyUS56WM754eShW2xFuXd8NTJemDNzfg_fIaWhOhXMRmnzTK3GApoqT5P4FPw9qTu2poTzfg6c_pRsUwQy0c_E1RCMFuJ0K1NI_btg/uM0_QY-fVG47S9URbxO_5hFTRlmHOJRQ2OImvrlvE7M",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/_FE_38RONj-dCeF41d6qbw/gExKhoYXFkwt-xcW5McM6djfb43lU6vDTVyTyS9QLOl5XA9-4w4twft44Slc99lP1TO6BR15vnq5ZOQSIYdLCB4_gDFkhbeTeb6f0q-Gp1T0mY1-ASmrjnEq5w2aWzZC3BlSbFTRcxxQV4GkSHDBUg/up4j49AlHYmztPaVxT8MxE9_l7nqMsm7esS8tKMCIYc",
         "alt": "디자이너 동태22.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -414,8 +506,8 @@
       },
       {
         "id": "frozen-pollock-fisheries-5-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/s2m2Nn_GYWn77LbyBLh9ow/KoQ_EbHtY0XNsRwmha289l6xdvSU3owPEv-Ue7g7i9y7t9CAbemkz1cQMwTJXdl2Oa8JCsuvB7jLbUQggyrPl5EUMcGdYu365mcbtEGBDUUR2b2_KWRnw_xTn9u80Jz98JVg8M8AkI43_jMBA0mF1A/A00tpA7anqo4_cSTR7tjYE36tVCxjCmzndH-KOFGmoQ",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/s4v4GzYEPLraS-6lyXeBoQ/-P4bQFS0CzCsL2FrxZ-61ugMJeAYjeEsLWj7y9Gjj5uwmXpSpvXSjhw16U7Cnz9_5tM7NQrdhNSJsuk1qSeOGVDfSZGse8ekz2oDvID2Oom9rpV5DMKeOAqPwhZDbLWG2Hy4c79BLxD7peXv09RRpw/HDNX-7reJ03CJoM1q7FXDwRXB3caSH1A4Nlr9ofl33c",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/XeGbN_i51SDvLNdmm6CJDA/YOgiJ_imSbqzkbcVQ79B07uvOVg9XSkR_Heeo7ZXw3D5vmcqZebIuzy5Rp7ojIklPHblV_RBUq4EvqvsviTwqdWXN5gmb4hyJvKVQMNq3DZESg2y6knv9kIx8ND93paGmNt1p011FHftxbwqczElpw/MlMTEy-l6N4jufDfg09VtAcoTbGLHHD8KAYrFi-LI8U",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/UNSFMvjrrq4b88HPCvOdjA/ooh459RQZp-swDs9_cjFpdlJTXXcWbUeVlRMzV2j7-KnILDNPTLFjyDwNOOw0N8r21FUViv6n1lkyJbmbUCNsk11botG1k6EpS0Rh84Zq5v92FzR-dInsSsH0TUedOzDel5qhhPsDhlIlUcNWM0DXg/CXZ0r-5OvbEHH5D7E1gDCFV09W9AwYLWldW7okHPLUc",
         "alt": "디자이너 동태33.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -425,8 +517,8 @@
       },
       {
         "id": "frozen-pollock-fisheries-6-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/QclrUC6DUfgO1biOuV0d_Q/XoMBgg-m3q_ue3sTUDyeF41NmYZyvHnnIc-fptl2-DCRY3Il1zQzgvCYr1Vlf10Pc4_HE8HoYEeUUO4xgs_YUMn90RY0Jtl2BuwNFrrBU2Irj_0ybkssfnPB77_XaNm-7AkSln6R9zGuta7Vp8znbg/sDvoE00adueeIEj17StNwFzdetTPDqga1-KCzHdjdFQ",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/K4mmWKgxbgY30WmOj7c7CA/E-EHIGteztU0prO-6t4IVGqGttuS2MGzuIhvGYR3mi0ohCBt7s96pj1uLEYOZX572pkAwkpr4JRB9ioszFUhLt8Wqe0WXZin2wK52Cjy4qi60-KDgiYrgYS-6dtVHtN8JZIviuH5vQG1Ymv8yP6uaw/ifnDNOvkvpiwZE-sUnB9rugT5dr_QIWz5MjaL3VTdOo",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/Gh103PtX7bNSKyBy_NxkjA/3-worv9Qc33kg5PQtFKjm9JB2arccNtYLxPyeHJntX4z5qVVVbhwaYmoMkBzbxH8KylFsa9X3gZnI597TMnyRGBHttRNMAX4-2Oc8bSd9dJ-sPWZO2AHcpUx-aFfP7WY89jOdx9S5kxiGmpzlVr2Hg/qwhV29aCnuZVCFTrmg4tsbWydNouqykYBCK3d4f_nKo",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/6zuFO92Vpyn7ISVTkfjeGA/djbCnKO-83CqKQyZvlCdb78kBNy78MRAjEbaiM22YkY0KWxm-90ymwfiTVpL23BEFTcUL8eZ70s_g_Aqz-Z2He-TzXpslZqNPBfDESqifTOs3_VGghRv4shCBi4gwGpAL-87eO1-QD1np2662wyWZw/Hm80pywvJe6PvCOFsFr50745SgtwbgIwqEEICYYoHh8",
         "alt": "디자이너 동태55.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -436,8 +528,8 @@
       },
       {
         "id": "frozen-pollock-fisheries-7-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/jRnE0EYCPqRvYFpUjFrbPA/ce0FURu5su_JXMBZh8E1gfB5HqCVlUWS7rPGEWnXCnB0Ujuy7CoaIX8vSp-OfR_3raxXwvbqcggz3a__9_6fP-sETQZHHaXRychl62CRug14yNmX8ZdaSSi3tOnF4K6aGi9PGA6j_edGgnW9FbVPAA/rzH5P5VXy0E7F_duwguVOGeQ_PCQu6wTAxJAiWjWX7Y",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/Yr_0SP2MalyR0iMm8naRJQ/HEmQ38GaX_TWneWtu9RKe1RYpfeJ72W_h9ZHvC6m8bONVi5a2E6ScS2zVi7c6_4mKlAP7RCst-OzzrDlmd-kPZhu78fYX8uUasVJKLIvxwrk6RU5JRcwq8BAoSBZyJSKpmnD-R1f0KUnCPrvIY4mNg/XgyqlsS7YniM6FmKMPRUuWRac7e4Plwwzbh7nA9ZY60",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/xDIg8uQ71D87UsJ108Me2Q/OI_P6nhQE5V8lw4Yb_hHfgUhrQXAJRdk_b_zOo9QbxOqZDvjbFGowq2AWI2CAr1PNPYeDpTi07u87g0sSo3vMsXC8kdpdn-4wNK38IATVHLxnJX4gYfunfdKYNdLX2M1u9pGyfJtFiHy863Jr2hyfg/iFn0_f40KNu1u8i5Z9ZLAR1da5hY_7ZdCikZMFrBrG8",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/5mzBAFGIFConAL42noUgBA/1Zh01PT_YoR44n7-83z_KB1Idb3MoCCNdNpbeAUiQVMVRhgahcpeTUZD6aALz345QJGQc2PW7rIWvugs4goUVnvQxX6e6JqDoslF1iK4UiZBfhTXzcmdjcja6XFzDcvpmD5URS621uMPu2ICcbgz8g/5dPf3jT6SpEPJrZWjWxW2cnONOT4qZxKrmmWAW9hsjs",
         "alt": "디자이너 동태 4444.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -447,8 +539,8 @@
       },
       {
         "id": "frozen-pollock-fisheries-8-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/HPdEgBrrnsxDEM1-Nmnikw/eEiMrh8LBDG7NS6Q6zR_1M5aR23iqpbgdfR36qmrFJr29HXBr78_6COXDuA-kGcuDoOjLJGr-a-hyZ7ErlmOP4FOGrQhLXtxKNBotVg-x8rq3zM4n4zPfz9lbTht1Dm0hQegQq0gv_JE2qlwvepyzA/KJb5Wo8G_pTBlR5F9kYzqRG-9K2zFEg2mlj1-B-eooU",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/GUHyjLmRXr1h3LQhSIgM7Q/Q_VDxSDumUfJSt5es7XPzZXpJtu18GK_es_j-x2isTQZUbWYF01qbUKbkL1bFm7NO54xUOWQZO-YDYpsy2O6froUAF5xjmFAHOzmM4cQrhz0t1vGdShkynfD9Px-azKq1JwOZoh1JnNrafwZMgy_wQ/taLHYnGgYVSuG9bbp_2y5mkOikjh9x5FGeEMx-0169E",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/N0R48q68CDgcJNwEygoXtA/oUvQX49nsGVo2tqycxD9JqX6X4DV_VNx8fgRqZ3oxp35vXBGKG2IGn-r6T7rjxv62hQMX8RsI7_AY9SJPd24mnixzqO626pVe7fvzNzFjEfghhinI8k-vWgMNakk0QR3tx_4RJFm3cFHtIk3SCasHw/_ZQVa7_9Fv978mL_Q7Dvy7PM7KJnNz4C2wWkwaAKqHk",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/ZmR_OZl2mxsSxpsezDKjcw/EdeXo1QNnWRJKuvOM_UU8S7e4i06bGkKHoWgWh1Gn1ajdrDGVvWkwaDHbaUsHM7NJ7H43GJy9tA8xCBRevWZzWYHtqY_32zySx4GnWwzTgVqhdS7KaZqo6b2odsvpKqeQZnWqPIEYAkCn_-zibImMg/BMDkqtbeEdEO2oIDD4cgAqstiCkGmbKZOHNXlGFHafw",
         "alt": "디자이너 동태 44.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -458,8 +550,8 @@
       },
       {
         "id": "frozen-pollock-fisheries-9-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/6dJnKj2toi5AXSeOZ2hKPA/2Plrq8oSGw4DJVooZj8EsZNh5LL_y1y9KQHe8N-d0C2wn6YHAPssvUIsXlkIYjxk7iuoOGCHbGMPJzkUroOYoUEv3_N6_3NeP_V8MVXzu_9QqvVAo8DSCr2QWChhq2QoQ66yiQa-OSmxWkeP89XfHQ/zcoL_pHkAqQjNbDhunWs8LpR2KVpht9RJRWgNxvTRX8",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/YvJ0hoCyg61ZKZkt2mYNCQ/-rGLW7rdGnvbeaC9zyYMt01-rS-s1iU3xdUiZmIwF71d-oXShuby01k3_is0YnhYi_fV1WsQPnG49VGFgfTxcX-lFx8Q1n1qPYckoisLOdBGU2y1XuOVQKVMgGoqESbENy6DT50Li7s55KqShsK2sg/MTX9uEC6AALd8pR951rQEYKPgUfQ8F5uQ9dgoWCfqKQ",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/nStRSv0LdCdKglSiPDum_w/ewnO6uysKi37wfc1QjiL99q9GOCt4TI2XpsLyy2OgMLg8_ZHfrY-W3xCzupQu3naasxDfb0ocKkrrrE-05oxU-yn4OVE9TDTZ360VaouDqNR-OwjHR5o7n7tZAsuqauUUdqRkfbzHz1QmSYYqL-nfg/5rkoT8jXH_iaj9pVqS9cUkBJg2VdOUgra-RwcSfczCY",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/p77NcYys924aqOCfFPSBhA/d2QSiCAKNzjaNJ6MIfFPhrT5YP2tjnlK13843_alp4R7ywS3h43KWdgP-Q--j9ujmcQPR3nr5zt26u_ZkeCPHrq3Pz_4T9soueBZPecS8WsDewzwJdhxmabPd_Z0KS8oh6eNmHsISY5bI869mR467Q/IWav91wYLUGVNQy-p0Afz9fzC7cwxZyQiEjrMx-Ue6I",
         "alt": "디자이너 동태 11.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -469,8 +561,8 @@
       },
       {
         "id": "frozen-pollock-fisheries-10-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/1EwlkK-GWxqXdNHJNJdE3Q/pcgcDvNcNsH9hkz0U2PQ4lg17QMqwL0b9XP8CfnH3m4VSDnyY4XBlfVBS4hfyq340b3JuTr9oG5M9Y2Dr12vRVtf4kSgTjcVeDttA5CxlkKFTcj0jXr57kvEQiKoWvbanu8PDwrLPSWwkJM91_SqmvhfrP9Fk7w8TS5j4dn1q98/mCTXcBv5CNenTK1Zyk92JBwX_Yka31OJDtkaTnKIe0s",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/KQ7GT-lAGSdyuUZGkYMN3A/CErHIE5m79AzkE5_oOzuSGL7MWOchGINVizHhk036c14y6A-5mfoXhvLVON8-hbU4KJt0iDsCOcHkBm9zdVHURUVSQuAsw5yXMSwhTqbt73IsjT3H52rDkCoUYwJ4QpZf3068VIvtWBMO-EbnbDPXg/qsMI1T4KBeQX3QbwdxF6oCFN-0vmZBHxpd3F8QwrJlM",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/u7hgmtZZavvl0fcIHjG3tA/uSOW90SiUweUqfE7M23RImIGls4dW6K-t50BqMILY_9IJ-ereWps6ycf4O5QKgOUoIM1OSc8sR2uq72Q6j_tTL0wQfyXtEulEm25l6o7uVJawduDrb3wKJ6jLn-iBIfr56jfeJr0-duRN3IeRa5owz9IrRYYvfhTxql2tQ-tTSI/lYmEURSxcHI2nwzVYhMb1mZNiLvjkzfRWl5nNq7zVjU",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/Vjd0S2a-S62BcagLMmSqsA/bHo8GaN54VcvytiXWtVWaCbwvbUQyfZDlwFndQR_quxsNT1Vd35BtaEoIcj0EMGGYE0a7i43jpH48rWYFY6ZwFqPvLQjcmHwhgIqr-4N8LtyX6Shbp832g4OnYtulY0X0jNI7oPvKnGVNdQEvod0SQ/njo3GduX6sNdluCGqNWNbcly6-c3t6uuoBTEfSeBITw",
         "alt": "IMG_8124-2.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -479,14 +571,17 @@
         "layout": "single"
       }
     ],
-    "tags": [],
-    "medium": [
-      "Character Design"
+    "tags": [
+      "Illustration",
+      "Product Design"
     ],
-    "mediumKo": [
-      "캐릭터",
-      "굿즈 디자인"
+    "tagsKo": [
+      "캐릭터 디자인",
+      "제품 디자인",
+      "일러스트"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "design"
@@ -511,16 +606,19 @@
     "roleKo": "",
     "team": "Stay at home",
     "teamKo": "인디밴드 스테이앳홈",
+    "personalWork": "",
+    "personalWorkKo": "",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/Z35up_47I9ebD0Pp5EHp2Q/ryQxG0XB2hkQWn2ady9a97-MQ791izmBkV5WrT68IzZ8k5pZmW9pMiNa0m5qESs12IphwwZTyE9MJeNga-YfcXr0jnKBA2jmzwKRkO9XbZw1FvQirTOUFutZF0rPjzmDGm_9BFWnIz2JqMxdUII8wo8JmzvdpngGsn1ezWcAZcAnqMFCXW8v-d4iuaBddaBz/r9H50plvni3dnJj-k3d7FkmFqIRkKTp56ehV75RiqzQ",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/e87SqOo1voZ-YPAh5722Yg/-ZCbbUltruJmGv0FTUqrR77zw-GAYm_iA1IQT6-P3L2g7VWF40GGSgtynUvIi9s-b2YUZ_OLZ5oZBwGiYzqRxPsUIAkKYnxGNcLtTZoOcB681galbTqrnUU0gNqPPN7dQd6rQ39mmC9eD_1Ieb8EYA/4nOVXFeqgIWDtGcsl-JVwtzb_qn5IjuGsfvbYntbJBo",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/eqDM2pwJ7Acomo6bNep95g/ZBP0BRYfspKmF5tmCxEVHcdHdSd-29JmKkmnorDY3Vmw2aV9Pc5SQX96VYMtO9mXN8sQ_LxqN1D15rZ0RrKiLVOcHxmtvQRjLg-m_WR_yLh4oIA3E1KQoYRJUn3bPmn0euMLG2xH2YOZsN6KrlmoZNbknvRMXoFfL71AP84FdmXQLRHNbexm-5-eM00NRcSY/fQyTzo3QHK5XU-CR1brNX2bGtDXpiwrg-Ym9iln0ht8",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/jpJJXlJRaUBMKXgXnLCxtw/JaaPuCgPu7d1AOkVs8xF0w9N4UhDaUkQAD_14zrXkG7LeRohfPT2ehgAEQKbLyUJxALvPa8WR8Zxksivp8ZfIO8VJy9LMj-C7-PwK6uNvGItIsxPt_w-UWP00LjHIH0n93YMDmWk--TqS47l8to5RA/-rz_ADdJ-Hhx2j81GVaChZnUt8K9lsLBorpXYfJgbO0",
     "externalUrl": "",
     "images": [
       {
         "id": "derinkuyu-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/tG44xjr8i27LM15lpump1Q/RYt5bblbmVVU_HknYUNzWHOrrseZ8VRdQoBMVvs14d3wNWO9tUZJZFQIB_JklL_P863ZolAuSuYUaAnuJmLC9nBoe07pu4WCCpI2Td3Ixx-LzCLJRUALyWCGBRSL02xGLoeR20WAJ2BcoN46Z0XMbyvo8xDQTEHSs41u8fAX4-kvFhNb2ZGw5r-DrcHiXI9g/7dc3pgQ-i9S2W8M_jpvHScEHtDqEVXZV89_6wzSn0UI",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/uJ3gObiLF_hl4alWohHiuw/0pzBLb4jMVnVF-SyVzRxShUOoTSDWW41lFjP-PMfxKTRDGtfdwd60tfHr2_ddw017q5mplCYfMb8Uf4FIwuXT4lCeIXwWrlLrjuL0xEvXX0sJnSZYRcIfYfmSQWSeNpcoaWSYNJ3IJksJ4mPlhARRw/xMjCYV-iD3hK5X_0mRQIa20QK4N6-2pimA-fDb0NlkU",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/sRIS6bPNrCIl7JFG1imG8Q/hYXR0o8WuzDPeH2zxpgVDBqE5FXIfh12xCy52w_mXz1DghJRR-lQB9z627iEXeUQjzr-FI9vmouDe5iqlCeEiUiND0TqvsyNZ3GspqspsfcjUzU-JM3t5BJef1x3Hh_FcsE_IAbG1HIzJ2P7ZLcQdMFNZ9euIjGt30Yi19rF0jn5KMyTxRuJISHDQGZe1KyT/AXWzTPDV_CdnU2iNpIGFqkgqXniwkNBDpOTDHEePtGc",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/oZFHo0hi4_KeOttn-i2-8Q/FhOOeFoamcMHagVcBVnUGEvwTSAa6aXpCusfJLp-kyxvggPssHKhz4KL-XzVkEccoHel_1pVTwT2CjOYW09F7ArM0ucgICfX1OR3xqypCsgVBWI1BFJHkA-HbkaM_lYI7GgEjMupKK87PgDgVBEfVw/Z0BLBSTtZ18mDcpJzmRx3Nozvq_vFli_fP5AXB7cIKY",
         "alt": "cd-composition-2048x1197 (2).jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -530,8 +628,8 @@
       },
       {
         "id": "derinkuyu-3-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/Akt3kXY9WVrly1Fd7z_DKw/zLa7SnTiiTW0ZNyAidTmqz_c9faFsZmZ3X342eQoKtP3hmCYkOAlnNPXcOyAnFI8QIdFBqcFlDXQnicX7TLxQjb3bRsvAZii_VWZMoIemXKO8nyisjNrUastsmitmBg2EWAzHsGUDLWFO-q2cIFRCTC0JtKBPDGKGiKBTgCEbVwV-dPz0Vw5CnjbjvgtIcPK/OiEJJRGswvhNlywhgakAlZOeXuyrDGyoyusvMqJgCrg",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/d5k7cvaysDeO8GdB3nGLdg/vj9f7OYQzdoMjiviZUovZZ4G9ZnC3PfL3Wx5UQ4JoWcL1Bl9GE5WvO4rfoGg71UaFojrTqauJ6tXT_LA45Z-r5SJv37uaM-Y-yMzUn-Bwz1n6hVWlZm6HPcSPRKer3HBdeQDTPDPfRBetrCEtLGxJQ/FcE5pqoUBfIxgUjCNdiUZVIlMhErzYDvYh5c-qLe1GY",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/OEA026tPZ_alHHfm05ldMA/RamQFfdiQCZkq6JjncpIjjW3fV5YnsnyN8wPzzLjzHte4rCU9GUl6UWzIAtKmpMZyNPhlK-75b6zpXvWx_rZ6GXrrHbdcg1zE082AxHpYaAaL62v4hvJ7Dq3b5KXs5Yv2h-9Zoy4R9Qv-bfdv07FAre_rutpo9n5AOmvnNfme-zn9Fszk7BKOBadEH1KNVJS/MiRTR2SrWnigrHd-97h1FLR6oLSsx9AC5RoZ7FSFgWs",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/ABpe_YfFq7gQWqdOhXUWhA/B-4DGN5d2ahke_9ZO8pBiYj1g1E-Z4mVdlDXXaoHBNktdgatw2FQJeB14nQX4Sen0wJXNU9C_plXT0Dncl_32LNY9t8iqSKKPuAqt22r-uC0Wp4TOUK0zyu82DdxCmXinOkFnhy6AmasCEO95vBu9w/ibi3RjR-FwXPbvCDJx7bdrGzlLZvf4A_NEqoUGxaXuw",
         "alt": "cd-composition-2048x1197 (3).webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -541,8 +639,8 @@
       },
       {
         "id": "derinkuyu-4-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/HDRuDpcRH3tfEMcHaoqJVg/bcGhCB6ej9WMRiMQtFw868ZVFYQxhd5DAKIaQNEKWEwVybTTvoauVsjWftrGyaWN1EwDYvlG_0SGJ_78QeC3ptd2YF_e1HjKfxMXWH5qF1B97PLL8_PXUu76d2pznrFeqVSx-J6xuW_lK8kC3E68DVlgQBxDj_yRODcnt1TY3mtxQU45jGMyIb_cGtpy3d0C/0Kmr4qwR4qua8IlxYaPhttoXWu4ZTrLlseookA5_FUE",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/iZViClb63_fxQXpwSGFuKw/_q2SOHUKpPYhVu65_PfgyWSzDORppdQn16M5mOxbbs9AGXLdMfIzlPGa66J2yxZ8p4ETkIWP59FyOH4AC5REbwdj5NFckItLVhscFtcVmvDJtK8MsW8N2yzO41jd8dOArqAOYnG_Iki2fxJ1zC0dRg/-2_Rm2AHKqyjfjn5h1uNIWuV3AXH_BGUSkSG8VROxEI",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/S6MVm9-hLvOkvHtdxafrMw/Uo5MjxPPT3_VdGpOBDz6qDyPNQTf4dH_vPVO5b95hrTppHbsEeGZg02UPdKCKxwaoDDpbCwSZ9MzlILpp8yidy0y4WPyLNv7xrhaSqRcAXMzBJm1VvccJRZYXHWGKtZ8WxSzgskcr4GnLn4jpuDHTzQuoW6tP8v_KjdwS-g_X32nBfmhaPi3i4j_-uUgOc9P/c0sBTMlvYzfHQXTdVeeT38fI3DojaWBjX2bodf7ZKjk",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/6Hfr-2Uw4TvuH4qR0UPd3w/PR3QQLF16NdEQC-aaOV9cTE5ipMirG9VALUADmTf7lArIik060Fl8t_CBgTe8PoNswt_S9gRtqrecsjlTd38OXhCnEaqMRoxzA_JpBomfDS0CwJnY-rPiec4fmhcgj7i8exzstsf2xPXNaWhoPK-3Q/Sz79D1nK-VVSvSwOg_YSMru0YEKS3qCcDRHomK8S5_M",
         "alt": "cd-composition-2048x1197 (4).webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -552,8 +650,8 @@
       },
       {
         "id": "derinkuyu-5-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/ITFL0YkGnwp9vftW5VCT7A/5sx_WzAmQdW8BTcwWLbkTt4qVU_We-F7HLTXU1a2qb2bI6pgTYciKxpvchscOveIgaohIQvOMgdRY5XwvZX7gEpHjdw98ZFO9pdVrfQ_KZ4Myr6lHRAPuGZM9S7cx9TLlq8xjQ6DJ6wLKUdVrZG8tjCXcNZLF0UzHa_zz2plcZUkflYDFPRsIRru-Na8EP9i/URGeReFWtlbfy6Wm52mPqSq4ET2l8MPK0B_-zlZRT5c",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/Uo-WVOa-yns8QMWQCmQ6eQ/5PixFF-ljiu2Ep7dJY_yjvTHysJhevni3fmF-LzvnbEznPS5RxdkuRF0MNA3PlVWyvloTJFiWwRaAUZ3o54MwJsIyPyNCYi-C3x7mClGclvBvHJCJJ_gFBmKqo5b-n5MtZQgvRPy56DFHU7C-exKNw/baGtufg94uVOiKDs1o0mGt33bpIHwVthwj0gBpI1GkE",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/iaQYDTuJ_tzZ_gfYk8i_QQ/O8a_Uuv_dxWUBaDk6SoQjWQr-Ph4wuLdtw_NBLya-8AQlgRR4Rj1s8idqHyVwQ11d9vhoqAoW7erxXzXfxu5TPO1I4EjwdTuRJnBDiB9Jei7saR-Aig80Q6lkDcp6b_TSHwQ66XBjzhezmXHyw3RyHGI2BGNymiW2ftaiO14JHkEP-bzfF8x6kxFyo6PyAAY/KIzL1GRgw0cgQ1ALwV5Ax176L2x7epcA2iM4ROyofhQ",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/f56IX9bgfA1PNX6to99y0Q/AeMhJx5XNORjBmRGnvYyQH7C8KqwZZ_tYqOiqxbVtkj_TFYzbhkVKN0GaWhyDPYeWNg5NtpdojAItaZXLTXSkWeejPLMJHkGx61Gans0VOOEixr3YXK34zDtd4asp9UKyyRqDAco1MVBkAMzfiSdtg/9TeTPZ3KrODRV6Qp93bh5SXWrjppL3Iq6nPIWeO13q0",
         "alt": "cd-composition-2048x1197 (5).webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -562,21 +660,22 @@
         "layout": "single"
       }
     ],
-    "tags": [],
-    "medium": [
-      "Album Design"
+    "tags": [
+      "Illustration"
     ],
-    "mediumKo": [
-      "앨범 디자인"
+    "tagsKo": [
+      "일러스트"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "design"
   },
   {
     "id": "recZS7fVhSHKqsMEb",
-    "slug": "sincerly",
-    "title": "Sincerly,",
+    "slug": "sincere-letters",
+    "title": "Sincere Letters",
     "titleKo": "진심을 담은 편지지",
     "subtitle": "",
     "subtitleKo": "",
@@ -591,21 +690,25 @@
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Personal work",
-    "teamKo": "개인 작업",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Personal work",
+    "personalWorkKo": "개인 작업",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/kMLhQJaT1-2sqcm4u97brA/fYr_J69r_oUdRqIV_PVrxhYzDvvKSbiaig2NSQpuOHcRJw4887TGF_nOvaQhc2_tJ4Ouh0ffxEMpXzB1QjNK63i4_N5YOGEwZbWDlPr8d3cxtnUSU9ATpRPU6gkqkY30xQuGSe9i8xE_jYyCsBkLC7um35L2117xOR8LTVuiy-0/OPx50QDm5kLM4Mk1wBRJNvsyA41jZWBEqKHLtU2-o5E",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/3CNAjrhz0-an9SwKObtKXQ/Nh_Pn8gM0LBPoJtetUcbc3_joGZyUrzQ8HK1_llM7A_TPlysigl7afaH_65dYL1evICBS_gfSy5wNZwtxapFHGliJLsI3LcvZce3MaLTAR-fJFsrv6A4lv6TJl4rvqrm1PV6DpB7Kf0qc0QA53ht1Q/F3TdJOdWSeAgAGcHCT8isk-9_SHfy0N3SwA1XFUmiaI",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/IwM4hT0M8PvSYBxh6kvvQA/rjrqLx0aEQIrG6KqlLzAyDcZI67Wb9VEIZVv24qzP1X64h6JgSY6HEnkFGYoFn2f8B-INuC5EFkUIVZaLFfdl9qUk0jaEziiejH0JxSyqwrNmf9stMtADEpocE-mz5p-jA89U7h3vQ_FARPnBxvKUVjbj0m5ppnOQL6K_4qHXuw/ruzfKZdZftfhxxpP5hadKVkU1eqJ7DoKJ3zKDA2gKOQ",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/yFzj_vUbfPJqF1dda5WKZA/rEH9eAp5j7tPfX04dmmN6xtr1B6uYZhs1ZUb8xua5JXCwFAg29bo0xrk_cCE6M3BvP0o_oeC3u7p56bgGjN_iykZdONH0EAfP-o-kc9Z3Abwbgu6FapcuPaffk1XEbcxMZdi6hqskjVQeTbCrv6_uQ/qbe2ef1ZPQr8cSHSDM-8bwZ1QfMbbizt11f5pSsd3Y0",
     "externalUrl": "",
     "images": [],
-    "tags": [],
-    "medium": [
+    "tags": [
       "Goods Design"
     ],
-    "mediumKo": [
-      "굿즈 디자인"
+    "tagsKo": [
+      "제품 디자인"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "design"
@@ -614,7 +717,7 @@
     "id": "recErXXN26kjNNSPI",
     "slug": "power-up-in-hk-seoul",
     "title": "Power up in HK & Seoul",
-    "titleKo": "파워업 in 홍콩&서울",
+    "titleKo": "파워업 인 홍콩&서울",
     "subtitle": "",
     "subtitleKo": "",
     "year": "2023",
@@ -628,18 +731,21 @@
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Collaboration with PolyU School of Design",
-    "teamKo": "홍콩 국립 이공대학 디자인학부 협업",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Collaboration with PolyU School of Design",
+    "personalWorkKo": "홍콩 국립 이공대학 School of Design 협업",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/Kh_lWCHtp_h2gYirHA9viw/7azRBSYnHbW3YnD6i-LJSbZcPxZSMZFbZNcYlkVC68nXOHyaMr8Kt9JjyFAyplLb4z-lPHjeLe1YqKtrePayW1wd9sHIlUWm8cLRDlWrPiAIOKOqAu0UKFoCM5Y1R8s4o-TzgfPSjx4BihJaVf2PLZLWDpTppnCh9LI7OtYrKdyuNkwt4eljolEjbSXpXqlk/JXwMAqYT2BVgs_SnHDKchaOBibRDQccpu8eLQyw0lQg",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/zRDDlLOZhoODpSNl5cYrrA/VF7sOKEKzP0vZf35zL-t395cuAF0IlfAZdSeF4RySdyTLzYE2Ui4SLP3MF1_CIvQVxn71em1H8quRT10jvLaU9tgnUkjE-lPD8kH5QzSPRWy2bJ0cbMa4wXfHnWRlLssVAw2RRuIIYuqWORD62GULQ/vlnc2cb8rRwjhcM_UVeNxK8ny2ZRHVY9pGbRzGvby80",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/xdwZc7T3WWV8GYe2rf4JxA/v8dZoKZ80ndX1jp6Vo2N4H7D922wMJGQ7skaNdKWJSg0rJwSNJDpz3DdrgTQIgTccVFx9Pjscw1wTFRRsuwjZ2ue_cxGZdC_zzA34gm_ZFZ3Xg9Q5pvHDTPw5hy71Wxi0AsORXJ_X1GyblfsXkiwSIPdFZyNkbc5lKGvDod28GlApG0ZCP9DaWVDgB3oFBSp/aImvmfbjwCdsgV0Ez2b1kYpJnbGRdphY4r0rFQNF2_Y",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/fBWzU9f8_AOWgN45f8gsRg/bihPtW9DMlEDBDQPvt8GGZrWm0f2o9pAa0zAFS3e0Hgwnd1n83ejmuSyvKGG1su7HpbNrJ9l5Ak5qtqfyw1BX7BUomhkK6jQQIUw88egt9hUEJfKDQsZvUmKtXaMQOT3sCLDhyvQxPB6O9GexIK2JQ/iVg5jqrmEkpOHCONgwgU7ThS593JfXfnA2x_rwZV_DE",
     "externalUrl": "",
     "images": [
       {
         "id": "power-up-in-hk-seoul-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/cUsVi2_acQeBo6tqqJWD-g/xQ39ovCREesRHtyc3Ku07uGbRsFcHFdGNYqtZxsOyuJo3lsGIyurKTG6FKjJ0z7w5yGSsoQXjVRn3t3SajuradKC3aKhXMDWKqCXoVBNODvLIvU1HQGcoB9Sqa-vgWLwwz0wDrMNBrKlk92JM4yfOZSR5pERFvYruSJ_0cgQUos/bebMeNI3czyD4Sfv6SUH0wfjqQKODhin5qIsG5qT5dc",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/twP3f6PHhIOt8gOtyj629A/o4QtVNSl6vap8PIjIvMUN1HkHVIPjFKYef_LJKV8msp28nzER3im9drttW6Ok5Yv-Jg--8EUO4gkXWqGax_jJ5ic6kjjduZL9K6GkAJBKmt29PXo9tqNAZOO6Ev1JuuHPfFJK-D8lzAinGOmS3KQow/La0N5Ga-fk0M7r6ZoVYPYNEdfi2QAI1Ip7wCtddghDw",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/YXjjD2T4272HBzN5Y0iotw/0OGnmlBYlhE2g5sagVuRypDYtG6QJcU5sAsOFpka2joy3Snm1tzq9r_-1G19-7Nv5jYmtbR-T5yAek0aSy9_un_B3FuXhS-e_4P4fXLbMGTYnGuMmQS866f7OFTx_KYGdTO9LS6P4bHnuysD8zXVLeTiPQzWoyAg4TZT3jU0vwc/rQW3xbt4hrLnhoL5zS6GCp92LGlxdEYZZxgm1x4ZHuU",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/Luv_OsVUFFbgh2lAG4bZRA/j8VCIndBXUWAqeGLaRr3aOfYMlz5TimzNbimHdQyWOwXl6QQJoxbb7NGtnO_hYVRdulXzCa1tZaUAUVBdzIDrordGvZfzE6dU7nhEMdIjKF3ppFfcKBe1Gj11iE_yTtm0pJ6zajBb5AUhStCvY-xng/UQA6LG-vH5VF7P3v5RC0z90gT3gButSIpScwvsh3Xe0",
         "alt": "purple.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -649,8 +755,8 @@
       },
       {
         "id": "power-up-in-hk-seoul-3-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/OEJ3Cn-nG0kkIc5ZInozbg/09JDxXtaNXs3IHiTacUtazoarZ9GDDbfmOkc2OL0yC2eG7ISGANLJYnvUgDeDmWcKa_qGLALSWPomtMohBPrAYfdACA2FKqz2hQmdL9K269kTx_j91oXbmBKccS1mfexUpZTue0D39zyut3mMAhwhn3AjE04Flnf8cNdpoOUkCg/dZ8IgbA_NKZGNKhf34V6AxslwaSbckla9kIstch49dw",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/kdEuAPyVPGYrD7o6xwjazw/XVVaxc3J0m45dc6vNvcOk43OaKTB-eT_iv8vzlpt5ybflDvk6eNJi9Ii3T6-zBcGPuH9d8i_ZX0Nd4zP4TyWA3MXZKXXRPJVmpiuMHed-rRKzUHUR9OS0hDLjAX08gRRE6TAAq52ZFXePz3besFlYQ/2gvFuFDYtgcew4Q4pikYkzNsKkPn9xJjHwavm0c5OnY",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/UbMAl7gQO3MSRyS_rzEsmA/NBLrLZfNSKE2drbndpM_Q2NA7yNybRXPkC3eXAAdn9msP3YmURbTRmA01Hc4UTYsmyX78i9r1k9zdFpv2pt200si7aEkU4eS8otcCfeuwWhVKPaHBMDchweU-is7szVh3mHdkOd-qbvGHONCfjmlOZgx1TAGX9n4_Alx5y0uSQs/hIogrbckYqI06K0aodirtEdqrsdx9KwmypnjepHNgcU",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/AiT_7DDHo__I9JG9j_eMiQ/jtU_KO3tvi1e95KEm9SbqosOOuyFyZo2n52HgL4agjxzy_2azMlcrqO5dwfUIx_Bow1CJYtKYb6_J5J392sCPA60-vTeO852ozP5lEhRXWKgBAbj7L_3gKO73zackO8TT_hIMJbnuqWedhD0nkWxyw/4yz2lXo9g7qzWGYKmeZwkAvAjbg8w1c9hEcdWgWWcUw",
         "alt": "Green mockup.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -660,8 +766,8 @@
       },
       {
         "id": "power-up-in-hk-seoul-4-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/7aGg_k1AQHUvZLw2h_Hm8Q/vFPmUrOI0J-yPMVyXr944QVdlSn6-IuyMF_NOJbJoz9Bv-0Bxjqo7nE6QoieGy2aAeHFdr_qbXjTZ01N0yUSgO8NFupfxS2gC37aHJUwDAI6IHdZLKaPEVsjQrXdWYhCqwwHQgChY-sBuXtetOIsQA/jtOYGlPWybEqr7fxzj57gKGv6BNTquzr8appnWQoK2A",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/2EHuUbhDE7uCaaLMo1_sFw/CKJr7hx4xp2CalA-R4UZ7zxQptouJYsycI3ig_Wen8spNPSaKqYHzeLv9ht_Qko5TXJ_7NByva1hWWvns5FWrRZASaWoj7SdjGgrYcaiwio_AUEn1UQJ3IrGDHHn0XC-ytoKVHnGUjT2wC8KIa2Zmw/5r2dO5T37JKhM7lQUoQSdocUB6v4GRrxaH3hTmlbSyo",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/brmQIowUiSm87NLrV1Y2iQ/kBU63V3SjUJBA83oS3-_FI99NN2Is6ZfFKQZ_-jG7Hgc1fY02-mNkM8C191q9zHtD8RnsZsQmZTk8kc51ZDXrwKuS6-ocINxxqthFSDNWMfwxPTTMLQ8LruNv3HRJNxXgmBb2NYNVQHSNpSVY8DR4w/2thK-GKftOJLymNxN4rVoaUBcijkTCzw0cWCXZgeRn0",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/a893B4fj9J7rPr0agwahug/98BHYR-wj6NDxBykfC8GOIXY716uIwpMvkCW-ueAxGgx6WA-bqyRJKtrml1Y6N9Fcyygug2Ys9q22gUI8cGWdGzkJn-cntGfTeChiqAsxlvir-BqrgrMM_jolVpuIQ-HE0rYKhWiHHzmsRb8OwF5-A/gkBVNfieFxTMoBpPeHOoXG6TmUCVRfE046WeucW-7f0",
         "alt": "보라 목업.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -671,8 +777,8 @@
       },
       {
         "id": "power-up-in-hk-seoul-5-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/w4B5ErNMOx9lkDx3lo9YkA/TvP2y_djSvtqp_qD8_iz1XE1Wy8Ln2Q3c4JtreCU6kNckfWzliX6H0U4TxhcWgjptQz6XeHkj4Omhow4gkEEVw9cdE3wX3nrtAfLgkN_EAPAzucPwu3vgyjuSwrDtzn7FwjDOFxlbFw3e0xDY2CMDQ/00DbI31FbHYqnyNWLFwFbAbk9tXMWKet7oarxMXmKr4",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/_8gyLSCMOKu7k1vsnTsfbQ/9_EP3ScQJMIatkow-YtnYlnEbpgaVS4DpMEFpXsDqZi07o20PkiNqqxSGJWd7YUKMvg8rNG72gkwby0J5szu2vtyDLx8SCpv-dVxLJmrUTy0MA5wiMgXlucy8PGo3yjivrPLOP6mbf_JlpRqYDptQg/dvP4unhsq3O0pFhib1iz3RUpZMczpoT4y_FGf7KMOEo",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/ib38jrjTLmMVZCdGleMUCA/uujPgsQXMdTIUwpnRtlulSfw7Vnr52yhAPQmRD8JofMQ9TM9RjO41IDZCe9mmQMya-dI1pyWq0XSX6g23L9z7-MvAyt07VrjADtw_WV4ZIuoc3TKt8EeJ2GuCHZYj15NHW32HFBpeczaTt6YMsiXag/_Y49MMjdwfjtgNvi2wFGk4wTPG62xQgTe20QDOFYFX0",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/CfSyg60YfVG3JiNHHBkqbw/kLADaea6njd0b7UzGsYpBCmobZ_qPYMcdOvx3tzB5dqXFKdwM1kSBi9pcDN3CK4ouV7hMPhzdRDTO7NVPmgZshjiqN39DrCn1GMfLWtybaNN6F3-clzDLpUACDhm3N-xAgCJ7K_k7oDfMCwC8Di1vg/cTmmHng_u8E7ym-VVUys_KPg35l-gyn2uzc6uI-pqY4",
         "alt": "폰 목업.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -681,13 +787,14 @@
         "layout": "single"
       }
     ],
-    "tags": [],
-    "medium": [
+    "tags": [
       "Poster Design"
     ],
-    "mediumKo": [
+    "tagsKo": [
       "포스터 디자인"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "design"
@@ -702,26 +809,29 @@
     "year": "2023",
     "description": "",
     "descriptionKo": "",
-    "topDescription": "",
-    "topDescriptionKo": "",
+    "topDescription": "Silkscreen on canvas",
+    "topDescriptionKo": "캔버스에 실크스크린",
     "middleDescription": "",
     "middleDescriptionKo": "",
     "bottomDescription": "",
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Personal Work",
-    "teamKo": "개인 작업",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Personal Work",
+    "personalWorkKo": "개인 작업",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/Bv__YsvThxXCR89A2eT2FQ/jhXMmSiB4dN1G5m-7LKhwEmNc9L2jLKWZ-Cug-bTyOFX7pQCUq-u07v-eMhJV8MhcifkN0ThHnneZ-BWfRDQ2E0Z-JCa7uIl85XbLlYgVMKfs5TXji2oSGJrBmvWnCQnTchtZlx7hBnuFenGp2qhbNHRKLYC_XF6W-2mYoHimaI/3GQgulGi_VimNspp2D6wJa8jTHpFd9wfEhEc-a0IDTk",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/ISoLxrmst0AlKI9-iHvWdA/qEee3JAqNJTaJXnhIr51Vp5Z6Z3opBHjADDg1a-5neF1dWXyM_kRuR_k2maumPbIFTFsewhm5qNhEAGTwmdgSEYQuNw0X-kkVqAi0Pd5SQLWRdVe8Fzhe0VkkCBYB4U4OdSUFwYl_tackBkbOfAb7A/KcMB5UqFQRh4EsH9_IX7yMYAey88hPV0eN31ok73pfU",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/6WhJoFk-ukd5GZoQfB4aPg/YGhB7uni0zirW2ub372TWu-BbkEHcU-fX-SiFOmyg-r4O721RE5CSpMzwZccE4NAy6PYA1veIb6II_N0vkUMS1QgMUIbs85W5Hayl3TVL4L27QIw8enKoBFiV52bQ4O6awBrMc2YiSab5e0UBPr7Gmq-nAUWMMDW_UYf6Jhz0Gw/vIu-Nn7AyqaMsTxIDhCVx122brM5cBIColCbrZa8S9U",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/OAhkwXreEcLOOLRs0Q5NMg/TDnyhb4VwqaVCYtGzyegLF90C9FGK4UgD1rPwaT6LsSpauGf7L9i16nDf9YMEigeM_xGSIGiT1np-jG2xlT5gelThkZKgZoXgmdzXBiUuIpxKrc3iFTFufDGEv6kXGvJ5peWw9IsZj-M9hG_xQD8ZQ/qqIDrdb2JXhKa5y86lq-wuXJURPH1rIAfBAI6ZzG_aw",
     "externalUrl": "",
     "images": [
       {
         "id": "abstracted-things-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/_j6eP-cnRGhlVTlir3TyNQ/_OBybcbX0wgxRGgLESJawQOU5-dikWEfgHj2BYLFqTCzmqBUPb3HSBp89M-rTpHGQipyGqItUSFsdVWG-ZjuhEb4CzFWQx3qvgV9OMTCy_JZif4tNjWe4tiAmYXJphxWCDtvPs9kVPRCs-fOmJJ3be2TUTR4ZW8s3YopWch0OBc/_1av6xkrTJPZTP7jl6MSlu87gpn20uquaGxQ7rkKxt8",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/1RQhHQGPJIM6Xo266_q8MQ/OiYEcLyrzwVy45uuslhqCbHvwtCN8BctrgogE74F7PztJx5TPqVnoUHnb4XqcVRubywKOIXyiaqTaiZV0JTv2eZslNhXMZD3vxmh8bR0XI5QnXq7d1O22E0K15FIOTrKNm1W5pNmx4e398vHHyMcDw/QdL67h_veZabk7IYxNFvlR6cIdl9bCCGUBryH64Th1k",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/a7-PAQspKpwLCwION2htTg/h7WREWAlNL4dn3eeuQVtW_39uMayDWgTOydX4RausOLSbwZ_8-1pctyvoi12Ie6iMVLqp4tXRrfQSUiClvAkGtYxzB3WqsqqLJuLOgAucZq8BcZUwvTlL75T6WghhENphRiIlZchZBfKP9iFNNKMFrz7npSvav87M7Wk_NjYGpU/g5jM5PWMr0qMT8wA7uCcILmBKQbIyZbm6nokv0ZO0AE",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/_dIXQToWtdn5adiESldjSA/XkzjMYDoqyEv8uDWsQ6CuP4ClngmsV0n_6wDUFKP_EMZGc_BSXsTYbw2tPXbps4RF_sZ2Wsse11Re9eqwdhezTEzIAkdQ94DJTzRPFEYt3AAXvdg_LvmkKv_IWvlRi-f3Dw90ZTDpSTqVlyaef1IfA/V_F3Vi9M_Xy-uRkPUsDrwCqszRk9y-dhEo2HSjw6xkc",
         "alt": "IMG_9178-Edit-Edit.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -731,8 +841,8 @@
       },
       {
         "id": "abstracted-things-3-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/_jc1eATd05CEo_N1936bHw/zrTe_qOGbWwh8HG04_qAfZuz5bx7ozxUeASwleCfH1zHckOLnN4TxUAM_hgJN-_kJHoqlEyfIiMAYG3HDsEJdZ3G2rvuKKfqciQksbbCupcPp0GRyx13ab0l4t2lP76cTn62YRgKg_qXxgL8rfkgi0bkrDjAflVhbHQ-Qrnqqkk/4UYcO6yvfE-x0SxpL1kVXxB1PHpRMwUKxz7Ul02kWwE",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/1BK_Tv_yqfbjtz4cFATa8g/k24V2tVXpBqlTJj6Ql74RiOsO1Qy3hdBJ1E0KCX8a2h0mpAb5nUXvRfr4PVN88EyISRG-cwYiAKxU_Px3PEtWKlewSuYRG8UgFjLo_hxp080Xc3yl9EzoQyOdmSIGQlmAiDkTswHLtGXH1Pbgs0rNw/6IJra9iNWHSYj-Jqdc07oD28onawwNRPYvSymSws05E",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/Zpk02z-MC_eYtxEno9U_lw/MZg3R4gKoDT9r7vqw61yYX7bFkGuderFrR33fCgZ4DKLUsryEiaqyWqyEsW4Znh8edbW_zpDTxJtADYGq5XWZbBgfc7DOBYZm_zbW3Z19a8VDLJas6HHOHGP175xpQI6E0EO5MdohDle48Xm77t-DpTiOZ-W41cK9YeRHXHjlj4/H-cCdyTtMAwRSQjb7mboIhJmfPBHYejfFm4PgRLiUak",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/S5rPsvrxv25fEkEOyngHAA/IJcsOX-_ZhR756W2f-lEcklCsVi8QaBxTTNJDrpuu1FFGN_wf4hMkvPHb9fJOL4H7rZHyk37DhRNbYtb5heR0rvwavwfQDvnkzDcinmPXqNXXE85kfVn7LguHXpyfj_KXnaJJicGu-5JAl7R_6Hrbw/tTWX67y3M4oJrI3TdXlDLsVPwtEqsbTF-QXahhDRu3c",
         "alt": "IMG_9176-Edit-Edit.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -742,8 +852,8 @@
       },
       {
         "id": "abstracted-things-4-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/MhHNRymAyFVGZoewNoIzvA/Yy31XsUAtkKnEuckRNHZGNzo-pQ5tlcv2QOw7GjqhZXQMpDRyn1BtnWq-GgzaMYJUXmTnILctYUJRNXlHFWcfYvnXOH7fUQUDpA8hcj5HJO0JDKz4jLcloZatajZLAZZTKeEGGI33HrED3p2hPFAoLQUQNqNO-zlpdMl7_akcS0/MqQcXgJjCv3Jr2uCqLZNO7HiT_RkOKfuj_t-tfwYrUI",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/JCtNwWwODg6led-V8ahaMA/eVtG3vgTQ9X6di709tKAn6W2OJcozjSmFsqaDMqa-hQvIPod09Dd62oagaODySr6D_F3xtMnsLWM1jnuwuLyyCHMqUV7T0VpYrRKV9e0t5coYf_9lmY2IbbTKUwDztPF8JQePAss6RQ7I9SEU8QBiA/uqYye7GqdU8I24Kd9nvxFLvRrTTKkkRYFBdNKdih9C8",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/is8MD887rkSb9S1grxvV_Q/qTOeAO53QL4DWk1nc6UljEF6Gj7zgG2ppPPPV4bMkGM5sZHdjt8Z9G7U97shkimEyXpeomA9WBam1CcPtlw8fqY2gZdcSxBWlJnOMzBifTe8baH9ID23c99gmOAB6x0EdJxD_QJn8mosOK5twGRkkzXoYb4ImXvx1BobRkn3jss/tA49HMDBynKgw4f0n8m9wR759HIALR1hwHzq8_orFIU",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/oOM9yM6hqAao6Uaj9ThXKw/JhIKqqb-DLLyvsa1AKF6KRUoA0BlTIZ5E2Hj6ug_pbgbGNotNHg09Viwb89TgqGv1bGyT7JXtao0p9AbMfgzaJ-tft1x1_Q0WR9VRgJT62bdR0Inas8DRkpyS0R-2wa8-oEfbnkEYzw8FTGTlaQvDQ/H6a82qB67ge98iACkHI_g0oHq6pmPlDaN5Mg6LL_zeA",
         "alt": "IMG_9180-Edit.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -753,8 +863,8 @@
       },
       {
         "id": "abstracted-things-5-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/bMt8RV6toz5D9yuP-cW2Og/1tQVT7hZGMYddd270U3HKBJNz-ImGd6_m631zffEPI6U-o3uebQPfZZbPzGN7PfTVfuQJs0VFOx5pKUca86AkntVHYmCLJ-DmKH2lnKNBn9OoqvFygDhLL0Doz1G4C8Yqyyso_N0SbfWxXagSR8ofOcpURKL0rOKo5fEw6rYDTRHQj_XCPEKwdswIP8TLuQ6/BpbB43AkoWFiisbWlJhKsFcj8fYLp8qJ_OakefEiXy8",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/_sNxo2ZyTDvzCMFsTeVXHw/zPXzDorDo9Du7r11seHlBBTXQE8gMII6L0FOEyQREuz8xWb0ciqUYZ2NZOW_g5aSfgjbgx35Lv3rwsZyzh9dc64c2lNtkBxHuJlYA8f2DiUVtwrSHMoP0Ugouy14KhzTnPKpgH1xK9oTBl6WkDFBLA/222Wc3Nj8wM3Pi-dPBGIPGeWxRb_t9kdj6BwVZAUUTo",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/Sl2OQJQYIGowk43GNMqPUA/kzDIBD3uYhBC6WS6NfTV5TvDvlnWYWAKPAMp1KXXVNVrgY40nMnMg4vwOmH6UoX9CAiU3NmUYJzkWV65Qe5S8ivHA8O8AaJSn2Aop_T4mBQnt6iuWtCNusbD-PUxLd2uEfK2An2cPNdR94xG-QUYNCZLsol2O9cOF5mum8uObVPTDF74oabh2s0Gi3bbbcdn/ATlX6Xvu0_ks_3_3zPJ7foVe1Zfee0T2hy-S_-bkob0",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/xh-PoySO4UvH-CNHHA67qQ/fpgdpYfz7L7M3YMw2quzN49bUr8x4jDOA7ISqpwVBXV15iUm9Wf4DXu7wxDmisljpQ2uBVZyaQk6Hw9oUO_37-WgrvIxbb3pB5sY66BvgylGE9T-eSN3LLPWsrKdsxNvb9X5A3ktBYQLnSyIHMGrkQ/ZHKu6mE6cSXCy8rti7j5r8C6-Vy0_4gyV5mldlREn78",
         "alt": "IMG_9182-Edit-Edit-Edit.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -763,13 +873,14 @@
         "layout": "single"
       }
     ],
-    "tags": [],
-    "medium": [
-      "Silkscreen on canvas"
+    "tags": [
+      "Printmaking"
     ],
-    "mediumKo": [
-      "캔버스에 실크스크린"
+    "tagsKo": [
+      "판화"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "fine-arts"
@@ -784,26 +895,29 @@
     "year": "2024",
     "description": "",
     "descriptionKo": "",
-    "topDescription": "",
-    "topDescriptionKo": "",
+    "topDescription": "Charcoal and conté crayon on paper",
+    "topDescriptionKo": "종이에 목탄과 콘테",
     "middleDescription": "",
     "middleDescriptionKo": "",
     "bottomDescription": "",
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Personal work",
-    "teamKo": "개인 작업",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Personal work",
+    "personalWorkKo": "개인 작업",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/ID71n9E8lp8G34l8Datbuw/VuQxUIO2zYQha_AhhZJBA3uXvQ_ILS-_2WG3Lq8xDfuKCRImJk5oVXyQTmjxNOCXztBrx8oMIILKyrPxgwy1pNxsXGQJ9dsimsKUKeSTfVwteVxo966GDQu4_qVsSCEtE8wLq-ZIS5lbhKddzyN_S15FSG2oAK0ero8bGAni7U95mPjY5YN5iArqryQA36uR/XvgfS9O3dh90m8oU2uRcRZ3cdAH8IOluzkNFATbwYk8",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/jvrqDfvsiInkz__OiGWJHQ/pPBTVgNQQU9yN2uAqDwWwRzRP9UYCnVUMgf3ksjlf5AbWDhKN8qNj5Ikk8mV39ATh1ZaQV7pdMBnc-0mXOvu3Zf757tVrTTCXijrBX-2Robwla78x_qWx6RE7jPv_1gurz1LFZjvuAyFNQGiTaN7yg/3I81qr2hzXdpUmGvrONbOhxw7v3teCb3TZJw_OEK3ls",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/esSK3hCwaZlRXjb1W5dWLQ/9ERueA76l7uU_JQkpRkeEMdjy2ojvUJlFxcdy6yOn44Y936vETUFtsi37wvs8dE-d0kj4ROvWOyqD4GpeH38TFe8RSomE_KOamTDOdVozYKOUmYwvwLyNYIrXZRAlX6ns-IWg5CmQxLMQB3-MfFHSSIo3opR0riOQrbZg6IUcI_VjEugA5z0DYZDFLy07MCg/ZtMEZpnKD2wc2VlGjoJgKPZ2Nz4UWZsCtVYhvKrw3Bc",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/5tAPFYwwsgvKKTpIYKjFdw/I-8GTSP1pvS6Ush0l5DChiVuZgM2FUfbih3PFpbJH4PuaPun4vHVQJGOPkUnmXzDBvMqAYKn0QwDBHeanHcEEVN9g5vUBPvGO3jo8hGYSTIlbayJlZ2nZLkAv9EsK3OJYfVnMPHXoVxDCN4EIms3fw/QAxlY5PMTaivps0-as-CSfKXtlJzsVruTFczcQ8NDME",
     "externalUrl": "",
     "images": [
       {
         "id": "verb-drwaings-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/_VKFg0qa5LXg2Ih3Gkh8Pg/2i1493dH93YvNbM7H0OjG_5WQv3bARqA1fy3bvtCw32a9fQXAuB1AF-Y7rmSr9e6XJ-5ZBgVOq7wL724VcSqdbgKQ-QMphwzRjCmEv54z4cBARh04tx3IlFsW6BQd3SK30m9QY6_R30-_HOXcSUirjLYUy4j8inODdGbWwEBylPDlA5PMubcWyRsmgLyU-Gv/fRgYW4F7Y6mbHE0ersJWkq4OhGPUIxYdqIJfJw1uNBo",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/6jo-6WpxlcD0373rDlHTDQ/Az7FPI6oL5rKj5G7NS5K0qQEPo_uM5BI1ks9u1H4VbMkHR0xU8dWYFEUjn4w0eL0nFC5MkfqusGlNeeMcEGPuCJC8go454DjeAO4EYorvczGeMu92eCP4aMeH4OttcL2K6CgkpBtoJX_LuGbq6jcsg/X6N--yns5WQvWAqa6orbsKAYoqZRiPVUiNKwbYNUlfg",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/bjibmqrEXFmcLzCzPqG59g/N8PVHuoFNuga-2X_FxSK9A1YeGE5zOht0Z9THG_wfzgfZZ7FXasn4IebcObm0MnYIsxRRHvtUunp2araEdaR4r2RtbZ0wyftB9o2ma7V63z-zjq3MgfHrp8GPEPVTYoWWinnNkeyNG8Gw_B-JHmuwnr9tse1xIDgR6pFNF3NAgY6J4sa669WvKKbL_67i3LV/DnL08RQGYfBVuGlS3vfEiNEbNnb3YEQD5POVmS4QgRI",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/Y2LyRPFILh4o-5nH2lnDRw/AriMcjfDNsHerxqfVm44Y87nMidZLMpW-yZUq8sQbqbYeU1Jf90oRH18lq25Q4BOr4drv58MavA4QHFyH6KHfFlJAzLqvflsgKbitoyXV54nHWz1bCtu5rKea0_j211pIVmBp6gFDzT8SfEpvTdsCA/7n9kjksi_aSohAp1OT1HaOlJgvh5EDKaEmbO0lJN5_A",
         "alt": "Hannah_Yoo_ExDrw_ToFollow.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -813,8 +927,8 @@
       },
       {
         "id": "verb-drwaings-3-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/NMeQpMpSuRwLEenZHHaqBA/2G9n3OEN2msQy4rceP5c115KxrghtVOrNKbX5_K01iAMwiiKV3BekC45CbG9IFfB8kTqCgYzt8v2EQe2i5-hi-xnVG1Bvf_1YXiinPqzPHIlyj6WP0E99Epret7KF7E8LGSnsYv3Gl4i2FCTn-BtOOCYSbf--sqK339uMbJ1ZqKErEPvnUEGTrhnCxVF9TlJ/piY4aaPi0mmkRjXjVk4LXJz1E1O85S2xPDlyO5KTCx0",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/jq1FBM2n5IjBCFzo5RtBtg/CVPv418N9UCGP-01C-esC2KHpSIjvdzXi11E4GGUp6ucg4XbeK6cO68hUHxb4WSo-WgSoH4Ngc_RGMvtoCyD_V0k-1RjPDWZnra5TDGDfFJhcTnK_6P8ECaoVxQ3XSCecwP7qn0FqdJrGTIjbTdkTw/_mbgUPN1jNZ8wx6g4tMddM0TYFgP1UHb86kS3G50zas",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/otJMsbfTVKprG49FSJ4btw/nXNlOWK1nDWpuTIy4rfDg3V_zblZoguZwQyJCK_e5PAblGCJdzs1a8ahgf8iUp0k6vX8G7r56xCNZSWT4JYMNbvbABUC_fHuBNHFHoRbXhl6rewJj4FKkPKsj22yo2JKAWKlLXOvjluwcM3OHI9ZsAr1dpxFS5lNpo5Kzs5J2RD-ORuH9oTzYlrL5PTDaSZa/BCqCphCxeQVv7kn3YGwy3SKxYA4gV7LNRstYysylPEQ",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/KhO95J1z8hqvrCPT0NhH1w/fqOujwaYfnIIeYNt8wOWRa60rIvWiEnxtfE1y1EtccJDW6f-s8KlrHbmX5Rx4neC78Oit-Bn_SgSOGhmKY3i49VOMhKGb9OufUpS1TqDO4h1ydjXLubtBDUuaerk5QJD_k4jACbwhptjRuNi7gx-2w/lKUb792tMEwOOSLwMYs2X5oe2KL4lhLDWJEqUXlzM0k",
         "alt": "Hannah_Yoo_ExDrw_ToHole.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -824,8 +938,8 @@
       },
       {
         "id": "verb-drwaings-4-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/9eN7_LGEVI76mpBiIe7Ajw/UFgS6950t5eFtduaVntyTslODCF8e7fvOcaS-ECdV8rQzeZzHrbHODvLB3GxOu-BDVjv3FWC98Ffq-4ywfXDsGaqcsD354nQgY8Eix1Y9OqkI9ElV_8_c4UXG6eLiwz27QurmRFS3xk1BVf72BYXtV1lwlbUgExReRLE3q4F1qFEsvI2pTz3vIhHMtsmvyH2/hWtm2ATkgWgWPAb7Iof6unR0bbHezW5ySi8MauDdJSM",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/qM5z47n017FH_0X-hNW-Aw/Tm4JnyY--jF0--6dg6mYQgxf8uoM_lbhmvLOo1-UQKIdMSnCQ7CDGUSWyloz_TTqzQ0Gt85n8CE6mT2P1rZfw-wgKmSkLdZRmizRpTfNJ7QTHJYHrrz77Q2ZdmcopsjfUBq33s18v9DmCLYK_yUPrA/VYkCPyhzVYMNpyxHO1rRMnWq7Qjmnp0xKA8eqLaAGDQ",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/FubhCBPF37Eln1bywDrWmw/F39j3h8AAh0t8yCxlJU6wAmawj6ImArVJESwD_sAt5UPEIEsZFhc7_JCXxgjVY8KxtBmbnfJxc7ECmgrcMco8CPj26L4iW6QfXL4qSswrumuvMz1qEVzBg781E0sCZfpA8y9PYJ23wZthb7QJa571OTvY7tYfKDOxcZwFdK8L9o7uBsQFWlKziXHM0vIei_g/8vxzboefRJ5JhGtQB0OBlXlUEU92z1f_Ph5pPUnBsB0",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/w3JuSZlCROKklxW_JvdEhg/0mC2dVwf1GpkLst_IRHhEF_3tBAT2mzKAPqrakP4dJ7M5A-HMRA8oSzWS5pkzg1NEOQRgh8WdhACAeqj0HHwCWBUhzlId6R52BzwwMOHS0laicEIBLIyp5AR2ftyZbo_6vajdCegG9WdSi95qCX9hA/ZEGAPWJ8zxwCMAYw6SB5fLfC_OPMgZ5JW1N3CuFnEG8",
         "alt": "Hannah_Yoo_ExDrw_ToSpark.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -835,8 +949,8 @@
       },
       {
         "id": "verb-drwaings-5-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/JmkF87GDLlLqBGW1CtO2eA/b2EMK6DNYte4zlLIXBRyPRhKPmBGoDOVkVuXfirwOHxbh5ZOs70HsxyZqdO62uYVx3YKka6LvceGQ7zUjgLlLb_CkkMUjs86XelvEuvTfOsqq5H2_mG5NFtJ3MdWKWnPkdWr4YoIvHofuTqGjAabtREGHTrxauB5ToMKOtQW5vm2WThCBqlo8wNraS3rS5rW/lH_IsShxJ_Sh1rSPkbLq4s7kLEjwT17MiD934HgVtDc",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/TaogK0rzInA_PjO2oWqVIA/n9Tq9Gq4kK7P1lxkFQu02iRPZjUELmEEZAcUD_vk-bnZQCexD86u1qXl_n0D8sUJ8UyDyPvptyNUJz-g1dQ_Rd3QN73-W49mNoYDvUbeqMNfIfmapaUNE08DrYrbOPF7Juo-E8aVhmcX6VD7kdMaMw/dGZ9yHnSJF5VD_KWc1SXfkc5B6Zre_IWVDfvFpRMuuU",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/AeHk_RGVi7tLPeCImCB1Fg/oXRDJbrToE-V_D07rUmfGCbN5hqWaK7sf1ynfy_edFlD30z2CY_37c3JxPQltxTR7G25wilKRTAxfifSmFeA6PDVRelO8oZk_Em4ctbxZ9oZiPuUqCp_43KN-wJK5NNY5BzGC2fSeQDPWuAoyX2LUOSIegozyCS0O3eguLCH2WcDbtRHZoFPLaOzG2Pxy0jN/89gH8t-bSwV3leV7hL-a8F6NAwobII1NKDf2mMo7PPU",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/OOD2nZ-KMsQ1aKFtQcf5Lw/Rkell0qCa98BzUKg5Y1EspIvpLLTVbGLaQXbaa8lkWQ6u3Hk3IVR-upcO-YZmU8QAuM1ViE_sC1hHCNafchA87L9Mm9HDajHwoFlKvdDeYWST0QfpTsVKyYIfIFygnArckHwkjCrGc_tyWr7IgoRVA/LOZ0LkhwoDjsebHXQ8XAd0-nn4WhLk9rWRwFbbtVBvQ",
         "alt": "Hannah_Yoo_ExDrw_ToBoil.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -846,8 +960,8 @@
       },
       {
         "id": "verb-drwaings-6-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/SXUsie59viXOvvgi6dzfaQ/duGWTr69z9_jd2o8er9LL4s28HtiGaa-l9SWxbxGgY85Tq_zIzljTzsbysUHDXSCSX6D1R8LmIp9Sdhl4N_qAKGBnFW1tbIIpQ0T6Re0CJJ5wOynmyLcc9SciI4NLgsbtvfLIcOrJ_0Pmd06p5Dn1MC6DFsHfWiEeDQBVXnitUfLltscxSTSuNtPCADt1l-B/kVNHn8KZO_5QG6D0tYSJs1xcuMRlU_4BZa9yf8Fe2lg",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/qMZOxoe8CiIY63rid6REjw/9wze2TgfDFVttBgRb7F8zAIFAnOA7Z-61QJm1T8eM67B3Tgy-RocOUBSgw92p5ZT7zcL9EqoP-Z0zsHVtzgX59uUQsQDBBWkV-a5p6i8C8KF_yS_hTYN7CklXqvHI5Cn8wcyd3fHHlZEzGKiB86mRw/twUb1IgCWoX48mjebuQ4A9Ug1dBblqjGNt6YGVTRbAA",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/eJP8z5ufZPMrkG4iTGkjpA/c1scsEvE6mcspw52k75Q7qdJ8Xb5LPxgYH7KkwBbyKN-6-SxkK2d9lZgB249FMKl_7v17axpskbi3FwHAoRY_MApt0EDG5RXN5pQIf0xggiVgvFbItp04c7RAFj28Pt7rOphsK3B2_wfoY-jEtypINDPsdMVxWLjXhSuHhDMFAiR7WWXbDMfQ_CRtVwnAHrB/RVfveAgmDbWjGmRkxWN3P3JDhsoRnfRpQgCDVhsR-sI",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/v3AQpMHIWK6iRCOzeDPJdA/FaTqPLYjdx8b5Ap6dHhOPvNd-6rnjsBGvNTxASMRzmbPEtw-Ed2Rr_H87cbImDzC0DqVgt-_4UH7Aq8W6WvHAJTpto-cwLgyYy183k6v8hdVG0bVvQ-XxLdkJ5Yz3laU8kxAmkA65sPd9S0HzmZ8LQ/Z91AjVHFC9CoalvVUwTS2MXSABFVOFvdJNRy8dkOnx0",
         "alt": "Hannah_Yoo_ExDrw_ToFlow.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -856,13 +970,55 @@
         "layout": "single"
       }
     ],
-    "tags": [],
-    "medium": [
-      "Charcoal and conté crayon on paper"
+    "tags": [
+      "Drawing"
     ],
-    "mediumKo": [
-      "종이에 목탄과 콘테"
+    "tagsKo": [
+      "드로잉"
     ],
+    "medium": [],
+    "mediumKo": [],
+    "gridWidth": 6,
+    "featured": false,
+    "category": "fine-arts"
+  },
+  {
+    "id": "recexTHFJGZtqkwmo",
+    "slug": "floral-bier-carrier",
+    "title": "Floral Bier-Carrier",
+    "titleKo": "상여-지게",
+    "subtitle": "",
+    "subtitleKo": "",
+    "year": "2026",
+    "description": "",
+    "descriptionKo": "",
+    "topDescription": "Mixed media",
+    "topDescriptionKo": "",
+    "middleDescription": "",
+    "middleDescriptionKo": "",
+    "bottomDescription": "",
+    "bottomDescriptionKo": "",
+    "role": "",
+    "roleKo": "",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Personal work",
+    "personalWorkKo": "개인 작업",
+    "relatedWork": "UP",
+    "timeline": "",
+    "timelineKo": "",
+    "heroImage": "",
+    "heroThumbnail": "",
+    "externalUrl": "",
+    "images": [],
+    "tags": [
+      "3D Installation"
+    ],
+    "tagsKo": [
+      "입체물 제작"
+    ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "fine-arts"
@@ -877,26 +1033,29 @@
     "year": "2024",
     "description": "",
     "descriptionKo": "",
-    "topDescription": "",
-    "topDescriptionKo": "",
+    "topDescription": "Graphite on paper",
+    "topDescriptionKo": "종이에 수채와 목탄",
     "middleDescription": "",
     "middleDescriptionKo": "",
     "bottomDescription": "",
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Personal work",
-    "teamKo": "개인 작업",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Personal work",
+    "personalWorkKo": "개인 작업",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/xaOUBOEpyvvIi9g6oqPAeQ/TZDWDD5BOTu3qy8UPh1Xq2cytcDIRGpA4U8qC0SzBMrxfoqwRts5iOI8ayyyQFh7yWBLvbNLKVLCXQyTMeNaj9OHIxmVuvUsaxSMqmvliO_eC8cezK_z-ymk535xqm0it_1nBppg05ff0kZ0p4oSpqZ8z5gePyO70BQXChx02-rQvrIhtU-ior1N1RVoynPw/ihtJxdI2deMscI0iec2R7ykQk6hPtdR7PMrlCK-LM5U",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/dyLSPy_ae8gDo6v6x4q-Zw/jMyc3guBXVhM5rNGUxBofLjGFmDh0H3K5ApH_JzkXtVLn_GR-a8G5J8riyOvuL13yzZ8HWuX7xWAXdCqauXHCI9aN8IcebKsG6GKB9X0-lzeNvdPmgdT7YjvzWH3OintmHBj3jNfA_d2IYhL10fKjw/UcALCOnEComRjCRZgjzlM-39ALMoazxFx70tcOwiEAQ",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/PgwkEwpMcQdYPX-0VlJMOg/T6eK1d0afo6C8tz2AMzeBWP7Gu22F29Qx0iOtZriCkOf6PveuHqbPL1TQ8xNfHXdYbeyPw-HjwlwDY2ougmH26VmlR0O6FlBTMqBp5tZPjNULCZ6hElQnHJR6i9D8Ktoqu0dnvOR2zD2-kCsrDbP5uAzjiWHB47zki_qcYa7GmW0bmKI1cwPTVpHQYgReTy7/fHa651R-AlGpAtO839FiQU0WCeLo4hBcPzo5m5BI7JY",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/e0lsSJlzz81uFMQJd1Ya6Q/i-XVnG4vBOd8iaZy9RIYTlBX0uWBQ1i_iUfTGaxa1YzLUff9VaMeGk1u5dxBVBmYPel1V2ofQAEqKMYaDGM0S8VF4x8NBnhH5ywEPSNdZm508yTAzWi89Wrko08Ow-9zcXDt-TKkqVlKpjx_ZuQAJA/38QAXk0s6sPC3w4k2gsMVYGli751T4xAavm6_gQf3rE",
     "externalUrl": "",
     "images": [
       {
         "id": "pour-drawings-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/bktASH3Za5brrAHvilxCsA/4uHJ5TAPkJgi9nZyk-V8A_i1MN1l0HPGSBVgw5FHr2qihjNXNJOECiVjEyWZizMhuanhnoN3OKd5YUj4NzL78ZmN4j-ciLdc1f34jj5vdcpLWpYHQ89jGTH81HFsF1rOl_w-lK8yqNEqzMpSkGDmT9Y6HE4zRLIItjRT-n0_7QD1YzpK8MLOqvjSZ6ZyMo5f/RKEvMBq9bUXBiE3wjPCreeVQCHRoqNGTV_uotBFrIL0",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/HxOAT7xyarlbatcb0FJD0g/QHk_CqKsQixAaCRQ_26OGtPzNR6PVGLrEOcrBVclVsAaiEJHn5CUkLrAVOvy-eeOwzf8AquzAV212omkwpWyF6qJCl7E-pXw75FM2dMIe66dutceD546-5NMOMhfLt8B1DW0jgTr31i8-VlbFCbbyw/Y0rIGWHAj3zWMs7EbVP04PRofwRxLzWKMzwJh88SKcg",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/o3DQ1rzmyj4aNZTGOnteug/ctZM8vDlQF-ZUGfs0vcY6ydE_16vV-YHAca5X1Ytu9VyABLdMeL-PO2hM67Al4R7XDoX96lEBfX1D9Hb7Fas6nhhhJKlMpRMO-1_2cdkOpHWPNWbclADMbtK8LQ0QTIpE3HlOI9J9R5o_CPyXPpIDMusfrRheCRKPL_I6DHcPFSF8cO76K1I47eNQWpgro4x/i8SIS-U4dsJl6SBIfhPrttRnV35WnlUzP-hByJUjMxc",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/NDXw14XAmZLEvpoaNuh9Sg/K1SxphlTbB5q0x6NOOw9TlBm2rEB-6SpWNf7aoJJxuOXt_kR2OEdOYsyuTLid02s9gBuH0szL84RvDMH2oJdwPGPaFkeKtShPDiC_HZkZoM86NQuYgkIt_-LvHWSD-c1idtNO-iiYLjO7cQViNCEHw/aX3TDvdZejZ3Ei2mUI_HmHYcsY1s4PAFU8vEAUaUXZw",
         "alt": "Yoo_Hannah_ExDrw_PourDrawingText.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -905,13 +1064,14 @@
         "layout": "single"
       }
     ],
-    "tags": [],
-    "medium": [
-      "Graphite on paper"
+    "tags": [
+      "Drawing"
     ],
-    "mediumKo": [
-      "종이에 수채와 목탄"
+    "tagsKo": [
+      "드로잉"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "fine-arts"
@@ -926,26 +1086,29 @@
     "year": "2024",
     "description": "",
     "descriptionKo": "",
-    "topDescription": "",
-    "topDescriptionKo": "",
+    "topDescription": "Photo transfer and stretched inkjet film on paper",
+    "topDescriptionKo": "종이에 사진 전사와 잉크젯 필름 늘리기",
     "middleDescription": "",
     "middleDescriptionKo": "",
     "bottomDescription": "",
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Personal Work",
-    "teamKo": "개인 작업",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Personal Work",
+    "personalWorkKo": "개인 작업",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/VnebWVu6s6L0aclU5kZemw/at4nLMviZEMFb3xGkV6UVjIXjNTjbBrWBjdMgDHyKMLb_SBEYMpFuIql8QDk_eAOHiGN_e4Mo68OhbYgCwd5nzjmlCV3fPCjsNpN_3dvl_lu5x3OsK-u0YEbTGIVe1-Qc8gN_5sqNmUVPPE2lpDmrg/xj9jpzR85wx93Og9OAoWzkbhsIx6egDqBfITeXJEdLs",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/-Q5xEaaF76AsWk3c7P5kJw/M2xgiR7uyT4qpATNeBVrnezf9VTkYpWhKYOC4FjyDYagvnDVffdJauZRxQGzAc88remm1ma-akfhJwdphphcf1PBD4L43-wEaUFqn4aPnicT468FeaPyqQ2zfasYqDaFQjd2Yj9iPfFTYjzcL_xe_g/qhqEntQ55DG-DYhCjW945KJZ-ZGu9x4dJqjlxydNYO8",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/lJ9wjHlN5meotZlpTsEUnA/HXHuC__drE_jIcOc5oNJq01bQTDJifZ9o1y8odVu2tNbFffeo6ddYFZtds06YoyIrGHjI7uDr9fCZL-JO6AlDyibvGDwEV4452p4jLhFDzewUZ7ydnqgcBntNWJTdZplSkPlGtzZNrE0fbTHYoTb3w/Mb-DJC04opZwcIKyP3sehcA-j3DSgYJBkY9alnjb97w",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/-tR_KU7uXYE5-s2d3BgLbw/NajWywVqm0lbmlW7G0lLjVN8v1CVBttPG9Iy38iFYpb-zAVeGAL79CwVUzxRqv-7L6ES6YhYgvBVu3RTwssSjjEIfCgPkGM8ZLxs3CUNWpb_2RNwW6a9-OV29X5nys8X0ytpwnzsAJU_vjgjWkLLLg/PY0VUSfBtPc4jaOc8eQsaI9EmDXbpbLaWCc2sVB88rw",
     "externalUrl": "",
     "images": [
       {
         "id": "gwangalli-busan-kr-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/3tX95NJQlPV3j8-U5EvlRA/VDCHFiUUyAnIbb7imQnLWoeJuisyvo0zgshO07tFeNRJzDfOA8bNIVMHWjQbrsNKFQUInzXPlGKEwA6ux-BhhlytB98Hg-baJdhKPnUaSYj83VMczIZxIm3d7Aap6a2rFFf1VGZcjJGqOekRnwVa1g/4s_NsIeV845jat5y5zk6CDh1CaJVU_umx5ndtvkP4i8",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/MV5VoyIEiRQu3Yxr1RCVGg/TDYprMIiEgLcj6SmYbk_-Fu79LfXBLIPGDqAURlGUDWtKgqk8hR2WawM2cITBoSxX1Tl0Y-YJ2vmg_thIsYYZPkoenSinrEZnGFW9iLAF3LRS_8c8CKa7k6mN-Wz3ZY5hYPPad12aSIsXTK-Rwi6UQ/eSm-mD_GWvTAMhu6xMjh4SU5IeiAJzj9iu-wLWFCWAg",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/dyGAUpNNYpIuz5AAEPlKMQ/-7fvjcQPPI3HLI1zNuMEV3wbEONFxwTkyeZAd8vbtefMAQjqCWW9Rff7GB6ZFGqwR8O9prx4Zq6a6jvYxGKrKwKPRMhcTaffKK3Dey8h55473n4bxoCuHBKvMrTjLfRMqXQcnLzUCCTACih43otrKQ/13FQdUHPs_GuZTxMrAj98kwTMoZCYIxWhsCx_QU4Y5U",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/xoW1OVhkv0uhnqqWHd77-g/FYGml2AjOMYwo_PT_pOjhBauHpCWoC1uLyp-y-f-KRy9tWmZ8-dtHI4CwtmwtxfrZDJaV_0Y243A3JnB38mHadaSErPMJNeT9VQ1-u3QUPw4_RDbd0lAL8FG2pcc6NAE5MjcG9Wtmpblp3VCj-j8Pg/oSjEh-aAJtWxRNriCUqZX0P49q0taGs9UoIBz-Aq81w",
         "alt": "부산.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -955,8 +1118,8 @@
       },
       {
         "id": "gwangalli-busan-kr-3-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/4xhA7iOkp82xlTsxi7FuLQ/VOXiSsSkt0wYjIOB5YUZ5X6Qq4iowLgKT2cCV6I833Q1bbbCTVnGHxHj2aZ3B_QTwMkQeJ7MymGbtTOgKB0I4-8-IHeibLXcwu8HPM7JdaAJuPpF0CWrXKrZtem5ZRiyHkdnbhIDcj80mzRS1lSeww/n-pFlrXxqRTK3eXL_t-7qi1d2cKIVp9r1FLJ8o5oaxY",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/SUbvItE_rSVSYhMWnunVSQ/q2QCPCRYRm52XEEGo3vqSc5iRS_XKir-bO-mx8Epsb1m2tNz1wdp-uXhDCIRRtb7yRnc-PR8oeQBIK5VrYxcR1FxhgVDtStrHKPjmxFArlIIWzBeO39ZgtrlrX4AS0JqT-ZthClW3gHg6uJZvLVM4A/QYv5FYyoQwaEQGpd8pGAzTH2osOB8hB55JwWE9TWhjk",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/rigpyhalNwxbBK0scNFr4w/ZSyT9OxT8q6D3x_W3y4jRNB1kAc0dUmP-9hYQcrn5Ii77jIBe_6eq81Jym9LsjOVOcRbGmYjsrinsmLOHCd6MXmOX-MJFttrFDFoojO5Ry12TJdqvDkFCdM2aoUJwEhzdR1NeFERs_gxR1OvrwqF1w/rAi26gGH8bVcCMvrm_V3Ngi8iRFd-IwSu_EuhcT8PXs",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/jK37ZkzMJsSIXMMMJAsA4Q/W1OSOg3LiGoQNGwYLLuNpw6nsfo7RerROL8qW_DVa0HT7eC4rVM4cE1BgwmnhdBv38SKHPEZ9hs-WZdInTOmQlYyUoMT8b7B6aeP1sYOlkjXEKCB8BujTyMvZ5qGHcPzM5jc6eQwu5VRik5AfsOfOw/_fWkyZc8V2HaMesygzb8vZUGk0jsFnBCnjTkGp16zFU",
         "alt": "부산 4.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -966,8 +1129,8 @@
       },
       {
         "id": "gwangalli-busan-kr-4-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/8wARxwAMX1rVYzTzjcx2iA/7PS0n5SS5i8ynCTKMXOebeNiqpeUF59R5ZlOc5D4N3VFFHBXQzTWdFUwdpRKzC70BCbBmC5K4VCebPhFffq2hlDQdVwUiQixnHlk4f6yDxuvcPnTWFwuPL9GM0Cvv0MtP_XSpahHo_4UodhsHv1_8w/K0N1HjG7cITdgIR7g72IxxNq5lvD8O8OhunzN0hCF80",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/AFysxZJjw6kAZZkYnS0r4w/O0ML6HfJJO2eERHUMssdQlBeDg6h9xNFGMauR5ZhtAS8pdRgCb_pJ80w_lqpJKf7rWIKu3sQ8i6GDD2E4NbOE1HMcmCTx3p0ASbUPcBsjark71Ep8oJA0x950nGnqnszgp7NMWWTO6-4wCLQ7D1mdQ/hnTTT8HD5IkRHVs3yDc2mnNIWmzbbrJ590H3LxgRNps",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/QrxUAfPHlMQakbUAk5rI5g/10CW8BfH-D4VC4LvTQlSOd62V0Aqyz-2wD3ZHIwy-xjbAlwt781m1Zp9QNjN0SZqnbzBzbl4CJcF86QNu0Qhx0Qm12-LDjjaxEjVXi6MxmjdoxIhvamtvR85uE76NKp5PTFP4Thatsd1IcauR7iljw/xSmPRr9fFo0FkQoqMyHO_-c2D4c4SCVM3oKUHzFjJzY",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/xUArbK6uqAXer3bUgiioFA/-Vmjty6cSun1sisHunXfSy8aOyZhGLWuc6jyVMZHJ_d-dyzU7aXJoRZbiClzciEtgDjdUlwgAI89RL5e0jWP1_2Jr345Gf1cNPB9OZxp93dASlLlbMNGXoSQ-vJ6xjeeJW8ZUbD4KLIAKknyxio36A/AQnU6gmKr_1Icvw8-v7ggFDlGHk3V5zjt6TfsvR8j4I",
         "alt": "부산 1.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -976,13 +1139,14 @@
         "layout": "single"
       }
     ],
-    "tags": [],
-    "medium": [
-      "Photo transfer and stretched inkjet film on paper"
+    "tags": [
+      "Photography"
     ],
-    "mediumKo": [
-      "종이에 사진 전사와 잉크젯 필름 늘리기"
+    "tagsKo": [
+      "사진"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "fine-arts"
@@ -997,26 +1161,29 @@
     "year": "2024",
     "description": "",
     "descriptionKo": "",
-    "topDescription": "",
-    "topDescriptionKo": "",
+    "topDescription": "Photo transfer and stretched inkjet film on paper",
+    "topDescriptionKo": "종이에 사진 전사와 잉크젯 필름 늘리기",
     "middleDescription": "",
     "middleDescriptionKo": "",
     "bottomDescription": "",
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Personal Work",
-    "teamKo": "개인 작업",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Personal Work",
+    "personalWorkKo": "개인 작업",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/EXhLhAy2AefETsN9Nf2wjg/s7sGOa-Qpa3ZClhnk7xqIFb3bNugn3EzJkKF_addM5LUJdB41RT7XxTHnw9peklmhjjLlJmT39WZjEyBWYG6uljkaFwR8X1KCPL_VQMQF73xm6hfAmFXyHvjMh5sAklv6o1O5LQeR8akxoe8fFlMx2y4dVqwisNnqWyRK_veg2o/ehAb53oINoY-B5KtUr3Ril1edcszlG-wzOuAJwbEqoc",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/ijeuj8exJy4hJTkjVgPyiw/o4mXO_1jNaDnSV-BpCzsuG5i4v6ai61wje-QGjSxgRsBb2wRhGgSaTBvOM8sflS_GS7uARn9wakfIt5RQue7AZoQjFTGkFluvEVxKWATgSccBmyUQLFzY7lo5lMcKkotmp2vy4FKOhuIwSRCJux_VQ/1aC4_PEVeqJe5Qf0tbl1iA1lMAdykslqi2J3MDbQnY0",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/oJnU8iZNciF5eQL-9oLkZQ/PtmVpiPaQtcT3JlpcraJw5NLq6KAd7-k28h5GQwtBQ1a9jzpnq4JWSWsLEPfavozEejjUrPe5R3buvyzniHwHttFNFvAB0-EDGoqdoe6bSS0xdYwMWdZpY3ZSGHnTGKTWjDFf7RTuVE7ev5rq3ZE-Nnzwdg753fS_JfPBmh5JzQ/exOp3UJiGo0-1UjwbU4wHW-OPgbTrs1qg5CV_VSlr7A",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/qe7P7p2KAVzKgEimWDCUiQ/E47muYuGnLn4fXmG7roppdJGVNPx-bBaZ8uzubSwmIS7iLpmxfZe3xnjbamLbmEgwizgkjyUC7iLvWprxOUtn57bWKLIIziCYuKWH1a7W1R-P1rgQM-0rlJEjll07Oktr8JK-SPbo-h1liXruAxOtA/0P9KqAKEuXah01W0njhVnJjs34rJSDJfodw1aheq5m0",
     "externalUrl": "",
     "images": [
       {
         "id": "seafood-market-sokcho-kr-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/K9slri4kzDRPK4qweNo-Sg/6fVdBwAw-Vts6JrLlILM5VLbRHc59CW-NvSKsWkMmqpnE-YBnC28Zg-t9BjpMX7UsQ29xmksiTR_alLXxg0YCQFW0tOIBapSu0eIb2RrIl5L3vWIdE08KHpVFTD_d-BXKImiwSME1tDFubSOKWoL1QG2-I6w0KQI4QO-IiO1zac/BMi6AQhdZE1ssX4_7fJDq4iYqnJjIJ72_yvDXIsbVaY",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/dvBJ7rsJ8b-JqASrbR4WPA/5BZQbxxt3qurFH-uJoaelu6vqYQjEY0vKBB5M0Ta2ZoM_fPJ11ds88WM_cf5t6_OCfiBfSrBlTDiSZM4qlG5AdKwY_VPmXCTG4-VS8ipVsAQ8zt8ni2THA9EPDqWhwa-mdnrt3hMSdlMEkecdphMwQ/7H1NNP81wAACeJMxg5SntaHH-QDxGiyNysNgNzuKuEc",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/UnkbWDBFJsY8Nz6mA6X2EQ/-0m-fG5zcdZR6cqJjNwThqKqKP4AWCkEJhM0wxpCLy0EsK9Z3R6_sYz8_UgP9zXxvRVIfsbRsn1CEFLdAf3KfjHOfAJFgqkEYWdu7H1-HgxtSRnRz8FhAmdhEbUELuE57KvuFwm4xg2Pz6DQ-PrPEWx5zIIQ6p91BCiXJ9Am2U8/3ajbX8mfyQKRCdjGVH_zY6GpMAEFwnRYP4yb4DoTZbY",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/ZSbGvpDr2s2G5196qTGBpQ/hO7bqO-98KNs--AEmv3-ym8uOQHS-JJD7imsiMzUE230WqKv3BA6Jkp5GFhRdoPSBvV7ntlz1IXvCpB0zfEv_Xam4efMr7XVD6BhAXrC0x99hPJOtMMANECPZSU0UDOKDKgDsM3oOZYfiKTn1b_F9g/oojkuaPmVHLEZIAUUcDoOt6YaNZEmlIop-8ymyHxv2Y",
         "alt": "스캔20240603_15430436.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -1026,8 +1193,8 @@
       },
       {
         "id": "seafood-market-sokcho-kr-3-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/GEvM3XEyLriM4Dx9cUHgvQ/mat6ZoBiNOVshxqZpWvtlCp254tsUEZozDuuyP-2YOiGvk6mlV5aZxId1qDyk81arfOMm4s31hT0NX1Whe8b7u96HmmUAFzYzNnQM0YkI8MkjPyig84GIcJrwqdlO8hoDW5oWHpkQrhjbsGdfQDbGmZkMunUwOzfj1V6cLC73qg/OjIeI0Yg39jJPhfF-tevtgb-Zq9y4o-Tl8pSAsQD5H8",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/MhvEeVTPfVZ3YyhbCdC_kw/RCxuHwRgeZ4gxQqHDVs4yV9NMD_BRrPIpyeythqzRdpvN8cl1UAGzgcLiXBnQFSQLbQka-QF_yroX_NzHxrpQzCMUV5hFGcZTa1doOLDiJ9Dl7TB69pqbD7gKoBdP7z3VDhmHQpjHcvtUUpfXq-XXg/DsCzsRFlvLq-dbh8Tx0_TVvTnb_L2Kk6e0X4QiYu9Xs",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/B90x6mlt2jkFa52qOF6e3w/73xRqZfrSXpU7SNxcDx2oCpI-OYuo9RbQpYe1cgBqfvlUuQu3DlJQ-kEQZN-F8DqB32o7K-H7wYD3-6tT_q2f1dpm4qIZelS-74oylqhF1G_2POUxaucyBk0YoRn6GuLPHtYBg9ZjKQ_BEpRhYUD3qx0WgoYBEsZxYJYUbbX6wo/gb0qiCABVn876yFQP35yupwjlTJSWU0Wt_Xb30cYcw8",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/bhat2AJStvCk-qHsiZl60w/eEXhp2vfzkcbrxwK79zbBWjdc4NT687-tIu5XzBW3yMT-hixGXp7NXU1IiHazkczz1DaUyfWq-36C5EEYN1lhv_sW-fUNzD8XaeR3wfWDPYS1LWGL-pTgyTNl37Scl0jajNcK9ueJvviC-lWNNgCjg/T0lzfyeRg90UwdnF5uV4TwukorkVzEkBH9ZxmNcglgE",
         "alt": "스캔20240603_15460626.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -1036,13 +1203,14 @@
         "layout": "single"
       }
     ],
-    "tags": [],
-    "medium": [
-      "Photo transfer and stretched inkjet film on paper"
+    "tags": [
+      "Photography"
     ],
-    "mediumKo": [
-      "종이에 사진 전사와 잉크젯 필름 늘리기"
+    "tagsKo": [
+      "사진"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "fine-arts"
@@ -1057,26 +1225,29 @@
     "year": "2024",
     "description": "",
     "descriptionKo": "",
-    "topDescription": "",
-    "topDescriptionKo": "",
+    "topDescription": "Charcoal and conté crayon on paper",
+    "topDescriptionKo": "종이에 목탄과 콘테",
     "middleDescription": "",
     "middleDescriptionKo": "",
     "bottomDescription": "",
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Personal Work",
-    "teamKo": "개인 작업",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Personal Work",
+    "personalWorkKo": "개인 작업",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/M94TbJaY4uxspRr1iJPI6A/gKEDFzXTZQYTSBht2r6UdwoX5G-qrAa36SI78Mmv0i6M3355jDyfxZFGwnElzBaGdzVQMNa_1Q5oMvQK07IuWpxVXFHL20bFZf1uOSGRaBRo120xopUENacNuGTgNrmreZDGx5AxELicsElOCxXZRg/Z_Y3S2xbeLH6AkCpm_JEbvfqHLprA3AUaZcEi05NOGc",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/5PKAilk7uOjBAM_1tgBTEA/LgTZqxfdyV5jeumy7XA6se-sFEqD5z2JQn8vMIQdAPjG3ZlVk6AJ3d-7lr8Qzzgdxf7Vk8APw69fv3oegWEPQevcPiJgYIC8wdnfY8O59Bllqs5K_Yljk0RR6h40gPkFYOQWgSyHHET9sosb8S-67g/lIbyAgmhabF-jYwX20wrl58ERE7tM7UgdJhkrFNYdlk",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/4fO2zO3HeywugaAIIOwsIg/lifzumu7wTgfiHMmq-ovSKkLZzn38QMSCu_sWoFGIDXaO8kzscpeahW8DkgFhTj5mR-Zm9YD6taRyGiarljA_cYukPZJlRZlZuFPCGJoLdUtVXf8_uvHxV1BqJaGWVjUhjVzIG82w3AVwK8R4EDTug/U2Pfzs2zIvoHUxjK8OSouga-wK5vhkQcDzvq7Mazuyc",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/vq-00pyL8YjuPLW7X_XCbw/WXxQgr1c8zx-reBJKbZ3R6cFnN8Rx1rWbk5oWQq7i2HjuTEuvofmTdOmiGLvUDhrQQxIkHpJvQCz681UVUXBAN3nEie7RxiAMUGWOV3_KwfHN8PMjNP-oni7BfBU7Z1XV-ZFfdAlgzge6M3BrOuBSg/h9gl-CHgVvCavR3Pomkv06JxbcILdif39OBwdiXNrVM",
     "externalUrl": "",
     "images": [
       {
         "id": "sticker-drawings-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/sYpsn4I-yHjSsAaeu4H7fA/YSfUClGDrakHG8YxMNwHyRx_v0CKe7vhDSD-RUa59ZxwJhGCCVK8RBRwcKLrzVvRT6yFDP0rI3pBFPPDC88idTJn8b-U7X10pxF4OXwg5V46BcMQwGvVc4kqX77cIZBw4g6RGhoWV2Qad5GAnLfZoQQmc2rIqMKEuJWeKos3GogZ-z7DdCnhLyuDWPQ5nxgE/J-QmTU4V7CSTFhcA_k1Xe5SKrcifA5_n-QOUbIjr46o",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/artzaWw72R7Vek5jGLlfxw/DDGkGLzC9LFllBC_0OOKUJf6FGV_rbemF2KD8-ENKF-HohGsO1zdCdMuN5Wh_5QU806bWU9ByBEZHUsSX6eSQH9Cx5g5v1ok9zbGHgx-wJ1X1bylQLdKbJ-aO4c9aJB0pZ4MqgUEyEkpn8Km2odN4A/eovP0_XDYU0YEgQglOtb0syCZ0SnYyFT2RK7ur4tOz4",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/VUw6z4wv8mjw5tQf14lElg/W-vK6LSbQndb0ScMgwwvOguZLnrvcgEyPDeoi-grTdYKx6fpPR6v0cZDlcp5IXCS2Jl5Woa75Q7LyxaUAKp2qPgZ21dtBnRSNK30yyD7srQrpHvEgPDoUhLz_mGtSiCD7xZGCgwI7_m0qNGlr39VPbkDGLeR-qVpugeBsVHp8nTKKORyueX_bR4N3mY_U28M/ELXYLJ8DBTzfIsbFiANciyfVRWmZkY1utz9YToPUx-Q",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/XQtXE4GpGML3YRVfsMSKNQ/YCUzFFWmluDRCAr8TsbYpbBH-RIvuUWZQbrg2q64J1uGKmggH0GgNTWcILvPZZCGyicV0JNzCj5hMQlDPuHA7jBvlttFNkemuLoCTelzNr66UN1R7HP8W9sioRezRTwzVWMOQI9SVOPLv5k5vYyfmg/WJJwKhSoaaqonHfdPEeEXCfCMUB0JikKORffTdWXAlU",
         "alt": "Yoo_Hannah_ExDrw_StickerDrawings.jpg",
         "isAnimatedGif": false,
         "width": "full",
@@ -1085,13 +1256,14 @@
         "layout": "single"
       }
     ],
-    "tags": [],
-    "medium": [
-      "Charcoal and conté crayon on paper"
+    "tags": [
+      "Drawing"
     ],
-    "mediumKo": [
-      "종이에 목탄과 콘테"
+    "tagsKo": [
+      "드로잉"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "fine-arts"
@@ -1106,26 +1278,29 @@
     "year": "2023",
     "description": "",
     "descriptionKo": "",
-    "topDescription": "",
-    "topDescriptionKo": "",
+    "topDescription": "Silkscreen on paper",
+    "topDescriptionKo": "종이에 실크스크린",
     "middleDescription": "",
     "middleDescriptionKo": "",
     "bottomDescription": "",
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Personal Work",
-    "teamKo": "개인 작업",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Personal Work",
+    "personalWorkKo": "개인 작업",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/ARLmsKC8R3ryUo455todeg/tJsCY4snKWbUUPZ9WkxzD-O1rSJjqDMxqAYQ68R3YPSzRtgTjc5MXkjqZxFsGML2ywrQZUJAm7VTnrBivN9jxVRklTxw2yk07PvdBWRzZkgrTkwGDFO3oEHGIpZmSX7hvafAOKt20Thoy8UrncGp3P0i1redTnmdmHw-Nh-qyg0/eoXhjRp61c8CQB-FDlRz0H43nXsw7Y7Czduk_MQRx2k",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/jt3MaN6xOagTh21AUtHQsg/kbfHFHoIqQfCgUf8G7HgEsWrrrwUR956fdM-EMEQsG80KcF0eFy01wZB1ROGAv2nr7bREbe7b1YIuB5-jFERrGZlwlzbRozWz_7fm5lffKmHZP-TNZRGwZhhTr4kK21XyDkwYO4gQvWn6A5O0Yeh0A/H2hEwYSceW13-lLOzaWGhuJgwJCYyTMHV0tsNgv8BwI",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/n_T4YTsnUfzBxrerQKcyqA/yPVEUrtnu_C1Plr06yggQJY1vOMors5V5l8RNKgT0oUdwaYAyKMQzE0FRxb9y7urLbXcAhKFtNcpNcvu10xh878bMkHT-V5jeJoZD2d5x1cFcWxnSEzrWyBTNkAgyrN-x-XUb7LB3rXZ2CMMYeu09oBzUnCYfZOLpL4mkzKieoY/GMhSfNoTOg241fTFD0HfxBq8RFce5ncbjH-JJEtqsdM",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/DDY8a5nmkscXRLe70Y-2jQ/OFtMTpXwG3rhTHoVB_uu2vMlmBiidCUVIdq08N3XKLqj1ZcqYwquIQHbSH3b2igv8-0yhVP93GMsJLZJe63VcNR0EAkgCWAPDdkXOUxrg_x9XvgTUGxo2KPM8PacUneviotON0DUV9AjmXIwl3Vzrg/IR7TaJah3UVz0_nxaPw1umAzOI52t1yVpo8Z0r55qoY",
     "externalUrl": "",
     "images": [
       {
         "id": "fish-market-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/evJzJrUSzl550_lLuSUaCA/crcrclwuG2QyLKzM3KtfqWVpU-5DTgV4-pr__DnHmgNc8rvbMVbr501Ruw0GHexPF_SpFCAgWgt8yg-narNcV0RDN_dB-AJ5aKUueYoII9LexKRcb4KGl7Qq0Q8h3GlKFAnQ9yMjuEzhr3wliCWpRBtZpNsKD9IaR_o5bmqqEgY/rCAdN1RAe8GSphE9BWwBlNtvI9CSw-VG5FXSVQd2_Z4",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/BpWDZC9OrL6hFhi1tQ7Lww/Fak2gILuBuE_pNQbnj3h3TcnkzEnfkYWB7dPXCKFwSEn67a_haAZVjo-mJf1rjErYcgboh1mbBuMQsz6-lhP1djrVpNuRGpQjIJEOtx7vB9W6VAiuXQ3_gxmXpgOm9GpANmyFYP_zsrPWrWGNuHXLg/3mGS8Fl5Xujzb0f2XNmlGZAp0rfjQNhR1mTGygNb2eI",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/PqdLBNosBY9wXHwpHAER6w/77hzYsYOxcHuuszaj02auwfkAGdNitqzKuGzI_n6bAW5aNpOaU0QlriFx6RxKU-dgOv9SVUIMQhb3A80t8lfBtC27M6Jb-y3P4skmsUzkIcDzv0CsReG4MtDA0DrUtax7bIJ2Gdso28YWbYGVl0lWuMvrDczNLAlTmCSttyKv1I/pc7QsBFo1WSZ9eD7HWFQ1x5xxrtvAkyq9oppmrzlfPg",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/xxqs5qn6tnja1WleFT0NCQ/G1pJXYkzQk_u3Yj-ixNhUuFZWA0-eBvdKjrH4mmS4ehdC-Y8Mbyi4oFz9Ss0HPoM6ZkUJtzrJcs32jRBWU5DK8o_rzYukp4I50zZjUbSruuD9bReSOHkIzF2BuvK8YckxSSeX9Patr2tGLQljEMQdQ/k5w_j_4thi7_NkNvP9onPJ_-MhSfyPH6CiHV_aiMtjQ",
         "alt": "IMG_9163-2.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -1135,8 +1310,8 @@
       },
       {
         "id": "fish-market-3-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/yPFgZe7b_EsLGh0Xid4PFA/nWOFs7AFbzvDQ5F66YpQAqhOfB7TqxdDSLJthmQzrrWc97p--Pm1IQn8lPAcAqLZVO6JahTnDtcBlfUD_RO05LeI13ZPAxu2TWvUA4t6vs8x0Cj4iFzcDDBA4VMBgpIhgBJtqP2t16tOkQx3Guib8Z68jkR3Dc5Jlf1xDODPip0/ODp3DCdepQDG-DCqEVp10sSTB05bEH_UgBxllAfZckk",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/o2Vxofi4MnsR6YJX_Unj4A/Gd7JzD9cPiZiwmLzdpB5S_JDHra0vaWtejpKEMcPeK7lO1JNE6XEf1zEEx7MH96HUGcG2wQV_mArY5YqVlEigeNlXGxeq7W3kCF5oZlmZm5kEXCY_MikCLOfVGFHv_MuJLFoFApvzusP_AzcvWAHdg/SkX57f0NOZM-vjrAJEzkB4slZZJivnsVDPwObxPHPfA",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/Bbqt3ShnavWUb-5KF0nGeg/eCkrq-Lr1xfOZMhYQ9yt1msBhV_6uIwOZLs5C1KXs98mbrQRsd375L3QjVAmqyaXo6UIXup89LlpJQ9QKAFemLqylmxfEnKsUaVrkwkNzRxGs9qRM36enIHczcLirClgXOsTQuq_AqjcGCqItaf79vdoRieGb8LMJ-NIcJfcbmw/mj4o-5w6aNj-ecy_e2UbBJ2aZ6M7SJx98udeBNjoSfA",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/n9wApH10WhKHhD61mM8nzw/xowKagNwiIvMxVcNOchZkvCmJzeEqPwvkMI8gr5KiRsYv9uQqFFoGZD0HqHvXMEM1BgsiVMNkWc4py1PifD4uObIwM8jLeNl5en3ggmu_4MsLfFUY2ZTJPkyE4KAEWrBhbXbtPcAvOYittteZKWEiA/zHjgl3rYTQOyja8a_hz99ECcdRkhsArFiD7kA7VTXHg",
         "alt": "IMG_9161-2.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -1146,8 +1321,8 @@
       },
       {
         "id": "fish-market-4-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/MdtlgBbl3RJ92j4MfcxQpg/UDQpqOI0p7BsouUXR1qt7kt7UMPMDVt1lH6_kqXR6TNtYVxvuBOB_8fnePBZAIDcLOTiDJtHFHzXD8zLWVyMbPhCMVNgfox4nfzSaskHjmdQfStaq4QRC2I107Lwo10SAWAao8VY_EHOzLXqurbICYw2VcxIosq7sPFu0E6is5Y/Dl6RtsRzvEAzH5KQ1AQ17LNJRqzxFpb0eMflTU8HTl8",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/DfsuT6YtgWAKTD38Z_ELIQ/XrXQu8sjdlOlIi5GPups5YATYVdgEItgwwUdQ0hiFRQO_ZAOnedwAuI53uY8NdZRRzQTK2822kD45hNvNI_nEhJTNcIl1hWz5QAEFWKRz13u1KLpiiO0_ZyZp77oq0A5FvJN_0qBGeSbksdgzqTXPA/LfSjrID1dLp0l-EFTQqwavH5orqH59n_BFXQRvB8UFY",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/mqyYi-yok5dxYALao9-1kg/iB-g-_v95kdqseZ_5w4vlXuUCnUNSgvO8TpL2adtyKDoXA0pebj1y24ErSEJ1b2O30KCT7ZYwyvA98TKw0G6MEE3nDKvJSHtF2dJwo--fODNmpe9OZABy4mxn_1h54hV2yNlTV2rJpV-1WtDU1gHmLTmdiIoHCLWrgyLqWdvqtI/e14K1KlyP-qrnNZ0rBFNtqqXNOOEFkO1Zt82-7naisA",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/doPdSm_0Lv1o4f9k9ek2YA/YhEn9C7eh8IHDHpcPHNJQVdJZ_Td1n6b_AgCQAJmfYGmHM1joAS26cPhzjJY7JJJKsEhOkikms1q9w-4cxLyWfv5Ek1q_lGZcfio6LmK5I5ZXlubW_gWhmVoDqfNG5uRX5xyiM85Cwk0kz6bLf-F0A/AEEJc83Yi_j5huGvxqSs6DiFgTJEm3YFflD_WDDc-P4",
         "alt": "IMG_9165-2.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -1157,8 +1332,8 @@
       },
       {
         "id": "fish-market-5-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/DESjyamcTgg86oZcXfPzmg/H5GTdYlNUlc-kUQccXoT8l-wY8wZVwI0yHbwTDIer6lMTAXlwrp804vA3m7NupraZYFcypbvdHL_Dsf4ElFqHysMbPmDFYVdd7uY6xz1z6Vu0bPvQnQWJB1T--gjmBT90AyYTUsxcqPfepuiLxMICLRa1k1NLKkJI2GF3JAZZBw/fnjEoVTw-iEXDks2-DJ5I9OXDePo05Xhsci2KJoa6Eg",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/V4w4W0x3sYNsDxdXdPfkWQ/L04ewS2zTt40N9Ajd_jei_NTAtkI_3ZxtEqQ9qi8hXUSA08t4emngP4RkWmOP5NnPy4Q3OmIb2xppbF9SJzirFMwqOCP53TgZF6H5i7kMTSEq2dInV2lR-VPPm09HdfILOsG2BYuk13yH4Ghuy-SPw/RCL6utEu8pTUIKCVUyCdubQY8YYU0W9yinN6qC4vqWY",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/mRqNuxouLH8bRX5byieivQ/qP3OzYVOvFeFY3Cs11RDlNwZ2tK8hUHJnEfXWKtvTpmQgBu05Bc8H99LjbghQTXpXtJNzdIvGGG6H9Tkr15xpi1px3kVYXBH-OIFnw5TpV3o8xkCUSkxif6ogGtzxTk9KsLsBFJrADPSkMSoFtChA5VNh4tQEnf2Rn7BueT_Iys/Vc0nCPHokd8eR9xDzQtrBnZgfEGVN_F8Xs3Qa9Dmzwg",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/3LbIKvUt7KCAww25-J0srw/HeqAeoX24ycWHyrTrOU7RnN7mTmwDeTsEI2I-zEZE_HwsyjSxmShVmlKmuj81ypvHQMH8QT8KzdYN3s_3EYlnv4RuqmUq6tdTUxthYNqwnwaGetfSgGGlaLtnE94JaT4yQCyg2we0D16zQe3e9poUQ/quVw664kmakXrNEte0dZK2e_5POYArGylCMEaB2Qxm0",
         "alt": "IMG_9167-2.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -1168,8 +1343,8 @@
       },
       {
         "id": "fish-market-6-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/IMJuA-92AXIf3SP3Qx2-fQ/zgAvfSbyxi1zHyYtWf4EEKqXWaO09pULjf8B6spneecgGI2LD1ZQ1EiLbEiQffrE4JZ9bs6EO6CPFUKDbRQUzI15soecvyGxGw8vCgMK6FtVAhNoqObsox11QTlpcf9q1r6ff6TRYwKBcsDt7dGffUXZc1Wu1ZK4ouQFX_rDlEA/I0mRXlcpJxqGcyppgW8dz9fYAZF3ENsybOCaQdDEqEU",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/03F_ohhAXYfHKj0SjZs21w/Nn2xfZ84Zm0hp-z2PdcEk0mufAB3fjzDu3IxxKnQNyYETpHViINVEF79_mcNVmxHQ7FhuU-AiHWAV4YyuwZS9mvrjCL2dQqaRJc_ANtKyd6SeIgaHXS_UN1vB6oZ6YZGZ8mTLc5AWSbW8XRU78lAkg/vyYQCIV3ZEVGnom966bCfTHIeHk1q4gSNsRoJr39Vzg",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/RefXqijmzueU4YLWuQNC7g/aCmmYSgEFABAh3Rqbz6MufL243MTfx6rgPtrgpTz-5Y67qT3q-8aq7rVv5qemNb0wRVSj4egnlwIcbhOHxGVhpddfKiHY7vFrcknWl_xWrU9AdaqipzDR4C4kdjDELVQ4MYHm9aTZS-GTesmTNrsdxFaXOI9w0hs1HDE_uppnZM/kEdF2t9OsC57lZNiLL7HV4kUwqERcbeoiX6exu_lzuk",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/MjZ3iRKX8ijYKaZ5kQxs7g/Br6Ylj4Qgi0Kb4mMtiX7uJM_Xjvt4NEi9APhlKSqRzJ763hYDuM6kxDus0W7xf3BP7JEOLpdeeA7pj3wzFASR2gR0qwAl3_x65go-eayQ0c8rmxtlbbkyEpwQg7Urcxcm5Q-v7h1XnVuGB-aeNHUvQ/ZXZEmsWW5C7kveYSwkrAeuelROwxMhq3LrtPthr2YoU",
         "alt": "IMG_9155-2.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -1178,13 +1353,14 @@
         "layout": "single"
       }
     ],
-    "tags": [],
-    "medium": [
-      "Silkscreen on paper"
+    "tags": [
+      "Printmaking"
     ],
-    "mediumKo": [
-      "종이에 실크스크린"
+    "tagsKo": [
+      "판화"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "fine-arts"
@@ -1199,29 +1375,33 @@
     "year": "2024",
     "description": "",
     "descriptionKo": "",
-    "topDescription": "",
-    "topDescriptionKo": "",
+    "topDescription": "Bookmaking",
+    "topDescriptionKo": "북아트",
     "middleDescription": "",
     "middleDescriptionKo": "",
     "bottomDescription": "",
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Personal work",
-    "teamKo": "개인 작업",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Personal work",
+    "personalWorkKo": "개인 작업",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/QWPNMHM4ffTGzJ2Kh6MtZg/vYcqss6Kk6DCTAQTk0UzY9HOM1WvXFLqAY2JP2Sl4qhdDgOzTw2dtq-OyWb46QmwCyUydTkm1deAwaG_Qzv59lfuU9bvjWMIC9VMBp_KwIIQ8xBRdzUwwa1skJQ35TqeSsQJf4zBy5IblGQL3yIrgw/845j440JM5YlR31DHNqnqeaMZ8Zo26OMiVNKCbRlqhM",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/cV0Z039KV6EkwMk5e2CbiQ/xm3zDfCijwJ1taHqMqTw2oGbyZpDMzoeSJCMUmn02jTvfV9fkBgEcRGmoCrcXiCVT8OePaPF4fofSLJyjbZQKR-OkfeIROMweVtaAFq6XZul3YBkyDjb6OswzhvucG-cK0wpOOoHQfWX_axr0vrP6Q/e1veLqT0xkzbnG-Ca0grfu-ecyjoDeJ7duSPf47OKY0",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/F5EwoaYFMPtY6JaNr-LFWQ/IuAmr6wDZBLwRHgq7hlcogriVmyq9mG60kaQD8K5OpsEo4r7BIoocfFT807k8Dk5fH11_J3IStanQuNa652FkNKCik-6YHl4DBMI5V1z_wLfPqPS28B-QnKj9zHtQfcxzn4Qg45HKCGG6_6EUVUUzA/LGlSMQQfG1p2nSPzXmohLBBftSqvNHgPvn9098ldiBU",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/uct3M0dMg-YvWw3fNsrEOw/q7iWVs2hpCMu1T6UkY4qTNQad5DOrWyVlb9734G6WKiV2VBwFvtQJ_9sf1uabDWJUQJcvaXu9WDJ3V5skm0oHkfduvRwIUTqnCHkgY1hHNCcgWsKyc5GM3Hk873uYH0LVnZvF74XoCG6KfzUrpOgkw/4lf2dYKGy-4B-zrHTCJwhYrreKYHhMZQDw0pxUkOO0A",
     "externalUrl": "",
     "images": [],
-    "tags": [],
-    "medium": [
-      "Book Arts"
+    "tags": [
+      "Editorial Design"
     ],
-    "mediumKo": [
-      "아트북"
+    "tagsKo": [
+      "편집 디자인"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "fine-arts"
@@ -1236,26 +1416,29 @@
     "year": "2023",
     "description": "",
     "descriptionKo": "",
-    "topDescription": "",
-    "topDescriptionKo": "",
+    "topDescription": "Collagraphy",
+    "topDescriptionKo": "종이에 지판화",
     "middleDescription": "",
     "middleDescriptionKo": "",
     "bottomDescription": "",
     "bottomDescriptionKo": "",
     "role": "",
     "roleKo": "",
-    "team": "Personal Work",
-    "teamKo": "개인 작업",
+    "team": "",
+    "teamKo": "",
+    "personalWork": "Personal Work",
+    "personalWorkKo": "개인 작업",
+    "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/q-PAIn3pNcUIJJNAjy9_0g/4UsF3m-icNv1AvsuHrayS-_eaWu9aZkItOs3dcKzPng-CQc_E9rZ6oDUE-m48JdpD7H5wtC-Zsmf2fa4-Iy3cj06MRyXD4SDej5FFgN7DfhV59SzRoSg-TQg_QikIW1tORS5kVIptMHZgk6vsWXXfE_0mucvv53jnZmdD27t0K0/HwX24ER_OQAfTqzptHCZ9LbDJu6itb--E1IF0WupsjA",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/y2Z3a0M2dkj6PkcKVgXReg/iB6dVZLsh1st4ars7f75Nvp9vhSksoMsAzkTqf3q1ugDfjZ06_LgCXMYG1finzLiRIYBjHeFxkVfgSvemcS_IBRybWRyHJYELgfcL2yNBNEwDEmBUUW3nxgqH1pr5EydysuybreygTScHghJEqdzCg/6LEy5Skey82vvOdMfTQHReNzetMv8_VCVCiEW4HAasU",
+    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/kcl86nozfi3yJgWbkFCReA/ifSRU7_t7Y8sw957N5CC9QP5pGg7sbmPcrGgs2t0e5TWyFhNXe1wO6oyNz6Doke-m9dvc7RmSGN46zN6Zd6HrZGibDn3zToXrf3bAEo3f64M8P5eBpzudmmzqCLDtz8mWqLJ7JKHcUGuNCCavEOVGhzPMHdmNEjp5qcTDcKSch8/IzjiZifBZ3glxiD4oGPnbLOeBMfhymxuAvO_mDwGoOE",
+    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/jIb0oLxeFPkH63uIDvJKMg/q56MRGRbAWE_sXZGoYSUbjPT18_wJd5ND1aog9Hlsmnn7FcENNBP0dzLEzXKi9vFFloq5oC2j9qEd5h3NGGdvVnItQXvgIm4nqcFaaMpJ_LilVWPKbnPIx5n0cM3a5SjBl6jKjQArC6I3NJVwiRYrw/5CPweHtUvOS0PA7BYYofVDqKIdBq8797c5RHi1zoJzI",
     "externalUrl": "",
     "images": [
       {
         "id": "scene-of-husks-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/uhChvAM1oKpH3whUeBB9Mw/OHjFlGQ9l0s4G8Z5gGuSGdegIOXSrBLAI8MHUNN5PMSJw1vZsH6gCsziLk0opPtsDL9d5TnhaicvKJk98oteGg3Exnob-rlHTxmCtmh-C0ZNe6MxczUPqImA8269teNLgaqBEKkICTYtylik74mbS20GbZva9WhCWYi_VODHpto/F9N7IQbsbPUwOAH8VoKN8LuccVUrdRYc7G56XCYcQ5I",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/atItjmniTayIfsBWAYKNBw/gWv_RyQOLTtxuvjlkYweerefZ48hqsTdo2dPthsjRIYxOVm0wSSteYQRwn5vTVFbleeG_QHUyEcIvJKFMc7vyk1kYOXE9k_0lPi7eZyyo7g7iPFrmbO1wuGjFuTmnetc6CR3c9Le22nJkWFF5Oa_Bg/FrrIIxYlWK0wREpWmZE3unqj156yAG7QsMiTqM75gRM",
+        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/lVfcT7bnv-StCkF2cqeAsw/FTEeb_jWSFZ2O-E-dJMBn7i9Qbd3qT47tpiNKWNS321HIvGdoVUjU5KhDoflRiz493ORFlW5dkOMEActcd_klRHYWY5R11gfyJWvuPpHtgKLOEmDAERd8Y3terzvbWNNhi-tdu8ZUcly5kcsBv-k9BHkzj2hrnXB2l-WDW9li8I/3HedkIROgtzDzOBT9qM9rGbTmFeDJj8EL_4EhrxOC88",
+        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797292800000/SyhMTEtjGIPmWsGqcit17Q/VadR-R17f2tId1BRTCVjbwbDSgEBBWM7C43pTRK4k32Hi28dQ0FeJYROoYZ6oHIpp2C8jJVbkwTt03bVNaET_--qfD6dw7l1214dXpwubEObVwVIFvhpH0BWEoQMUiMKr7zYXb4wiUQGsohKgtQhQA/8GU1iMk5otN_CwWrATbLApP5-9tcVgFZyZQS0W1zOHU",
         "alt": "IMG_9129-Edit-2.webp",
         "isAnimatedGif": false,
         "width": "full",
@@ -1264,64 +1447,16 @@
         "layout": "single"
       }
     ],
-    "tags": [],
-    "medium": [
-      "Collagraphy"
+    "tags": [
+      "Printmaking"
     ],
-    "mediumKo": [
-      "지판화"
+    "tagsKo": [
+      "판화"
     ],
+    "medium": [],
+    "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
     "category": "fine-arts"
-  },
-  {
-    "id": "rec1a7eA64Pvzi090",
-    "slug": "graduation-photography",
-    "title": "Graduation Photography",
-    "titleKo": "졸업사진 촬영",
-    "subtitle": "",
-    "subtitleKo": "",
-    "year": "2025",
-    "description": "",
-    "descriptionKo": "",
-    "topDescription": "",
-    "topDescriptionKo": "",
-    "middleDescription": "",
-    "middleDescriptionKo": "",
-    "bottomDescription": "",
-    "bottomDescriptionKo": "",
-    "role": "",
-    "roleKo": "",
-    "team": "Subin Kim",
-    "teamKo": "김수빈 subin070700@naver.com",
-    "timeline": "",
-    "timelineKo": "",
-    "heroImage": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/oCSL-SQpFd6yGR1vzqYz6g/V8eQIaYJFOO2mI557B3yvPphpBFvBgaXn1kTG-ppM00Ilk9dKHaUxrkGLw11ffKdZpvohwXBCAQgUlxLk1Bqftjn0VInygdiHW_aJynmX_lYR3CORU6oBgHJ2UuiYhn7Ys8SMkRe2IXIj_X2CstD1h6guDNMF3GKfmGKq2vMjRw/wTdoacAtMAOzyfoJdIIcpvb7sPlaBzdMYY4LmFQ-STU",
-    "heroThumbnail": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/LoMVfwRQVyFLpQPtyBIDwA/TLqUneEfRyhdeUUa1sZ6dfR-KPZ8WxdyWewU7Imdb5749CpHF21JA78Ewg1t_61SRgL3GMffd3H_DwzY9YHdmS9GDkvG2LI42cx5dozHrae-03BtcI_Yu728rVUtGBCRj_OTYP08x61hY5NSf7U-1Q/rVngQguIkNPykud_qN7ZlIuXTEORSBsVH500Y6tH7j4",
-    "externalUrl": "",
-    "images": [
-      {
-        "id": "graduation-photography-2-1",
-        "url": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/Ayxalr6r_zt9ybv_Z21w5g/YseVK3ulfVD5RRnCpZP5ruAwaaEDhU-_Jiar4Y-nRgcS9Fsaahtp9NP_JuefnCZLihvAvoiuyMLx66Neq4gmNZUIe06sht0isoTptmz6jbmkYd31kdnA20Ymr9hu43Xw1TI29zDmBPA_eggUbEXk3yph0_qYtWwBI2CulnxxET4/vzG3o-HxEUIj1R5wwCi1XjKXGelc6Cx1GpPEHqOnJEQ",
-        "thumbnailUrl": "https://v5.airtableusercontent.com/v3/u/60/60/1797278400000/6gxFRD71j5nSIrulXcwWVQ/OQJgU1zaTq6CezUcBc_UfiqDVdXSI3dl6Idg0iqh7ULFm-jArPAa8QtBrGbsL045ALcVxp5l8QJZcpNbb_6ibHuLBl4fEZj4TRPvSbjyRgZn4AH0sw6V2Q--YvKIcF0EBZmZ3G7vEwo3-tYg0jR-ZA/q2uZ1eol3l0Iy0P1tPwNJo_uW3NmUZ9Q1OJ6hfH4wfw",
-        "alt": "_EW_0224-Edit-2.jpg",
-        "isAnimatedGif": false,
-        "width": "full",
-        "aspectRatio": 0.71435546875,
-        "groupId": "graduation-photography-2",
-        "layout": "single"
-      }
-    ],
-    "tags": [],
-    "medium": [
-      "Photography"
-    ],
-    "mediumKo": [
-      "단체 촬영"
-    ],
-    "gridWidth": 6,
-    "featured": false,
-    "category": "photography-video"
   }
 ]
