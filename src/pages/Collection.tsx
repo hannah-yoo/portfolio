@@ -92,6 +92,9 @@ const WorkCard = ({ project, index }: { project: Project; index: number }) => {
 const Collection = ({ kind }: CollectionProps) => {
   const { tag } = useParams<{ tag: string }>();
   const [projects, setProjects] = useState<Project[]>(getAllProjects());
+  const [tagColumnCount, setTagColumnCount] = useState(() =>
+    window.innerWidth >= 1100 ? 3 : window.innerWidth >= 701 ? 2 : 1
+  );
   const prefersReducedMotion = useReducedMotion();
   const details = kind ? getCollections().find((collection) => collection.category === kind) : undefined;
   const normalizeTag = (value: string) => value.trim().normalize("NFKC").toLocaleLowerCase();
@@ -123,6 +126,15 @@ const Collection = ({ kind }: CollectionProps) => {
     };
   }, []);
 
+  useEffect(() => {
+    const updateTagColumnCount = () => {
+      setTagColumnCount(window.innerWidth >= 1100 ? 3 : window.innerWidth >= 701 ? 2 : 1);
+    };
+
+    window.addEventListener("resize", updateTagColumnCount);
+    return () => window.removeEventListener("resize", updateTagColumnCount);
+  }, []);
+
   const collectionProjects = useMemo(() => {
     if (tag) {
       return projects.filter((project) =>
@@ -132,10 +144,17 @@ const Collection = ({ kind }: CollectionProps) => {
     if (!kind) return [];
     return projects.filter((project) => project.category === kind);
   }, [kind, projects, tag]);
+  const tagColumns = useMemo(() => {
+    const columns = Array.from({ length: tagColumnCount }, () => [] as Project[]);
+    collectionProjects.forEach((project, index) => {
+      columns[index % tagColumnCount].push(project);
+    });
+    return columns;
+  }, [collectionProjects, tagColumnCount]);
   return (
     <PageTransition>
       <div className="portfolio-shell">
-        <main id="main-content" className="portfolio-page">
+        <main id="main-content" className={`portfolio-page${tag ? " portfolio-tag-page" : ""}`}>
           <div className="portfolio-page-heading">
             <div className="collection-heading-copy">
               <h1 className="portfolio-title project-title-bilingual">
@@ -161,12 +180,24 @@ const Collection = ({ kind }: CollectionProps) => {
           </div>
 
           {collectionProjects.length > 0 ? (
-            <div className="work-grid">
-              <AnimatePresence>
-                {collectionProjects.map((project, index) => (
-                  <WorkCard key={project.id} project={project} index={index} />
-                ))}
-              </AnimatePresence>
+            <div className={`work-grid${tag ? ` tag-work-grid tag-work-grid-${tagColumnCount}` : ""}`}>
+              {tag ? (
+                tagColumns.map((column, columnIndex) => (
+                  <div className="tag-work-column" key={columnIndex}>
+                    <AnimatePresence>
+                      {column.map((project, index) => (
+                        <WorkCard key={project.id} project={project} index={index} />
+                      ))}
+                    </AnimatePresence>
+                  </div>
+                ))
+              ) : (
+                <AnimatePresence>
+                  {collectionProjects.map((project, index) => (
+                    <WorkCard key={project.id} project={project} index={index} />
+                  ))}
+                </AnimatePresence>
+              )}
             </div>
           ) : (
             <div className="portfolio-empty">

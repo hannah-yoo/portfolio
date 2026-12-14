@@ -455,14 +455,17 @@ All colors MUST be HSL.
 .bilingual-stacked {
   display: grid;
   justify-items: start;
-  gap: 0.12em;
+  gap: 0;
+  line-height: 1.5;
 }
 
 .bilingual-inline {
   display: inline-flex;
   align-items: baseline;
   flex-wrap: wrap;
+  column-gap: 0.55em;
   vertical-align: baseline;
+  line-height: 1.5;
 }
 
 .project-inline-ko {
@@ -477,11 +480,18 @@ All colors MUST be HSL.
 .bilingual-inline > .project-inline-ko {
   display: inline;
   margin: 0;
-  padding-inline-start: 0.55em;
+}
+
+.bilingual-stacked > .project-inline-ko {
+  margin-top: 0;
 }
 
 .project-title-bilingual .bilingual-inline > .project-inline-ko {
+  display: inline;
   font-size: 0.58em;
+  vertical-align: baseline;
+  position: relative;
+  top: 0.08em;
 }
 
 .bilingual-secondary {
@@ -713,7 +723,7 @@ All colors MUST be HSL.
 
 .portfolio-page-heading {
   display: block;
-  margin-bottom: 26px;
+  margin-bottom: 52px;
 }
 
 .collection-heading-copy {
@@ -737,15 +747,17 @@ All colors MUST be HSL.
 .collection-heading-copy .collection-description {
   display: grid;
   grid-template-rows: auto auto;
-  align-content: start;
-  align-self: start;
+  align-content: end;
+  align-self: stretch;
+  position: relative;
+  top: 0.4em;
   grid-column: 2;
   grid-row: 1;
   max-width: 600px;
-  padding-top: 0.45em;
-  row-gap: 0.32em;
+  padding-top: 0;
+  row-gap: 0;
   font-size: 13px;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .collection-description {
@@ -773,6 +785,35 @@ All colors MUST be HSL.
 .work-grid {
   columns: 2;
   column-gap: 24px;
+}
+
+.tag-work-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.tag-work-grid-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tag-work-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tag-work-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tag-work-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.portfolio-tag-page .work-card-shell {
+  display: block;
+  margin-bottom: 0;
 }
 
 @media (min-width: 1100px) {
@@ -824,7 +865,7 @@ All colors MUST be HSL.
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  padding-top: 14px;
+  padding-top: 28px;
 }
 
 .work-card-caption > div {
@@ -994,12 +1035,60 @@ All colors MUST be HSL.
   font-weight: 400;
   line-height: 1.5;
   text-decoration: none;
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transform: translateZ(0);
+  box-shadow: 0 0 0 rgb(0 0 0 / 0%);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
 }
 
 .portfolio-project-tag:hover {
   border-color: var(--portfolio-muted);
   background: var(--portfolio-highlight);
+  box-shadow: 0 5px 14px rgb(0 0 0 / 8%);
+  transform: translateY(-2px) scale(1.025);
+}
+
+.work-card {
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.work-card:hover {
+  filter: drop-shadow(0 8px 18px rgb(0 0 0 / 10%));
+  transform: translateY(-3px) scale(1.012);
+}
+
+.portfolio-related-card {
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+.portfolio-related-card:hover {
+  filter: drop-shadow(0 6px 14px rgb(0 0 0 / 10%));
+  transform: translateY(-2px) scale(1.012);
+}
+
+.portfolio-project-next a {
+  transition:
+    transform 220ms ease,
+    filter 220ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.portfolio-project-next a:hover {
+  filter: drop-shadow(0 5px 12px rgb(0 0 0 / 9%));
+  transform: translateY(-2px) scale(1.01);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-project-tag,
+  .work-card,
+  .portfolio-related-card,
+  .portfolio-project-next a {
+    transition: none;
+  }
 }
 
 .project-hero-image {
@@ -1374,6 +1463,7 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   .portfolio-related-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
 }
 
 @media (max-width: 700px) {
@@ -1439,6 +1529,7 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
 
   .collection-heading-copy .collection-description {
     align-content: start;
+    top: 0;
     font-size: 12px;
     line-height: 1.4;
     padding-top: 0;
@@ -1452,7 +1543,7 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   }
 
   .portfolio-page-heading {
-    margin-bottom: 22px;
+    margin-bottom: 44px;
   }
 
   .work-grid {
