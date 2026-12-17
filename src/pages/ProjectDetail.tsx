@@ -255,15 +255,15 @@ const ProjectDetail = () => {
                         />
                       </FadeIn>
                     ) : (
-                      <div className="portfolio-gallery-columns" key={`columns-${rowIndex}`}>
-                        {splitColumns(row.images).map((column, columnIndex) => (
-                          <div className="portfolio-gallery-column" key={columnIndex}>
-                            {column.map((image) => (
-                              <FadeIn key={image.id} className="portfolio-gallery-item">
-                                <ProjectImage src={image.url} alt={image.alt} caption={image.caption} aspectRatio={image.aspectRatio} />
-                              </FadeIn>
-                            ))}
-                          </div>
+                      <div
+                        className="portfolio-gallery-row"
+                        key={`row-${row.images[0].id}`}
+                        style={galleryRowColumns(row.images)}
+                      >
+                        {row.images.map((image) => (
+                          <FadeIn key={image.id} className="portfolio-gallery-item">
+                            <ProjectImage src={image.url} alt={image.alt} caption={image.caption} aspectRatio={image.aspectRatio} />
+                          </FadeIn>
                         ))}
                       </div>
                     )
@@ -349,39 +349,58 @@ const ProjectDetail = () => {
   );
 };
 
-const splitGalleryRows = (images: Project["images"]) => {
-  const rows: Array<{ type: "columns" | "wide"; images: Project["images"] }> = [];
-  let columnImages: Project["images"] = [];
+type GalleryImage = NonNullable<Project["images"]>[number];
 
-  const flushColumns = () => {
-    if (columnImages.length) {
-      rows.push({ type: "columns", images: columnImages });
-      columnImages = [];
+/** Panels wider than this become a full-width banner instead of a grid tile. */
+const WIDE_IMAGE_RATIO = 2.4;
+
+/**
+ * Groups the gallery into full-width banners and rows of at most two images, so
+ * the grid is built from whole rows rather than from two independent stacks.
+ */
+const splitGalleryRows = (images: Project["images"]) => {
+  const rows: Array<{ type: "row"; images: GalleryImage[] } | { type: "wide"; images: GalleryImage[] }> = [];
+  let rowImages: GalleryImage[] = [];
+
+  const flushRow = () => {
+    while (rowImages.length) {
+      rows.push({ type: "row", images: rowImages.slice(0, 2) });
+      rowImages = rowImages.slice(2);
     }
   };
 
   (images ?? []).forEach((image) => {
-    if ((image.aspectRatio ?? 1.5) >= 2.4) {
-      flushColumns();
+    if ((image.aspectRatio ?? 1.5) >= WIDE_IMAGE_RATIO) {
+      flushRow();
       rows.push({ type: "wide", images: [image] });
     } else {
-      columnImages.push(image);
+      rowImages.push(image);
     }
   });
 
-  flushColumns();
+  flushRow();
   return rows;
 };
 
-const splitColumns = (images: Project["images"]) => {
-  const columns: Project["images"][] = [[], []];
-  const heights = [0, 0];
-  (images ?? []).forEach((image) => {
-    const target = heights[0] <= heights[1] ? 0 : 1;
-    columns[target].push(image);
-    heights[target] += 1 / (image.aspectRatio || 1.5);
+/**
+ * Column widths for one gallery row. Sizing the columns by the images' own
+ * aspect ratios gives both pictures the same height, so rows line up while each
+ * image keeps its full, uncropped proportions. A row with a single image keeps
+ * one column's width so it stays in scale with the rest of the grid.
+ */
+const galleryRowColumns = (images: GalleryImage[]) => {
+  if (images.length < 2) {
+    return { "--gallery-columns": "minmax(0, 1fr) minmax(0, 1fr)" } as CSSProperties;
+  }
+
+  const ratios = images.map((image) => {
+    const ratio = image.aspectRatio ?? 1.5;
+    return Math.min(Math.max(ratio, 0.5), WIDE_IMAGE_RATIO);
   });
-  return columns;
+
+  return {
+    "--gallery-columns": ratios.map((ratio) => `minmax(0, ${ratio}fr)`).join(" "),
+  } as CSSProperties;
 };
 
 const ProjectDescription = ({

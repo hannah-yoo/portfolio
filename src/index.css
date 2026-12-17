@@ -241,7 +241,7 @@ All colors MUST be HSL.
   * {
     @apply border-border;
     word-break: keep-all;
-    overflow-wrap: normal;
+    overflow-wrap: break-word;
   }
 
   body {
@@ -427,6 +427,7 @@ All colors MUST be HSL.
   font-weight: 500;
   letter-spacing: -0.04em;
   line-height: 1.14;
+  text-wrap: balance;
 }
 
 .portfolio-title .bilingual-secondary {
@@ -507,6 +508,11 @@ All colors MUST be HSL.
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 28px;
+  text-wrap: pretty;
+}
+
+.portfolio-lede + .portfolio-lede {
+  margin-top: 12px;
 }
 
 .portfolio-postscript {
@@ -784,62 +790,39 @@ All colors MUST be HSL.
   transform: none;
 }
 
+/* Work index: one structured grid. Two columns on tablet, three on desktop,
+   a single column on phones. Every tile shares the same frame ratio so that
+   rows stay aligned and the gutters stay even. */
 .work-grid {
-  columns: 2;
-  column-gap: 24px;
-}
-
-.tag-work-grid {
   display: grid;
-  gap: 24px;
-}
-
-.tag-work-grid-1 {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.tag-work-grid-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.tag-work-grid-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.tag-work-column {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 38px;
-}
-
-.portfolio-tag-page .work-card-shell {
-  display: block;
-  margin-bottom: 0;
+  gap: 40px 24px;
 }
 
 @media (min-width: 1100px) {
   .work-grid {
-    columns: 3;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 .work-card-shell {
-  display: inline-block;
-  width: 100%;
-  margin-bottom: 38px;
-  break-inside: avoid;
+  display: block;
+  min-width: 0;
 }
 
 .work-card {
   position: relative;
-  display: block;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
   color: inherit;
   text-decoration: none;
 }
 
 .work-image {
   position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 8px;
   border: 1px solid var(--portfolio-border);
@@ -867,7 +850,7 @@ All colors MUST be HSL.
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  padding-top: 28px;
+  padding-top: 24px;
 }
 
 .work-card-caption > div {
@@ -881,6 +864,7 @@ All colors MUST be HSL.
   font-size: 18px;
   font-weight: 500;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .work-card-caption p {
@@ -1144,9 +1128,12 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   width: 100%;
 }
 
-.portfolio-gallery-columns {
+/* Gallery rows: each row is a two-column CSS grid whose columns are sized by the
+   images' own aspect ratios, so both pictures in a row share one height (rows and
+   columns line up) while every image stays whole, uncropped and unletterboxed. */
+.portfolio-gallery-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: var(--gallery-columns, repeat(2, minmax(0, 1fr)));
   align-items: start;
   gap: 24px;
   margin-bottom: 24px;
@@ -1156,14 +1143,8 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   margin-bottom: 24px;
 }
 
-.portfolio-gallery-column {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  min-width: 0;
-}
-
 .portfolio-gallery-item {
+  width: 100%;
   min-width: 0;
 }
 
@@ -1404,7 +1385,7 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
 .portfolio-wordmark {
   margin-top: clamp(40px, 5cqw, 80px);
   overflow-wrap: normal;
-  padding: 0 clamp(8px, 1cqw, 16px) 16px;
+  padding: 0 clamp(8px, 1cqw, 16px) clamp(20px, 1.8vw, 36px);
   font-family: "League Script", cursive;
   font-size: max(40px, calc((100cqw - 32px) / 5.4));
   font-weight: 400;
@@ -1522,7 +1503,7 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
     max-width: 100%;
     font-size: clamp(28px, 9vw, 38px);
     line-height: 1.08;
-    overflow-wrap: normal;
+    overflow-wrap: break-word;
   }
 
   .collection-heading-copy {
@@ -1550,7 +1531,14 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   }
 
   .work-grid {
-    columns: 1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .portfolio-gallery-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
   }
 
   .portfolio-project-website iframe {
@@ -1592,10 +1580,6 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   .portfolio-project-meta {
     grid-template-columns: 1fr;
     gap: 18px;
-  }
-
-  .portfolio-gallery-columns {
-    grid-template-columns: 1fr;
   }
 
 
