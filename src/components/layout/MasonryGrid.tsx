@@ -92,7 +92,9 @@ export const MasonryGrid = <T,>({ items, getKey, renderItem, className }: Masonr
   }, []);
 
   // Images and web fonts settle after the first paint; measure again then so the
-  // columns stay level once the artwork has its real height.
+  // columns stay level once the artwork has its real height. A width change of
+  // the grid itself also picks up the column count, so the layout does not
+  // depend on a window resize event alone.
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
@@ -103,13 +105,24 @@ export const MasonryGrid = <T,>({ items, getKey, renderItem, className }: Masonr
       timer = setTimeout(() => setRevision((value) => value + 1), 140);
     };
 
-    const observer = new ResizeObserver(schedule);
-    Array.from(container.children).forEach((child) => observer.observe(child));
+    let lastWidth = Math.round(container.clientWidth);
+    const containerObserver = new ResizeObserver(() => {
+      const width = Math.round(container.clientWidth);
+      if (width === lastWidth) return;
+      lastWidth = width;
+      setColumnCount(getColumnCount(window.innerWidth));
+      schedule();
+    });
+    containerObserver.observe(container);
+
+    const itemObserver = new ResizeObserver(schedule);
+    Array.from(container.children).forEach((child) => itemObserver.observe(child));
     document.fonts?.ready.then(schedule).catch(() => undefined);
 
     return () => {
       if (timer) clearTimeout(timer);
-      observer.disconnect();
+      containerObserver.disconnect();
+      itemObserver.disconnect();
     };
   }, [items]);
 
