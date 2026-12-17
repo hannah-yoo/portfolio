@@ -791,7 +791,7 @@ All colors MUST be HSL.
 }
 
 /* Work index: one structured grid. Two columns on tablet, three on desktop,
-   a single column on phones. Every tile shares the same frame ratio so that
+   a single column on phones. Every tile shares the same portrait frame so that
    rows stay aligned and the gutters stay even. */
 .work-grid {
   display: grid;
@@ -822,7 +822,7 @@ All colors MUST be HSL.
 .work-image {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 8px;
   border: 1px solid var(--portfolio-border);
