@@ -24,7 +24,6 @@ const WorkCard = ({ project, index }: { project: Project; index: number }) => {
   return (
     <motion.div
       className="work-card-shell"
-      layout={!prefersReducedMotion}
       initial={prefersReducedMotion ? false : "hidden"}
       whileInView={prefersReducedMotion ? undefined : "visible"}
       variants={prefersReducedMotion ? undefined : { hidden: {}, visible: {} }}
@@ -40,7 +39,7 @@ const WorkCard = ({ project, index }: { project: Project; index: number }) => {
       >
         <Link className="work-card group" to={`/projects/${project.slug}`}>
           {(websiteUrl || project.heroImage) && (
-            <div className="work-image">
+            <div className={`work-image${websiteUrl ? " work-image-live" : ""}`}>
               {websiteUrl ? (
                 <iframe
                   className="work-site-thumbnail"
@@ -56,6 +55,8 @@ const WorkCard = ({ project, index }: { project: Project; index: number }) => {
                 <ProjectImageFrame
                   src={resolveAssetUrl(project.heroImage)}
                   alt={project.title}
+                  fit="natural"
+                  fillBackground={false}
                 />
               )}
             </div>

@@ -790,31 +790,33 @@ All colors MUST be HSL.
   transform: none;
 }
 
-/* Work index: one structured grid. Two columns on tablet, three on desktop,
-   a single column on phones. Every tile shares the same portrait frame so that
-   rows stay aligned and the gutters stay even. */
+/* Work index: Pinterest-style masonry. Each card keeps its artwork's own
+   aspect ratio (no crop, no letterbox fill, no shared frame height) and cards
+   flow into balanced columns: two on tablet, three on desktop, one on phones.
+   Cards never split across a column boundary. */
 .work-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px 24px;
+  columns: 2;
+  column-gap: 24px;
 }
 
 @media (min-width: 1100px) {
   .work-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    columns: 3;
   }
 }
 
 .work-card-shell {
-  display: block;
-  min-width: 0;
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 40px;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .work-card {
   position: relative;
-  display: flex;
-  height: 100%;
-  flex-direction: column;
+  display: block;
   color: inherit;
   text-decoration: none;
 }
@@ -822,11 +824,15 @@ All colors MUST be HSL.
 .work-image {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 8px;
   border: 1px solid var(--portfolio-border);
   background: var(--portfolio-image-background);
+}
+
+/* A live site preview has no intrinsic height of its own, so it keeps a frame. */
+.work-image-live {
+  aspect-ratio: 4 / 3;
 }
 
 .work-image > div {
@@ -1531,8 +1537,11 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   }
 
   .work-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    columns: 1;
+  }
+
+  .work-card-shell {
+    margin-bottom: 32px;
   }
 
   .portfolio-gallery-row {
