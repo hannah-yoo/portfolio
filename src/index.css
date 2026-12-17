@@ -790,28 +790,32 @@ All colors MUST be HSL.
   transform: none;
 }
 
-/* Work index: Pinterest-style masonry. Each card keeps its artwork's own
-   aspect ratio (no crop, no letterbox fill, no shared frame height) and cards
-   flow into balanced columns: two on tablet, three on desktop, one on phones.
-   Cards never split across a column boundary. */
-.work-grid {
-  columns: 2;
-  column-gap: 24px;
+/* Work index: Pinterest-style masonry. Each card keeps the artwork's own aspect
+   ratio (no crop, no letterbox fill, no shared frame height) and the column
+   layout is measured in JS (MasonryGrid) so every card lands in the shortest
+   column: three columns on desktop, two on tablet, one on phones. */
+.work-masonry {
+  position: relative;
+  width: 100%;
 }
 
-@media (min-width: 1100px) {
-  .work-grid {
-    columns: 3;
-  }
+.work-masonry-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--masonry-column-width, 100%);
+  will-change: transform;
+}
+
+/* Off until the first placement is painted, so nothing slides in from the
+   top-left corner; on afterwards, a late image load just nudges the column. */
+.work-masonry-settled .work-masonry-item {
+  transition: transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .work-card-shell {
-  display: inline-block;
+  display: block;
   width: 100%;
-  margin: 0 0 40px;
-  break-inside: avoid;
-  -webkit-column-break-inside: avoid;
-  page-break-inside: avoid;
 }
 
 .work-card {
@@ -833,6 +837,14 @@ All colors MUST be HSL.
 /* A live site preview has no intrinsic height of its own, so it keeps a frame. */
 .work-image-live {
   aspect-ratio: 4 / 3;
+}
+
+/* Until an image reports its size, reserve a portrait-ish box so the page does
+   not collapse and then jump as the artwork arrives. The natural ratio wins as
+   soon as the image has loaded. */
+.work-image img {
+  aspect-ratio: auto 4 / 5;
+  height: auto;
 }
 
 .work-image > div {
@@ -1079,6 +1091,10 @@ All colors MUST be HSL.
   .work-card,
   .portfolio-related-card,
   .portfolio-project-next a {
+    transition: none;
+  }
+
+  .work-masonry-settled .work-masonry-item {
     transition: none;
   }
 }
@@ -1534,14 +1550,6 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
 
   .portfolio-page-heading {
     margin-bottom: 44px;
-  }
-
-  .work-grid {
-    columns: 1;
-  }
-
-  .work-card-shell {
-    margin-bottom: 32px;
   }
 
   .portfolio-gallery-row {

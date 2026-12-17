@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link, useParams } from "react-router-dom";
 import { PageTransition } from "@/components/animations/PageTransition";
+import { MasonryGrid } from "@/components/layout/MasonryGrid";
 import { PortfolioFooter } from "@/components/navigation/PortfolioChrome";
 import { ProjectImageFrame } from "@/components/projects/ProjectImageFrame";
 import { getAllProjects, loadProjects } from "@/data/projects";
@@ -27,7 +28,6 @@ const WorkCard = ({ project, index }: { project: Project; index: number }) => {
       initial={prefersReducedMotion ? false : "hidden"}
       whileInView={prefersReducedMotion ? undefined : "visible"}
       variants={prefersReducedMotion ? undefined : { hidden: {}, visible: {} }}
-      exit={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
       viewport={{ once: true, amount: 0.15 }}
     >
       <motion.div
@@ -158,13 +158,11 @@ const Collection = ({ kind }: CollectionProps) => {
           </div>
 
           {collectionProjects.length > 0 ? (
-            <div className="work-grid">
-              <AnimatePresence>
-                {collectionProjects.map((project, index) => (
-                  <WorkCard key={project.id} project={project} index={index} />
-                ))}
-              </AnimatePresence>
-            </div>
+            <MasonryGrid
+              items={collectionProjects}
+              getKey={(project) => project.id}
+              renderItem={(project, index) => <WorkCard project={project} index={index} />}
+            />
           ) : (
             <div className="portfolio-empty">
               <h2 className="project-bilingual-line">
