@@ -191,12 +191,17 @@ export const ImageLightbox = ({
   // Lock the page behind the viewer and restore focus when it closes.
   useEffect(() => {
     const previousFocus = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousRootOverflow = document.documentElement.style.overflow;
+    // Both the root scroller and body must be locked so the page behind the
+    // viewer (and its scrollbar) stays put on desktop and mobile.
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus({ preventScroll: true });
 
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = previousRootOverflow;
+      document.body.style.overflow = previousBodyOverflow;
       previousFocus?.focus?.({ preventScroll: true });
     };
   }, []);

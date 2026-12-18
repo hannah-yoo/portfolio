@@ -1793,6 +1793,7 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   color: var(--portfolio-foreground);
   font-family: "Noto Sans KR", sans-serif;
   letter-spacing: -0.02em;
+  overscroll-behavior: contain;
   touch-action: none;
   user-select: none;
   animation: lightbox-fade 200ms ease both;
