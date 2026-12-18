@@ -39,7 +39,7 @@
 
 `client`와 `medium`의 한국어 값은 각각 `client ko`, `medium ko`에 입력한다. 사이트는 이 값을 영어 값 아래에 표시한다. 클라이언트 접두어는 표시하지 않는다. 개인 작업, 개인 외주, 협업은 Airtable `client` 필드에 적은 이름이나 설명만 표시한다.
 
-목록 카드는 Airtable의 최대 3000px 이미지 변형을 사용한다. 상세 페이지는 원본 이미지를 사용한다. 파일은 사이트 저장소에 복사하지 않는다. Airtable 첨부 URL은 약 2시간 뒤 만료되므로 GitHub Actions가 매시간 사이트를 다시 빌드해 URL을 갱신한다.
+목록 카드는 Airtable의 최대 3000px 이미지 변형을 사용한다. 상세 페이지는 원본 이미지를 사용한다. 빌드할 때 Airtable 첨부 URL은 만료되므로, `npm run build`는 Airtable에서 최신 글과 사진을 새로 받은 뒤 모든 첨부 이미지를 `public/media/`에 내려받아 `dist/media/`에 정적 파일로 포함한다. 이때 JPEG 이미지는 화질 88의 WebP로 변환해 저장하고, 이미 WebP이거나 PNG·GIF·SVG인 파일은 그대로 둔다. 사이트는 `BASE_URL`이 반영된 `/portfolio/media/...` 경로로 이미지를 불러온다. `public/media/`는 `.gitignore`로 제외되어 저장소에 커밋되지 않으며 빌드마다 새로 생성된다.
 
 ### 카테고리
 
