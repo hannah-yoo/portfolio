@@ -133,6 +133,7 @@ const cvFieldAliases = {
   organizationKo: ["organization ko", "organization korean", "korean organization", "기관 한국어"],
   description: ["description", "details", "note", "설명", "상세"],
   descriptionKo: ["description ko", "description korean", "korean description", "설명 한국어"],
+  category: ["category", "section", "type", "카테고리", "분류"],
 };
 
 const extractImages = (value, projectSlug, groupId) => {
@@ -195,6 +196,7 @@ const normalizeCvRecords = (records) => {
     const year = asText(findField(safeFields, cvFieldAliases.year));
     const description = asText(findField(safeFields, cvFieldAliases.description));
     const descriptionKo = asText(findField(safeFields, cvFieldAliases.descriptionKo));
+    const category = asText(findField(safeFields, cvFieldAliases.category)).trim();
     if (title || titleKo || organization || organizationKo || year || description || descriptionKo) {
       entries.push({
         id: String(id || `cv-${index + 1}`),
@@ -205,6 +207,7 @@ const normalizeCvRecords = (records) => {
         organizationKo,
         description,
         descriptionKo,
+        category,
       });
     }
   });

@@ -9,6 +9,7 @@ export type CvEntry = {
   organizationKo?: string;
   description: string;
   descriptionKo?: string;
+  category?: string;
 };
 
 export type CvContent = {

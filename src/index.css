@@ -617,6 +617,24 @@ All colors MUST be HSL.
   list-style: none;
 }
 
+.about-cv-groups {
+  display: grid;
+  gap: 28px;
+}
+
+.about-cv-group-heading {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+}
+
+.about-cv-group-heading .project-inline-ko {
+  color: var(--portfolio-muted);
+  font-weight: 500;
+}
+
 .about-cv-list li {
   border-bottom: 1px solid var(--portfolio-border);
 }
@@ -639,7 +657,8 @@ All colors MUST be HSL.
   line-height: 1.5;
 }
 
-.about-cv-list h3 {
+.about-cv-list h3,
+.about-cv-list h4 {
   margin: 0;
   font-size: 15px;
   font-weight: 500;

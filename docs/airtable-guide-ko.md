@@ -53,6 +53,7 @@
 
 | 필드 | Airtable 유형 | 용도 |
 | --- | --- | --- |
+| `category` | 단일 선택 | `Education`, `Experience`, `Exhibition`. About 페이지에서 `Education`(학력) · `Experience`(업무경험) · `Exhibition`(전시) 섹션으로 나누어 표시 |
 | `project term` | 긴 텍스트 | 연도 또는 기간 |
 | `project name` | 서식 있는 텍스트 | 영문 활동명 |
 | `project ko` | 서식 있는 텍스트 | 한국어 활동명 |
@@ -63,7 +64,7 @@
 | `postscript` | 긴 텍스트 | 영문 추가 소개 |
 | `postscript ko` | 긴 텍스트 | 한국어 추가 소개 |
 
-CV 항목은 `cv` 테이블의 `Grid view` 행 순서대로 표시한다. Airtable에서 행을 위아래로 옮겨 순서를 바꾼다. `order` 필드는 필요 없다. 비어 있는 행은 표시하지 않는다.
+CV 항목은 `cv` 테이블의 `category` 값에 따라 `Education`(학력), `Experience`(업무경험), `Exhibition`(전시) 섹션으로 나누어 표시한다. 위 값에 해당하지 않거나 `category`가 비어 있는 항목은 `Other`(기타) 섹션으로 모아 보여 주며, 모든 항목에 분류가 채워져 있으면 `Other` 섹션은 나타나지 않는다. 각 섹션 안의 순서는 `Grid view` 행 순서를 따르고, 항목이 없는 섹션의 제목은 표시하지 않는다. Airtable에서 행을 위아래로 옮겨 순서를 바꾼다. `order` 필드는 필요 없다. 비어 있는 행은 표시하지 않는다.
 
 ## 소개 테이블: `intro`
 

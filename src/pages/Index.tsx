@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { PageTransition } from "@/components/animations/PageTransition";
 import { PortfolioFooter } from "@/components/navigation/PortfolioChrome";
 import { SignatureWordmark } from "@/components/about/SignatureWordmark";
-import { getCv, loadCv, CvContent } from "@/data/cv";
+import { getCv, loadCv, CvContent, CvEntry } from "@/data/cv";
 import { designer } from "@/data/designer";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
@@ -20,8 +20,62 @@ interface HyParticle {
   rotation: number;
 }
 
+type CvGroupKey = "education" | "experience" | "exhibition" | "other";
+
+interface CvGroupDefinition {
+  key: CvGroupKey;
+  label: string;
+  labelKo: string;
+  keywords: string[];
+}
+
+const cvGroupDefinitions: CvGroupDefinition[] = [
+  { key: "education", label: "Education", labelKo: "학력", keywords: ["education", "학력"] },
+  {
+    key: "experience",
+    label: "Experience",
+    labelKo: "업무경험",
+    keywords: ["experience", "work", "work experience", "경력", "업무경험", "업무 경험"],
+  },
+  {
+    key: "exhibition",
+    label: "Exhibition",
+    labelKo: "전시",
+    keywords: ["exhibition", "exhibitions", "전시"],
+  },
+  { key: "other", label: "Other", labelKo: "기타", keywords: [] },
+];
+
+const normalizeCvCategory = (category?: string) =>
+  (category || "").toLowerCase().replace(/\s+/g, " ").trim();
+
+const resolveCvGroupKey = (category?: string): CvGroupKey => {
+  const normalized = normalizeCvCategory(category);
+  if (!normalized) return "other";
+  const tokens = normalized.split(/[,/·|]/).map((token) => token.trim()).filter(Boolean);
+  for (const definition of cvGroupDefinitions) {
+    if (
+      definition.keywords.some(
+        (keyword) => tokens.includes(keyword) || normalized.includes(keyword)
+      )
+    ) {
+      return definition.key;
+    }
+  }
+  return "other";
+};
+
+const groupCvEntries = (entries: CvEntry[]) =>
+  cvGroupDefinitions
+    .map((definition) => ({
+      ...definition,
+      entries: entries.filter((entry) => resolveCvGroupKey(entry.category) === definition.key),
+    }))
+    .filter((group) => group.entries.length > 0);
+
 const Index = () => {
   const [cvContent, setCvContent] = useState<CvContent>(getCv());
+  const cvGroups = groupCvEntries(cvContent.entries);
   const [particles, setParticles] = useState<HyParticle[]>([]);
   const particleId = useRef(0);
   const lastPointer = useRef<{ x: number; y: number } | null>(null);
@@ -128,42 +182,54 @@ const Index = () => {
             </div>
           </section>
 
-          {cvContent.entries.length > 0 && (
+          {cvGroups.length > 0 && (
             <section className="about-cv" aria-labelledby="cv-heading">
               <div className="about-section-heading">
                 <h2 id="cv-heading">
                   CV
                 </h2>
               </div>
-              <ul className="about-cv-list">
-                {cvContent.entries.map((entry) => (
-                  <li key={entry.id}>
-                    <span className="about-cv-year">{entry.year}</span>
-                    <div>
-                      <h3>
-                        <span className={bilingualLayoutClass(entry.title, entry.titleKo)}>
-                          <span>{entry.title}</span>
-                          {entry.titleKo && <span lang="ko" className="project-inline-ko">{entry.titleKo}</span>}
-                        </span>
-                      </h3>
-                      <p>
-                        <span className={bilingualLayoutClass(entry.organization, entry.organizationKo)}>
-                          <span>{entry.organization}</span>
-                          {entry.organizationKo && <span lang="ko" className="project-inline-ko">{entry.organizationKo}</span>}
-                        </span>
-                      </p>
-                      {(entry.description || entry.descriptionKo) && (
-                        <p className="about-cv-description">
-                          <span className={bilingualLayoutClass(entry.description, entry.descriptionKo)}>
-                            {entry.description && <span>{entry.description}</span>}
-                            {entry.descriptionKo && <span lang="ko" className="project-inline-ko">{entry.descriptionKo}</span>}
-                          </span>
-                        </p>
-                      )}
-                    </div>
-                  </li>
+              <div className="about-cv-groups">
+                {cvGroups.map((group) => (
+                  <div className="about-cv-group" key={group.key}>
+                    <h3 className="about-cv-group-heading" id={`cv-group-${group.key}`}>
+                      <span className={bilingualLayoutClass(group.label, group.labelKo)}>
+                        <span>{group.label}</span>
+                        <span lang="ko" className="project-inline-ko">{group.labelKo}</span>
+                      </span>
+                    </h3>
+                    <ul className="about-cv-list" aria-labelledby={`cv-group-${group.key}`}>
+                      {group.entries.map((entry) => (
+                        <li key={entry.id}>
+                          <span className="about-cv-year">{entry.year}</span>
+                          <div>
+                            <h4>
+                              <span className={bilingualLayoutClass(entry.title, entry.titleKo)}>
+                                <span>{entry.title}</span>
+                                {entry.titleKo && <span lang="ko" className="project-inline-ko">{entry.titleKo}</span>}
+                              </span>
+                            </h4>
+                            <p>
+                              <span className={bilingualLayoutClass(entry.organization, entry.organizationKo)}>
+                                <span>{entry.organization}</span>
+                                {entry.organizationKo && <span lang="ko" className="project-inline-ko">{entry.organizationKo}</span>}
+                              </span>
+                            </p>
+                            {(entry.description || entry.descriptionKo) && (
+                              <p className="about-cv-description">
+                                <span className={bilingualLayoutClass(entry.description, entry.descriptionKo)}>
+                                  {entry.description && <span>{entry.description}</span>}
+                                  {entry.descriptionKo && <span lang="ko" className="project-inline-ko">{entry.descriptionKo}</span>}
+                                </span>
+                              </p>
+                            )}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </section>
           )}
 
