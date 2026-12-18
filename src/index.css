@@ -1018,10 +1018,12 @@ All colors MUST be HSL.
 }
 
 .portfolio-project-intro.has-hero {
+  --project-intro-gap: clamp(24px, 3.5vw, 48px);
+  --project-info-min: 300px;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, auto) minmax(var(--project-info-min), 1fr);
   align-items: start;
-  gap: clamp(24px, 4vw, 64px);
+  gap: var(--project-intro-gap);
   margin-bottom: 32px;
 }
 
@@ -1038,6 +1040,26 @@ All colors MUST be HSL.
 .portfolio-project-hero .project-hero-image {
   width: min(100%, calc(min(80vh, 760px) * var(--hero-ratio, 1.5)));
   height: auto;
+}
+
+/* Beside a hero image the info column starts a fixed gap away from the image
+   whatever its aspect ratio: the hero column shrinks to the image's own width,
+   while wide images are capped so the info column keeps at least 300px. */
+@media (min-width: 901px) {
+  .portfolio-project-intro.has-hero .portfolio-project-hero {
+    width: auto;
+    min-width: 0;
+  }
+
+  .portfolio-project-intro.has-hero .portfolio-project-hero .project-hero-image {
+    width: min(
+      calc(min(80vh, 760px) * var(--hero-ratio, 1.5)),
+      58vw,
+      calc(100cqw - 2 * clamp(20px, 4.5vw, 68px) - var(--project-intro-gap) - var(--project-info-min))
+    );
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 .portfolio-project-role {
@@ -1222,6 +1244,14 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
 
 .portfolio-project-gallery-description p + p {
   margin-top: 8px;
+}
+
+.portfolio-project-info-description {
+  max-width: 100%;
+  margin: 18px 0 0;
+  color: var(--portfolio-subtle);
+  font-size: 16px;
+  line-height: 1.75;
 }
 
 .portfolio-project-gallery figure {

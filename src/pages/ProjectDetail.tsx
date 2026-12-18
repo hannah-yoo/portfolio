@@ -93,21 +93,30 @@ const ProjectDetail = () => {
     !/personal\s*(work|freelance|commission)|graduation\s*(work|project)|개인\s*(작업|외주)/.test(teamText) &&
     !/collaboration|협업/.test(teamText);
   const websiteUrl = getProjectWebsiteUrl(project);
+  // The top description sits beside the title in the info column, not in the gallery.
+  const topDescription = project.topDescription || project.description;
+  const topDescriptionKo = project.topDescriptionKo || project.descriptionKo;
+  const infoDescription = stripWebsiteUrl(topDescription, websiteUrl);
+  const infoDescriptionKo = stripWebsiteUrl(topDescriptionKo, websiteUrl);
+  const hasInfoDescription = Boolean(infoDescription || infoDescriptionKo);
   const descriptions = [
     {
       afterImage: project.topDescriptionAfterImage ?? 0,
-      description: project.topDescription || project.description,
-      descriptionKo: project.topDescriptionKo || project.descriptionKo,
+      description: topDescription,
+      descriptionKo: topDescriptionKo,
+      showText: false,
     },
     {
       afterImage: project.middleDescriptionAfterImage ?? Math.ceil(media.length / 2),
       description: project.middleDescription,
       descriptionKo: project.middleDescriptionKo,
+      showText: true,
     },
     {
       afterImage: project.bottomDescriptionAfterImage ?? media.length,
       description: project.bottomDescription,
       descriptionKo: project.bottomDescriptionKo,
+      showText: true,
     },
   ].map((item, index) => ({
     ...item,
@@ -119,22 +128,26 @@ const ProjectDetail = () => {
   }));
   const descriptionsAfter = (imageCount: number) =>
     descriptions
-      .filter(({ afterImage, description, descriptionKo, websiteUrl }) => {
+      .filter(({ afterImage, description, descriptionKo, websiteUrl: itemWebsiteUrl, showText }) => {
         if (afterImage !== imageCount) return false;
         // A website-only description (just the URL) belongs to the embedded
         // preview, so it keeps the wrapper but no empty text paragraph.
-        const hasText = Boolean(
-          stripWebsiteUrl(description, websiteUrl) || stripWebsiteUrl(descriptionKo, websiteUrl)
-        );
-        return hasText || Boolean(websiteUrl);
+        const hasText =
+          showText &&
+          Boolean(
+            stripWebsiteUrl(description, itemWebsiteUrl) || stripWebsiteUrl(descriptionKo, itemWebsiteUrl)
+          );
+        return hasText || Boolean(itemWebsiteUrl);
       })
       .map((item, index) => (
         <FadeIn key={`${imageCount}-${index}`} className="portfolio-gallery-wide">
-          <ProjectDescription
-            description={item.description}
-            descriptionKo={item.descriptionKo}
-            websiteUrl={item.websiteUrl}
-          />
+          {item.showText && (
+            <ProjectDescription
+              description={item.description}
+              descriptionKo={item.descriptionKo}
+              websiteUrl={item.websiteUrl}
+            />
+          )}
           {item.websiteUrl && (
             <ProjectWebsiteEmbed url={item.websiteUrl} title={project.title} />
           )}
@@ -279,6 +292,16 @@ const ProjectDetail = () => {
                       </li>
                     ))}
                   </ul>
+                )}
+                {hasInfoDescription && (
+                  <p className="portfolio-project-description portfolio-project-info-description">
+                    <span className={bilingualLayoutClass(infoDescription, infoDescriptionKo)}>
+                      {infoDescription && <span>{infoDescription}</span>}
+                      {infoDescriptionKo && (
+                        <span className="project-inline-ko" lang="ko">{infoDescriptionKo}</span>
+                      )}
+                    </span>
+                  </p>
                 )}
               </FadeIn>
             </div>
