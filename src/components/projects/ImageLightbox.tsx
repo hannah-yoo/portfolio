@@ -110,10 +110,10 @@ export const ImageLightbox = ({
       moved: false,
       onImage,
     };
-    if (zoomed) {
-      setDragging(true);
-      event.currentTarget.setPointerCapture(event.pointerId);
-    }
+    // Capture for the whole gesture so a drag or swipe that ends over the
+    // arrows or the toolbar still resolves on the stage.
+    event.currentTarget.setPointerCapture(event.pointerId);
+    if (zoomed) setDragging(true);
   };
 
   const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
