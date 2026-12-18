@@ -85,7 +85,30 @@ const fieldAliases = {
   externalUrl: ["url", "link", "external url", "project url", "article url", "링크"],
 };
 
-const normalizeKey = (key) => key.trim().toLowerCase().replace(/[\s_\-]+/g, " ");
+const normalizeKey = (key) =>
+  String(key)
+    .normalize("NFKC")
+    .trim()
+    .toLowerCase()
+    .replace(/[()[\]{}]/g, " ")
+    .replace(/[\s_\-/]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+// Case, spacing and singular/plural differences in field names (for example
+// "Project Name" vs "Project Names", or "Description (KO)" vs "description ko")
+// should not stop a column from being found. This only touches Latin tokens.
+const singularizeKey = (key) =>
+  key
+    .split(" ")
+    .map((token) => {
+      if (token.length <= 3 || !/^[a-z]+$/.test(token)) return token;
+      if (/ies$/.test(token)) return token.replace(/ies$/, "y");
+      if (/(ss|x|z|ch|sh)es$/.test(token)) return token.replace(/es$/, "");
+      if (/[^s]s$/.test(token)) return token.replace(/s$/, "");
+      return token;
+    })
+    .join(" ");
 
 const slugify = (value) =>
   String(value)
@@ -94,15 +117,36 @@ const slugify = (value) =>
     .replace(/[^a-z0-9가-힣]+/g, "-")
     .replace(/^-|-$/g, "") || "untitled-project";
 
+const hasFieldValue = (fields, name) =>
+  fields[name] !== undefined && fields[name] !== null && fields[name] !== "";
+
 const findField = (fields, aliases) => {
   const fieldNames = Object.keys(fields);
+  const entries = fieldNames.map((name) => {
+    const key = normalizeKey(name);
+    return { name, key, singular: singularizeKey(key) };
+  });
+
   for (const alias of aliases) {
     const normAlias = normalizeKey(alias);
-    const found = fieldNames.find((name) => normalizeKey(name) === normAlias);
-    if (found && fields[found] !== undefined && fields[found] !== null && fields[found] !== "") {
-      return fields[found];
+    const found = entries.find(
+      (entry) => entry.key === normAlias && hasFieldValue(fields, entry.name)
+    );
+    if (found) {
+      return fields[found.name];
     }
   }
+
+  for (const alias of aliases) {
+    const singularAlias = singularizeKey(normalizeKey(alias));
+    const found = entries.find(
+      (entry) => entry.singular === singularAlias && hasFieldValue(fields, entry.name)
+    );
+    if (found) {
+      return fields[found.name];
+    }
+  }
+
   return undefined;
 };
 
@@ -122,18 +166,78 @@ const asImagePosition = (value) => {
 };
 
 const cvFieldAliases = {
-  intro: ["intro", "introduction", "about", "bio", "소개"],
-  introKo: ["intro ko", "intro korean", "korean intro", "소개 한국어"],
-  postscript: ["postscript", "ps", "post script"],
-  postscriptKo: ["postscript ko", "postscript korean", "korean postscript", "추가 소개 한국어"],
-  year: ["project term", "year", "period", "연도", "기간"],
-  title: ["project name", "project", "title", "role", "position", "degree", "활동", "직함", "학위"],
-  titleKo: ["title ko", "project ko", "title korean", "korean title", "직함 한국어", "활동 한국어"],
-  organization: ["organization", "company", "school", "client", "기관", "회사", "학교"],
-  organizationKo: ["organization ko", "organization korean", "korean organization", "기관 한국어"],
-  description: ["description", "details", "note", "설명", "상세"],
-  descriptionKo: ["description ko", "description korean", "korean description", "설명 한국어"],
-  category: ["category", "section", "type", "카테고리", "분류"],
+  intro: ["intro", "introduction", "about", "about me", "bio", "bibliography", "소개", "자기소개"],
+  introKo: ["intro ko", "intro korean", "korean intro", "intro kr", "소개 한국어", "한국어 소개"],
+  postscript: ["postscript", "post script", "ps", "closing", "맺음말", "추가 소개"],
+  postscriptKo: ["postscript ko", "postscript korean", "korean postscript", "postscript kr", "추가 소개 한국어", "맺음말 한국어"],
+  year: ["project term", "year", "years", "period", "term", "date", "dates", "timeline", "연도", "기간", "날짜", "연월", "재직 기간", "활동 기간"],
+  title: [
+    "project name",
+    "project",
+    "project title",
+    "title",
+    "title en",
+    "title english",
+    "english title",
+    "role",
+    "position",
+    "degree",
+    "program",
+    "programme",
+    "activity",
+    "name",
+    "제목",
+    "영문 제목",
+    "직함",
+    "직무",
+    "학위",
+    "과정",
+    "프로그램",
+    "활동",
+    "활동명",
+    "이름",
+  ],
+  titleKo: ["title ko", "project ko", "project korean", "project kr", "project name ko", "project name korean", "project name kr", "title korean", "korean title", "title kr", "직함 한국어", "활동 한국어", "제목 한국어", "한국어 제목"],
+  organization: [
+    "organization",
+    "organisation",
+    "organization name",
+    "organization en",
+    "organization english",
+    "company",
+    "school",
+    "university",
+    "institution",
+    "client",
+    "employer",
+    "기관",
+    "기관명",
+    "회사",
+    "회사명",
+    "학교",
+    "학교명",
+    "소속",
+    "소속 기관",
+  ],
+  organizationKo: ["organization ko", "organization korean", "korean organization", "organization kr", "기관 한국어", "소속 한국어", "한국어 기관"],
+  description: [
+    "description",
+    "description en",
+    "description english",
+    "english description",
+    "details",
+    "detail",
+    "note",
+    "notes",
+    "body",
+    "summary",
+    "설명",
+    "상세",
+    "내용",
+    "설명문",
+  ],
+  descriptionKo: ["description ko", "description korean", "korean description", "description kr", "설명 한국어", "한국어 설명", "상세 한국어"],
+  category: ["category", "categories", "section", "type", "kind", "group", "division", "분류", "카테고리", "구분", "섹션", "종류"],
 };
 
 const extractImages = (value, projectSlug, groupId) => {

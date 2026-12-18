@@ -8,7 +8,7 @@ import { SignatureWordmark } from "@/components/about/SignatureWordmark";
 import { getCv, loadCv, CvContent, CvEntry } from "@/data/cv";
 import { designer } from "@/data/designer";
 import { useTheme } from "next-themes";
-import { Moon, Sun } from "lucide-react";
+import { List, ListFilter, Moon, Sun } from "lucide-react";
 import { bilingualLayoutClass } from "@/lib/bilingual";
 
 interface HyParticle {
@@ -30,18 +30,33 @@ interface CvGroupDefinition {
 }
 
 const cvGroupDefinitions: CvGroupDefinition[] = [
-  { key: "education", label: "Education", labelKo: "학력", keywords: ["education", "학력"] },
+  {
+    key: "education",
+    label: "Education",
+    labelKo: "학력",
+    keywords: ["education", "educations", "academic", "학력", "학업"],
+  },
   {
     key: "experience",
     label: "Experience",
     labelKo: "업무경험",
-    keywords: ["experience", "work", "work experience", "경력", "업무경험", "업무 경험"],
+    keywords: [
+      "experience",
+      "experiences",
+      "work",
+      "work experience",
+      "professional experience",
+      "career",
+      "경력",
+      "업무경험",
+      "업무 경험",
+    ],
   },
   {
     key: "exhibition",
     label: "Exhibition",
     labelKo: "전시",
-    keywords: ["exhibition", "exhibitions", "전시"],
+    keywords: ["exhibition", "exhibitions", "전시", "전시회"],
   },
   { key: "other", label: "Other", labelKo: "기타", keywords: [] },
 ];
@@ -75,10 +90,17 @@ const groupCvEntries = (entries: CvEntry[]) =>
 
 const Index = () => {
   const [cvContent, setCvContent] = useState<CvContent>(getCv());
+  const [experienceOnly, setExperienceOnly] = useState(false);
   const cvGroups = groupCvEntries(cvContent.entries);
+  const hasExperienceGroup = cvGroups.some((group) => group.key === "experience");
+  const showCvToggle = hasExperienceGroup && cvGroups.length > 1;
+  const visibleCvGroups =
+    experienceOnly && showCvToggle
+      ? cvGroups.filter((group) => group.key === "experience" || group.key === "other")
+      : cvGroups;
   const cvColumns = [
-    { key: "education", groups: cvGroups.filter((group) => group.key === "education") },
-    { key: "career", groups: cvGroups.filter((group) => group.key !== "education") },
+    { key: "education", groups: visibleCvGroups.filter((group) => group.key === "education") },
+    { key: "career", groups: visibleCvGroups.filter((group) => group.key !== "education") },
   ].filter((column) => column.groups.length > 0);
   const [particles, setParticles] = useState<HyParticle[]>([]);
   const particleId = useRef(0);
@@ -166,7 +188,10 @@ const Index = () => {
         </div>
         <main id="main-content" className="portfolio-about" onPointerMove={handlePointerMove}>
           <section className="about-intro">
-            <h1 className="portfolio-title">{designer.name}</h1>
+            <h1 className="portfolio-title about-title">
+              <span className="about-title-name">{designer.name}</span>
+              <span className="about-title-ko" lang="ko">유해나</span>
+            </h1>
             <p className="portfolio-lede">{cvContent.intro || designer.bio}</p>
             {cvContent.introKo && (
               <p className="portfolio-lede bilingual-secondary" lang="ko">{cvContent.introKo}</p>
@@ -192,8 +217,26 @@ const Index = () => {
                 <h2 id="cv-heading">
                   CV
                 </h2>
+                {showCvToggle && (
+                  <button
+                    type="button"
+                    className="about-cv-toggle"
+                    onClick={() => setExperienceOnly((current) => !current)}
+                    aria-controls="cv-groups"
+                    aria-label={experienceOnly ? "Show all CV sections" : "Show experience only"}
+                    data-state={experienceOnly ? "experience" : "all"}
+                  >
+                    {experienceOnly ? <List aria-hidden="true" /> : <ListFilter aria-hidden="true" />}
+                    <span className="bilingual-inline">
+                      <span>{experienceOnly ? "All" : "Experience only"}</span>
+                      <span lang="ko" className="project-inline-ko">
+                        {experienceOnly ? "전체" : "업무경험만"}
+                      </span>
+                    </span>
+                  </button>
+                )}
               </div>
-              <div className="about-cv-groups">
+              <div className="about-cv-groups" id="cv-groups">
                 {cvColumns.map((column) => (
                   <div className="about-cv-col" key={column.key}>
                     {column.groups.map((group) => (

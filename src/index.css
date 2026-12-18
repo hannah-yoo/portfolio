@@ -18,6 +18,12 @@ All colors MUST be HSL.
   --portfolio-highlight: hsl(0 0% 93%);
   --portfolio-code-background: hsl(0 0% 95%);
   --portfolio-ruler: hsl(0 0% 72%);
+  --portfolio-tag-background: hsl(45 35% 99%);
+  --portfolio-tag-border: hsl(45 10% 85%);
+  --portfolio-tag-edge: hsl(45 12% 76%);
+  --portfolio-tag-inset: hsl(0 0% 100% / 90%);
+  --portfolio-tag-shadow: hsl(0 0% 0% / 8%);
+  --portfolio-tag-shadow-hover: hsl(0 0% 0% / 14%);
 
   /* Portfolio Design System - Primary Colors */
   --brand-black: hsl(0 0% 9%);
@@ -100,6 +106,12 @@ All colors MUST be HSL.
   --portfolio-highlight: hsl(60 2% 19%);
   --portfolio-code-background: hsl(60 2% 19%);
   --portfolio-ruler: hsl(60 2% 39%);
+  --portfolio-tag-background: hsl(60 2% 15%);
+  --portfolio-tag-border: hsl(60 2% 26%);
+  --portfolio-tag-edge: hsl(60 2% 4%);
+  --portfolio-tag-inset: hsl(60 2% 100% / 7%);
+  --portfolio-tag-shadow: hsl(0 0% 0% / 38%);
+  --portfolio-tag-shadow-hover: hsl(0 0% 0% / 55%);
 
   /* Dark mode: invert neutrals, keep accents */
   --brand-black: hsl(0 0% 98%);
@@ -422,6 +434,27 @@ All colors MUST be HSL.
   max-width: 510px;
 }
 
+.about-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.3em;
+  row-gap: 0;
+}
+
+.about-title-name {
+  white-space: nowrap;
+}
+
+.about-title-ko {
+  color: var(--portfolio-muted);
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+  white-space: nowrap;
+}
+
 .portfolio-title {
   margin: 0 0 22px;
   font-size: clamp(36px, 5vw, 48px);
@@ -588,6 +621,72 @@ All colors MUST be HSL.
 
 .about-section-heading {
   margin-bottom: 18px;
+}
+
+.about-cv-toggle {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 999px;
+  padding: 4px 11px;
+  background: var(--portfolio-surface);
+  color: var(--portfolio-subtle);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.about-cv-toggle:hover {
+  border-color: var(--portfolio-muted);
+  background: var(--portfolio-highlight);
+  color: var(--portfolio-foreground);
+}
+
+.about-cv-toggle:focus-visible {
+  outline: 2px solid var(--portfolio-foreground);
+  outline-offset: 3px;
+}
+
+.about-cv-toggle svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+
+.about-cv-toggle .bilingual-inline {
+  column-gap: 0.45em;
+}
+
+.about-cv-toggle .project-inline-ko {
+  color: var(--portfolio-muted);
+}
+
+.about-cv-toggle:hover .project-inline-ko {
+  color: inherit;
+}
+
+.about-cv-toggle[data-state="experience"] {
+  border-color: var(--portfolio-foreground);
+  background: var(--portfolio-foreground);
+  color: var(--portfolio-background);
+}
+
+.about-cv-toggle[data-state="experience"] .project-inline-ko {
+  color: inherit;
+  opacity: 0.72;
+}
+
+.about-cv-toggle[data-state="experience"]:hover {
+  background: var(--portfolio-foreground);
+  color: var(--portfolio-background);
 }
 
 .about-section-heading h2 {
@@ -1081,28 +1180,51 @@ All colors MUST be HSL.
 .portfolio-project-tag {
   display: grid;
   justify-items: start;
-  border: 1px solid var(--portfolio-border);
+  border: 1px solid var(--portfolio-tag-border);
   border-radius: 999px;
-  padding: 7px 12px;
+  padding: 7px 13px;
+  background: var(--portfolio-tag-background);
   color: var(--portfolio-subtle);
   font-size: 11px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 1.5;
   text-decoration: none;
-  transform: translateZ(0);
-  box-shadow: 0 0 0 rgb(0 0 0 / 0%);
+  box-shadow:
+    0 1px 0 var(--portfolio-tag-edge),
+    0 3px 6px var(--portfolio-tag-shadow),
+    inset 0 1px 0 var(--portfolio-tag-inset);
+  transform: translateY(0);
   transition:
     transform 180ms ease,
     box-shadow 180ms ease,
     border-color 180ms ease,
-    background-color 180ms ease;
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
 .portfolio-project-tag:hover {
   border-color: var(--portfolio-muted);
-  background: var(--portfolio-highlight);
-  box-shadow: 0 5px 14px rgb(0 0 0 / 8%);
+  background: var(--portfolio-tag-background);
+  color: var(--portfolio-foreground);
+  box-shadow:
+    0 2px 0 var(--portfolio-tag-edge),
+    0 8px 18px var(--portfolio-tag-shadow-hover),
+    inset 0 1px 0 var(--portfolio-tag-inset);
   transform: translateY(-2px) scale(1.025);
+}
+
+.portfolio-project-tag:active {
+  border-color: var(--portfolio-muted);
+  box-shadow:
+    0 0 0 var(--portfolio-tag-edge),
+    0 1px 2px var(--portfolio-tag-shadow),
+    inset 0 1px 2px var(--portfolio-tag-shadow);
+  transform: translateY(1px) scale(0.99);
+}
+
+.portfolio-project-tag:focus-visible {
+  outline: 2px solid var(--portfolio-foreground);
+  outline-offset: 3px;
 }
 
 .work-card {
@@ -1269,6 +1391,7 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
 
 /* Every hero and gallery image can be opened in the lightbox. */
 .project-image-open {
+  position: relative;
   display: block;
   width: 100%;
   border: 0;
@@ -1284,9 +1407,55 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   cursor: default;
 }
 
+.project-image-open:disabled .project-image-zoom {
+  display: none;
+}
+
 .project-image-open:focus-visible {
   outline: 2px solid var(--portfolio-foreground);
   outline-offset: 4px;
+}
+
+/* Magnifier badge on hero and gallery images. Kept visible at every size,
+   including touch screens, so the zoom affordance reads at a glance. */
+.project-image-zoom {
+  position: absolute;
+  z-index: 2;
+  top: clamp(10px, 1.1vw, 16px);
+  right: clamp(10px, 1.1vw, 16px);
+  display: grid;
+  width: clamp(38px, 3vw, 44px);
+  height: clamp(38px, 3vw, 44px);
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: 50%;
+  background: rgb(18 18 18 / 46%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: hsl(0 0% 100%);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 24%);
+  pointer-events: none;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.project-image-zoom svg {
+  width: clamp(18px, 1.5vw, 22px);
+  height: clamp(18px, 1.5vw, 22px);
+  stroke-width: 2.1;
+}
+
+.project-image-open:hover .project-image-zoom,
+.project-image-open:focus-visible .project-image-zoom {
+  background: rgb(18 18 18 / 64%);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 32%);
+  transform: scale(1.08);
+}
+
+.project-image-open:active .project-image-zoom {
+  transform: scale(0.96);
 }
 
 .project-hero-image > .project-image-open {
@@ -1673,9 +1842,22 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
     column-gap: var(--about-column-gap);
     row-gap: 0;
   }
+}
 
-  .about-cv-col:only-child {
-    grid-column: 1 / -1;
+/* Side-by-side layouts: put the CV heading's baseline on the same line as the
+   "Hannah Yoo" title. At this width the title is 48px / 1.14, whose first
+   baseline sits 48px below the box top; CV's 20px / 1.21 heading sits 20px below,
+   so the heading row starts 28px lower. */
+@media (min-width: 961px) {
+  .about-section-heading {
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 14px;
+    padding-top: 28px;
+  }
+
+  .about-cv-toggle {
+    margin-top: -2px;
   }
 }
 

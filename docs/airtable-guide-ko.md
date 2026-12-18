@@ -35,7 +35,7 @@
 
 `medium` 또는 `tags`에 `Web Design`을 넣고 `top description`에 전체 웹사이트 주소를 입력하면 목록 카드에 사이트 미리보기가, 상세 페이지에 인터랙티브 사이트가 표시된다. 외부 사이트가 iframe 임베드를 차단하면 새 탭 링크만 사용할 수 있다. 임의의 외부 사이트는 보안상 HTML Canvas 안에서 직접 실행할 수 없으며, iframe은 원본 사이트 코드를 그대로 보여주는 방식이다.
 
-`top description`은 대표 이미지 뒤, `middle description`은 상세 이미지 가운데, `bottom description`은 마지막 이미지 뒤에 표시한다.
+`top description`은 제목·정보 칸(오른쪽 위)에, `middle description`은 상세 이미지 가운데, `bottom description`은 마지막 이미지 뒤에 표시한다.
 
 `client`와 `medium`의 한국어 값은 각각 `client ko`, `medium ko`에 입력한다. 사이트는 이 값을 영어 값 아래에 표시한다. 클라이언트 접두어는 표시하지 않는다. 개인 작업, 개인 외주, 협업은 Airtable `client` 필드에 적은 이름이나 설명만 표시한다.
 
