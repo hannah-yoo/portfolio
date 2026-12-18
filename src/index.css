@@ -432,6 +432,7 @@ All colors MUST be HSL.
 
 .about-intro {
   max-width: 510px;
+  container-type: inline-size;
 }
 
 .about-title {
@@ -1841,6 +1842,16 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--about-column-gap);
     row-gap: 0;
+  }
+}
+
+/* When the intro column is tight (around 1280px), let the Korean name drop to
+   its own line under "Hannah Yoo" instead of squeezing beside it. */
+@media (min-width: 961px) {
+  @container (max-width: 365px) {
+    .about-title-ko {
+      flex-basis: 100%;
+    }
   }
 }
 
