@@ -96,7 +96,7 @@ const Index = () => {
   const showCvToggle = hasExperienceGroup && cvGroups.length > 1;
   const visibleCvGroups =
     experienceOnly && showCvToggle
-      ? cvGroups.filter((group) => group.key === "experience" || group.key === "other")
+      ? cvGroups.filter((group) => group.key === "experience")
       : cvGroups;
   const cvColumns = [
     { key: "education", groups: visibleCvGroups.filter((group) => group.key === "education") },
