@@ -8,10 +8,12 @@ import { useEffect, useState } from "react";
 import { cn, resolveAssetUrl } from "@/lib/utils";
 import { Project } from "@/types";
 import { ProjectImageFrame } from "@/components/projects/ProjectImageFrame";
+import { ImageLightbox, type LightboxImage } from "@/components/projects/ImageLightbox";
 import { ArrowUpRight } from "lucide-react";
 import { PortfolioFooter } from "@/components/navigation/PortfolioChrome";
 import { getProjectWebsiteUrl, removeProjectWebsiteUrl } from "@/lib/projectWebsite";
 import { bilingualLayoutClass } from "@/lib/bilingual";
+import { projectExternalLinks } from "@/data/projectLinks";
 
 /**
  * ProjectDetail Page
@@ -22,6 +24,7 @@ const ProjectDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const [projects, setProjects] = useState<Project[]>(getAllProjects());
   const [isLoading, setIsLoading] = useState(true);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -61,6 +64,22 @@ const ProjectDetail = () => {
 
   const projectWithStaticGalleryGifs = withStaticGalleryGifs(project);
   const media = projectWithStaticGalleryGifs.images ?? [];
+  const heroSrc = project.heroImage ? resolveAssetUrl(project.heroImage) : "";
+  const lightboxImages: LightboxImage[] = [
+    ...(heroSrc ? [{ src: heroSrc, alt: `${project.title} hero image` }] : []),
+    ...media
+      .filter((image) => image.url)
+      .map((image) => ({
+        src: resolveAssetUrl(image.url),
+        alt: image.alt,
+        caption: image.caption,
+      })),
+  ];
+  const openLightbox = (src: string) => {
+    const index = lightboxImages.findIndex((image) => image.src === src);
+    if (index >= 0) setLightboxIndex(index);
+  };
+  const externalLinks = projectExternalLinks[project.slug] ?? [];
   const personalWork = project.personalWork?.trim() ?? "";
   const personalWorkKo = project.personalWorkKo?.trim() ?? "";
   const hasPersonalWork = Boolean(personalWork || personalWorkKo);
@@ -137,7 +156,11 @@ const ProjectDetail = () => {
             {project.heroImage && (
               <section className="portfolio-project-hero">
                 <FadeIn>
-                  <ProjectHeroImage project={project} />
+                  <ProjectHeroImage
+                    project={project}
+                    src={heroSrc}
+                    onOpen={() => openLightbox(heroSrc)}
+                  />
                 </FadeIn>
               </section>
             )}
@@ -196,6 +219,25 @@ const ProjectDetail = () => {
                       </span>
                     )}
                   </p>
+                )}
+                {externalLinks.length > 0 && (
+                  <div className="portfolio-project-outlinks">
+                    {externalLinks.map((link) => (
+                      <a
+                        key={link.href}
+                        className="portfolio-project-outlink"
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <span className="bilingual-inline">
+                          <span>{link.label}</span>
+                          <span className="project-inline-ko" lang="ko">{link.labelKo}</span>
+                        </span>
+                        <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                      </a>
+                    ))}
+                  </div>
                 )}
                 {project.externalUrl && (
                   <a className="portfolio-project-link" href={project.externalUrl} target="_blank" rel="noreferrer">
@@ -257,6 +299,7 @@ const ProjectDetail = () => {
                           alt={row.images[0].alt}
                           caption={row.images[0].caption}
                           aspectRatio={row.images[0].aspectRatio}
+                          onOpen={() => openLightbox(resolveAssetUrl(row.images[0].url))}
                         />
                       </FadeIn>
                     ) : (
@@ -267,7 +310,13 @@ const ProjectDetail = () => {
                       >
                         {row.images.map((image) => (
                           <FadeIn key={image.id} className="portfolio-gallery-item">
-                            <ProjectImage src={image.url} alt={image.alt} caption={image.caption} aspectRatio={image.aspectRatio} />
+                            <ProjectImage
+                              src={image.url}
+                              alt={image.alt}
+                              caption={image.caption}
+                              aspectRatio={image.aspectRatio}
+                              onOpen={() => openLightbox(resolveAssetUrl(image.url))}
+                            />
                           </FadeIn>
                         ))}
                       </div>
@@ -349,6 +398,15 @@ const ProjectDetail = () => {
         </main>
 
         <PortfolioFooter />
+        {lightboxIndex !== null && lightboxImages.length > 0 && (
+          <ImageLightbox
+            images={lightboxImages}
+            index={Math.min(lightboxIndex, lightboxImages.length - 1)}
+            onIndexChange={setLightboxIndex}
+            onClose={() => setLightboxIndex(null)}
+            title={project.title}
+          />
+        )}
       </div>
     </PageTransition>
   );
@@ -475,19 +533,34 @@ const withStaticGalleryGifs = (project: Project): Project => ({
   ),
 });
 
-const ProjectHeroImage = ({ project }: { project: Project }) => {
+const ProjectHeroImage = ({
+  project,
+  src,
+  onOpen,
+}: {
+  project: Project;
+  src: string;
+  onOpen: () => void;
+}) => {
   const [aspectRatio, setAspectRatio] = useState(16 / 9);
 
   return (
     <div className="project-hero-image" style={{ aspectRatio, "--hero-ratio": aspectRatio } as CSSProperties}>
-      <ProjectImageFrame
-        src={resolveAssetUrl(project.heroImage)}
-        alt={`${project.title} hero image`}
-        fillBackground={false}
-        onDimensionsLoad={({ width, height }) => {
-          if (width > 0 && height > 0) setAspectRatio(width / height);
-        }}
-      />
+      <button
+        type="button"
+        className="project-image-open"
+        onClick={onOpen}
+        aria-label={`Open ${project.title} hero image larger`}
+      >
+        <ProjectImageFrame
+          src={src}
+          alt={`${project.title} hero image`}
+          fillBackground={false}
+          onDimensionsLoad={({ width, height }) => {
+            if (width > 0 && height > 0) setAspectRatio(width / height);
+          }}
+        />
+      </button>
     </div>
   );
 };
@@ -500,9 +573,10 @@ interface ProjectImageProps {
   alt: string;
   caption?: string;
   aspectRatio?: number;
+  onOpen?: () => void;
 }
 
-const ProjectImage = ({ src, alt, caption, aspectRatio }: ProjectImageProps) => {
+const ProjectImage = ({ src, alt, caption, aspectRatio, onOpen }: ProjectImageProps) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageAspectRatio, setImageAspectRatio] = useState(aspectRatio || 16 / 9);
   const [ref, isIntersecting] = useIntersectionObserver({
@@ -513,24 +587,32 @@ const ProjectImage = ({ src, alt, caption, aspectRatio }: ProjectImageProps) => 
   return (
     <figure>
       <div>
-        <div ref={ref} style={{ aspectRatio: imageAspectRatio }}>
-          {isIntersecting && src ? (
-            <ProjectImageFrame
-              src={resolveAssetUrl(src)}
-              alt={alt}
-              loading="lazy"
-              fillBackground={false}
-              onLoad={() => setImageLoaded(true)}
-              onDimensionsLoad={({ width, height }) => {
-                if (width > 0 && height > 0) setImageAspectRatio(width / height);
-              }}
-              imageClassName={cn(
-                "transition-all duration-500",
-                imageLoaded ? "opacity-100" : "opacity-0 blur-sm"
-              )}
-            />
-          ) : null}
-        </div>
+        <button
+          type="button"
+          className="project-image-open"
+          onClick={onOpen}
+          aria-label={`Open image larger: ${alt}`}
+          disabled={!onOpen}
+        >
+          <div ref={ref} style={{ aspectRatio: imageAspectRatio }}>
+            {isIntersecting && src ? (
+              <ProjectImageFrame
+                src={resolveAssetUrl(src)}
+                alt={alt}
+                loading="lazy"
+                fillBackground={false}
+                onLoad={() => setImageLoaded(true)}
+                onDimensionsLoad={({ width, height }) => {
+                  if (width > 0 && height > 0) setImageAspectRatio(width / height);
+                }}
+                imageClassName={cn(
+                  "transition-all duration-500",
+                  imageLoaded ? "opacity-100" : "opacity-0 blur-sm"
+                )}
+              />
+            ) : null}
+          </div>
+        </button>
       </div>
       {caption && (
         <figcaption>

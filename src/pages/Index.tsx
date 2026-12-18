@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { PageTransition } from "@/components/animations/PageTransition";
 import { PortfolioFooter } from "@/components/navigation/PortfolioChrome";
+import { SignatureWordmark } from "@/components/about/SignatureWordmark";
 import { getCv, loadCv, CvContent } from "@/data/cv";
 import { designer } from "@/data/designer";
 import { useTheme } from "next-themes";
@@ -127,13 +128,13 @@ const Index = () => {
             </div>
           </section>
 
-          <section className="about-cv" aria-labelledby="cv-heading">
-            <div className="about-section-heading">
-              <h2 id="cv-heading">
-                CV
-              </h2>
-            </div>
-            {cvContent.entries.length > 0 ? (
+          {cvContent.entries.length > 0 && (
+            <section className="about-cv" aria-labelledby="cv-heading">
+              <div className="about-section-heading">
+                <h2 id="cv-heading">
+                  CV
+                </h2>
+              </div>
               <ul className="about-cv-list">
                 {cvContent.entries.map((entry) => (
                   <li key={entry.id}>
@@ -163,16 +164,12 @@ const Index = () => {
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="portfolio-muted">CV entries managed in Airtable will appear here.</p>
-            )}
-          </section>
+            </section>
+          )}
 
         </main>
         <PortfolioFooter />
-        <div className="portfolio-wordmark" aria-hidden="true">
-          {designer.name}
-        </div>
+        <SignatureWordmark />
       </div>
     </PageTransition>
   );

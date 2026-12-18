@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { designer } from "@/data/designer";
@@ -99,23 +99,72 @@ export const PortfolioHeader = () => {
   );
 };
 
-export const PortfolioFooter = () => (
-  <footer className="portfolio-footer">
-    <span>© {new Date().getFullYear()} {designer.name}</span>
-    <nav aria-label="Social links">
-      <a href={`mailto:${designer.email}`}>{designer.email}</a>
-      {designer.socialLinks.instagram && (
-        <a href={designer.socialLinks.instagram} target="_blank" rel="noreferrer">Instagram</a>
-      )}
-      {designer.socialLinks.threads && (
-        <a href={designer.socialLinks.threads} target="_blank" rel="noreferrer">Threads</a>
-      )}
-      {designer.socialLinks.linkedin && (
-        <a href={designer.socialLinks.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-      )}
-      {designer.socialLinks.github && (
-        <a href={designer.socialLinks.github} target="_blank" rel="noreferrer">GitHub</a>
-      )}
-    </nav>
-  </footer>
-);
+const copyText = async (text: string) => {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fall through to the legacy selection-based copy below.
+  }
+
+  try {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.top = "0";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand("copy");
+    document.body.removeChild(field);
+    return copied;
+  } catch {
+    return false;
+  }
+};
+
+export const PortfolioFooter = () => {
+  const [copied, setCopied] = useState(false);
+  const resetTimer = useRef<number>();
+
+  useEffect(() => () => window.clearTimeout(resetTimer.current), []);
+
+  const handleCopyEmail = async () => {
+    if (!(await copyText(designer.email))) return;
+    setCopied(true);
+    window.clearTimeout(resetTimer.current);
+    resetTimer.current = window.setTimeout(() => setCopied(false), 1800);
+  };
+
+  return (
+    <footer className="portfolio-footer">
+      <span>© {new Date().getFullYear()} {designer.name}</span>
+      <nav aria-label="Social links">
+        <button
+          type="button"
+          className={`footer-email-copy${copied ? " is-copied" : ""}`}
+          onClick={handleCopyEmail}
+          aria-label={copied ? "Email address copied" : `Copy email address ${designer.email}`}
+          title="Copy email address"
+        >
+          <span aria-live="polite">{copied ? "Copied ✓" : designer.email}</span>
+        </button>
+        {designer.socialLinks.instagram && (
+          <a href={designer.socialLinks.instagram} target="_blank" rel="noreferrer">Instagram</a>
+        )}
+        {designer.socialLinks.threads && (
+          <a href={designer.socialLinks.threads} target="_blank" rel="noreferrer">Threads</a>
+        )}
+        {designer.socialLinks.linkedin && (
+          <a href={designer.socialLinks.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        )}
+        {designer.socialLinks.github && (
+          <a href={designer.socialLinks.github} target="_blank" rel="noreferrer">GitHub</a>
+        )}
+      </nav>
+    </footer>
+  );
+};

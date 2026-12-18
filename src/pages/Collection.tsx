@@ -165,19 +165,24 @@ const Collection = ({ kind }: CollectionProps) => {
             />
           ) : (
             <div className="portfolio-empty">
-              <h2 className="project-bilingual-line">
-                <span>No entries yet</span>
-                <span className="project-inline-ko" lang="ko">아직 등록된 작업이 없습니다</span>
-              </h2>
               {tag ? (
-                <p>No projects use this tag yet.</p>
+                <>
+                  <h2 className="project-bilingual-line">
+                    <span>No projects yet</span>
+                    <span className="project-inline-ko" lang="ko">아직 등록된 작업이 없습니다</span>
+                  </h2>
+                  <p>No projects use this tag yet.</p>
+                </>
               ) : (
                 <>
-                  <p>
-                    Add records to the Airtable <code>collections</code> table and set Category to{" "}
-                    <code>{kind}</code>.
+                  <h2 className="project-bilingual-line">
+                    <span>In the works</span>
+                    <span className="project-inline-ko" lang="ko">작업 준비 중입니다</span>
+                  </h2>
+                  <p className="portfolio-empty-note">
+                    <span>New work is on its way — please check back soon.</span>
+                    <span lang="ko">새 작업을 준비하고 있어요. 곧 다시 보여 드릴게요.</span>
                   </p>
-                  <p lang="ko">Airtable의 <code>collections</code> 테이블에 항목을 추가하고 Category를 설정하세요.</p>
                 </>
               )}
             </div>
