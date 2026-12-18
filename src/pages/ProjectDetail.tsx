@@ -100,10 +100,15 @@ const ProjectDetail = () => {
   }));
   const descriptionsAfter = (imageCount: number) =>
     descriptions
-      .filter(
-        ({ afterImage, description, descriptionKo }) =>
-          afterImage === imageCount && (description || descriptionKo)
-      )
+      .filter(({ afterImage, description, descriptionKo, websiteUrl }) => {
+        if (afterImage !== imageCount) return false;
+        // A website-only description (just the URL) belongs to the embedded
+        // preview, so it keeps the wrapper but no empty text paragraph.
+        const hasText = Boolean(
+          stripWebsiteUrl(description, websiteUrl) || stripWebsiteUrl(descriptionKo, websiteUrl)
+        );
+        return hasText || Boolean(websiteUrl);
+      })
       .map((item, index) => (
         <FadeIn key={`${imageCount}-${index}`} className="portfolio-gallery-wide">
           <ProjectDescription
@@ -403,6 +408,9 @@ const galleryRowColumns = (images: GalleryImage[]) => {
   } as CSSProperties;
 };
 
+const stripWebsiteUrl = (text: string | undefined, websiteUrl?: string) =>
+  text ? removeProjectWebsiteUrl(text, websiteUrl).trim() : "";
+
 const ProjectDescription = ({
   description,
   descriptionKo,
@@ -411,18 +419,23 @@ const ProjectDescription = ({
   description?: string;
   descriptionKo?: string;
   websiteUrl?: string;
-}) => (
-  <div className="portfolio-project-gallery-description">
-    {(description || descriptionKo) && (
+}) => {
+  const english = stripWebsiteUrl(description, websiteUrl);
+  const korean = stripWebsiteUrl(descriptionKo, websiteUrl);
+
+  if (!english && !korean) return null;
+
+  return (
+    <div className="portfolio-project-gallery-description">
       <p className="portfolio-project-description">
-        <span className={bilingualLayoutClass(description, descriptionKo)}>
-          {description && <span>{removeProjectWebsiteUrl(description, websiteUrl)}</span>}
-          {descriptionKo && <span className="project-inline-ko" lang="ko">{removeProjectWebsiteUrl(descriptionKo, websiteUrl)}</span>}
+        <span className={bilingualLayoutClass(english, korean)}>
+          {english && <span>{english}</span>}
+          {korean && <span className="project-inline-ko" lang="ko">{korean}</span>}
         </span>
       </p>
-    )}
-  </div>
-);
+    </div>
+  );
+};
 
 const ProjectWebsiteEmbed = ({ url, title }: { url: string; title: string }) => {
   const targetUrl = new URL(url);

@@ -139,18 +139,24 @@ const Index = () => {
                   <li key={entry.id}>
                     <span className="about-cv-year">{entry.year}</span>
                     <div>
-                      <h3 className={bilingualLayoutClass(entry.title, entry.titleKo)}>
-                        <span>{entry.title}</span>
-                        {entry.titleKo && <span lang="ko" className="project-inline-ko">{entry.titleKo}</span>}
+                      <h3>
+                        <span className={bilingualLayoutClass(entry.title, entry.titleKo)}>
+                          <span>{entry.title}</span>
+                          {entry.titleKo && <span lang="ko" className="project-inline-ko">{entry.titleKo}</span>}
+                        </span>
                       </h3>
-                      <p className={bilingualLayoutClass(entry.organization, entry.organizationKo)}>
-                        <span>{entry.organization}</span>
-                        {entry.organizationKo && <span lang="ko" className="project-inline-ko">{entry.organizationKo}</span>}
+                      <p>
+                        <span className={bilingualLayoutClass(entry.organization, entry.organizationKo)}>
+                          <span>{entry.organization}</span>
+                          {entry.organizationKo && <span lang="ko" className="project-inline-ko">{entry.organizationKo}</span>}
+                        </span>
                       </p>
                       {(entry.description || entry.descriptionKo) && (
-                        <p className={`about-cv-description ${bilingualLayoutClass(entry.description, entry.descriptionKo)}`}>
-                          {entry.description && <span>{entry.description}</span>}
-                          {entry.descriptionKo && <span lang="ko" className="project-inline-ko">{entry.descriptionKo}</span>}
+                        <p className="about-cv-description">
+                          <span className={bilingualLayoutClass(entry.description, entry.descriptionKo)}>
+                            {entry.description && <span>{entry.description}</span>}
+                            {entry.descriptionKo && <span lang="ko" className="project-inline-ko">{entry.descriptionKo}</span>}
+                          </span>
                         </p>
                       )}
                     </div>
