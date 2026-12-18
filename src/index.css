@@ -411,10 +411,11 @@ All colors MUST be HSL.
 }
 
 .portfolio-about {
+  --about-column-gap: clamp(40px, 8vw, 120px);
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   row-gap: clamp(48px, 5vw, 72px);
-  column-gap: clamp(40px, 8vw, 120px);
+  column-gap: var(--about-column-gap);
 }
 
 .about-intro {
@@ -619,6 +620,14 @@ All colors MUST be HSL.
 
 .about-cv-groups {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.about-cv-col {
+  display: grid;
+  min-width: 0;
+  align-content: start;
   gap: 28px;
 }
 
@@ -1615,6 +1624,29 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   color: var(--portfolio-foreground);
   font-size: 9px;
   letter-spacing: -0.04em;
+}
+
+/* Wide desktop: 3-column About (intro | Education | Experience · Exhibition) */
+@media (min-width: 1200px) {
+  .portfolio-about {
+    --about-column-gap: clamp(32px, 3.5vw, 64px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--about-column-gap);
+  }
+
+  .about-cv {
+    grid-column: 2 / -1;
+  }
+
+  .about-cv-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--about-column-gap);
+    row-gap: 0;
+  }
+
+  .about-cv-col:only-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (min-width: 701px) and (max-width: 960px) {

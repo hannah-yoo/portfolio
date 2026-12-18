@@ -76,6 +76,10 @@ const groupCvEntries = (entries: CvEntry[]) =>
 const Index = () => {
   const [cvContent, setCvContent] = useState<CvContent>(getCv());
   const cvGroups = groupCvEntries(cvContent.entries);
+  const cvColumns = [
+    { key: "education", groups: cvGroups.filter((group) => group.key === "education") },
+    { key: "career", groups: cvGroups.filter((group) => group.key !== "education") },
+  ].filter((column) => column.groups.length > 0);
   const [particles, setParticles] = useState<HyParticle[]>([]);
   const particleId = useRef(0);
   const lastPointer = useRef<{ x: number; y: number } | null>(null);
@@ -190,43 +194,47 @@ const Index = () => {
                 </h2>
               </div>
               <div className="about-cv-groups">
-                {cvGroups.map((group) => (
-                  <div className="about-cv-group" key={group.key}>
-                    <h3 className="about-cv-group-heading" id={`cv-group-${group.key}`}>
-                      <span className={bilingualLayoutClass(group.label, group.labelKo)}>
-                        <span>{group.label}</span>
-                        <span lang="ko" className="project-inline-ko">{group.labelKo}</span>
-                      </span>
-                    </h3>
-                    <ul className="about-cv-list" aria-labelledby={`cv-group-${group.key}`}>
-                      {group.entries.map((entry) => (
-                        <li key={entry.id}>
-                          <span className="about-cv-year">{entry.year}</span>
-                          <div>
-                            <h4>
-                              <span className={bilingualLayoutClass(entry.title, entry.titleKo)}>
-                                <span>{entry.title}</span>
-                                {entry.titleKo && <span lang="ko" className="project-inline-ko">{entry.titleKo}</span>}
-                              </span>
-                            </h4>
-                            <p>
-                              <span className={bilingualLayoutClass(entry.organization, entry.organizationKo)}>
-                                <span>{entry.organization}</span>
-                                {entry.organizationKo && <span lang="ko" className="project-inline-ko">{entry.organizationKo}</span>}
-                              </span>
-                            </p>
-                            {(entry.description || entry.descriptionKo) && (
-                              <p className="about-cv-description">
-                                <span className={bilingualLayoutClass(entry.description, entry.descriptionKo)}>
-                                  {entry.description && <span>{entry.description}</span>}
-                                  {entry.descriptionKo && <span lang="ko" className="project-inline-ko">{entry.descriptionKo}</span>}
-                                </span>
-                              </p>
-                            )}
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
+                {cvColumns.map((column) => (
+                  <div className="about-cv-col" key={column.key}>
+                    {column.groups.map((group) => (
+                      <div className="about-cv-group" key={group.key}>
+                        <h3 className="about-cv-group-heading" id={`cv-group-${group.key}`}>
+                          <span className={bilingualLayoutClass(group.label, group.labelKo)}>
+                            <span>{group.label}</span>
+                            <span lang="ko" className="project-inline-ko">{group.labelKo}</span>
+                          </span>
+                        </h3>
+                        <ul className="about-cv-list" aria-labelledby={`cv-group-${group.key}`}>
+                          {group.entries.map((entry) => (
+                            <li key={entry.id}>
+                              <span className="about-cv-year">{entry.year}</span>
+                              <div>
+                                <h4>
+                                  <span className={bilingualLayoutClass(entry.title, entry.titleKo)}>
+                                    <span>{entry.title}</span>
+                                    {entry.titleKo && <span lang="ko" className="project-inline-ko">{entry.titleKo}</span>}
+                                  </span>
+                                </h4>
+                                <p>
+                                  <span className={bilingualLayoutClass(entry.organization, entry.organizationKo)}>
+                                    <span>{entry.organization}</span>
+                                    {entry.organizationKo && <span lang="ko" className="project-inline-ko">{entry.organizationKo}</span>}
+                                  </span>
+                                </p>
+                                {(entry.description || entry.descriptionKo) && (
+                                  <p className="about-cv-description">
+                                    <span className={bilingualLayoutClass(entry.description, entry.descriptionKo)}>
+                                      {entry.description && <span>{entry.description}</span>}
+                                      {entry.descriptionKo && <span lang="ko" className="project-inline-ko">{entry.descriptionKo}</span>}
+                                    </span>
+                                  </p>
+                                )}
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
                   </div>
                 ))}
               </div>
