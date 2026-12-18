@@ -10,7 +10,12 @@ export const getProjectWebsiteUrl = (project: Project): string | undefined => {
 
   if (!isWebDesign) return undefined;
 
-  const description = [project.topDescription, project.topDescriptionKo].filter(Boolean).join(" ");
+  const description = [
+    project.topDescription || project.description,
+    project.topDescriptionKo || project.descriptionKo,
+  ]
+    .filter(Boolean)
+    .join(" ");
   const match = description.match(/(?:https?:\/\/|www\.)[^\s<>"']+/i)?.[0];
   if (!match) return undefined;
 

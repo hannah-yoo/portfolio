@@ -24,7 +24,8 @@
 | `medium ko` | 한 줄 텍스트 | 분야나 매체의 한국어. 쉼표로 구분 |
 | `hero image` | 첨부파일 | 카드와 상세 페이지 대표 이미지 |
 | `image 2`–`image 10` | 첨부파일 | 상세 페이지 추가 이미지. 번호 순으로 표시 |
-| `top description` | 긴 텍스트 | 작품 설명 블록 1 |
+| `description` (`top description`도 인식) | 긴 텍스트 | 작품 설명 블록 1. 상세 페이지 제목·정보 칸(오른쪽 위)에 표시 |
+| `description ko` | 긴 텍스트 | 작품 설명 블록 1의 한국어 |
 | `middle description` | 긴 텍스트 | 작품 설명 블록 2 |
 | `bottom description` | 긴 텍스트 | 작품 설명 블록 3 |
 | `tags` | 한 줄 텍스트 | 쉼표로 구분한 태그 |
@@ -33,9 +34,9 @@
 
 상세 페이지는 대표 이미지 하나만 위에 표시하고, 추가 이미지는 순서대로 세로로 쌓는다. 각 이미지는 최대 화면 높이의 70%(최대 680px)로 제한한다. 대표 이미지가 GIF면 그것만 재생한다. 갤러리의 GIF는 Airtable 정지 썸네일로 표시한다. 목록 미리보기는 대표 GIF를 계속 재생한다. Markdown 접두사나 `**` 표시는 위치나 레이아웃을 제어하지 않는다.
 
-`medium` 또는 `tags`에 `Web Design`을 넣고 `top description`에 전체 웹사이트 주소를 입력하면 목록 카드에 사이트 미리보기가, 상세 페이지에 인터랙티브 사이트가 표시된다. 외부 사이트가 iframe 임베드를 차단하면 새 탭 링크만 사용할 수 있다. 임의의 외부 사이트는 보안상 HTML Canvas 안에서 직접 실행할 수 없으며, iframe은 원본 사이트 코드를 그대로 보여주는 방식이다.
+`medium` 또는 `tags`에 `Web Design`을 넣고 `description`(또는 `top description`)에 전체 웹사이트 주소를 입력하면 목록 카드에 사이트 미리보기가, 상세 페이지에 인터랙티브 사이트가 표시된다. 외부 사이트가 iframe 임베드를 차단하면 새 탭 링크만 사용할 수 있다. 임의의 외부 사이트는 보안상 HTML Canvas 안에서 직접 실행할 수 없으며, iframe은 원본 사이트 코드를 그대로 보여주는 방식이다.
 
-`top description`은 제목·정보 칸(오른쪽 위)에, `middle description`은 상세 이미지 가운데, `bottom description`은 마지막 이미지 뒤에 표시한다.
+`description`(또는 `top description`)은 제목·정보 칸(오른쪽 위)에, `middle description`은 상세 이미지 가운데, `bottom description`은 마지막 이미지 뒤에 표시한다.
 
 `client`와 `medium`의 한국어 값은 각각 `client ko`, `medium ko`에 입력한다. 사이트는 이 값을 영어 값 아래에 표시한다. 클라이언트 접두어는 표시하지 않는다. 개인 작업, 개인 외주, 협업은 Airtable `client` 필드에 적은 이름이나 설명만 표시한다.
 
