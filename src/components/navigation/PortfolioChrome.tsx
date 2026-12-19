@@ -33,7 +33,17 @@ const LanguageSwitch = () => {
           type="button"
           className="portfolio-lang-button"
           aria-pressed={lang === mode}
-          lang={mode === "zh" ? "zh-CN" : mode === "ja" ? "ja" : undefined}
+          lang={
+            mode === "cn"
+              ? "zh-CN"
+              : mode === "hk"
+                ? "zh-HK"
+                : mode === "tw"
+                  ? "zh-TW"
+                  : mode === "jp"
+                    ? "ja"
+                    : undefined
+          }
           onClick={() => setLang(mode)}
         >
           {LANGUAGE_LABELS[mode]}
@@ -55,13 +65,20 @@ export const PortfolioHeader = () => {
   const activeLinkRef = useRef<HTMLAnchorElement>(null);
   const [offset, setOffset] = useState(0);
 
-  // In the Chinese / Japanese modes the menu labels come from the Google Sheet
+  // In the localized modes the menu labels come from the Google Sheet
   // (intro tab titles), falling back to the built-in defaults.
   const cvContent = getCv();
   const collections = getCollections();
-  const localizedLabel = (key: (typeof navigationItems)[number]["key"], fallback: string, zh: string, ja: string) => {
+  const localizedLabel = (
+    key: (typeof navigationItems)[number]["key"],
+    fallback: string,
+    cn: string,
+    hk: string,
+    tw: string,
+    jp: string
+  ) => {
     if (lang === "default") return fallback;
-    return pickLocalized(lang, fallback, zh, ja);
+    return pickLocalized(lang, fallback, cn, hk, tw, jp);
   };
   const designCollection = collections.find((item) => item.category === "design");
   const fineArtsCollection = collections.find((item) => item.category === "fine-arts");
@@ -69,15 +86,26 @@ export const PortfolioHeader = () => {
     about: localizedLabel(
       "about",
       "About",
-      cvContent.aboutTitleZh || "关于",
-      cvContent.aboutTitleJa || "プロフィール"
+      cvContent.aboutTitleCn || "关于",
+      cvContent.aboutTitleHk || "關於",
+      cvContent.aboutTitleTw || "關於",
+      cvContent.aboutTitleJp || "プロフィール"
     ),
-    design: localizedLabel("design", "Design", designCollection?.titleZh || "设计", designCollection?.titleJa || "デザイン"),
+    design: localizedLabel(
+      "design",
+      "Design",
+      designCollection?.titleCn || "设计",
+      designCollection?.titleHk || "設計",
+      designCollection?.titleTw || "設計",
+      designCollection?.titleJp || "デザイン"
+    ),
     "fine-arts": localizedLabel(
       "fine-arts",
       "Fine Arts",
-      fineArtsCollection?.titleZh || "纯艺术",
-      fineArtsCollection?.titleJa || "ファインアート"
+      fineArtsCollection?.titleCn || "纯艺术",
+      fineArtsCollection?.titleHk || "純藝術",
+      fineArtsCollection?.titleTw || "純藝術",
+      fineArtsCollection?.titleJp || "ファインアート"
     ),
   };
 

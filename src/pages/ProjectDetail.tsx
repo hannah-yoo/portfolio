@@ -108,44 +108,52 @@ const ProjectDetail = () => {
   const infoDescription = stripWebsiteUrl(topDescription, websiteUrl);
   const infoDescriptionKo = stripWebsiteUrl(topDescriptionKo, websiteUrl);
   const infoDescriptionLocalized = stripWebsiteUrl(
-    pickLocalized(lang, topDescription, project.descriptionZh, project.descriptionJa),
+    pickLocalized(lang, topDescription, project.descriptionCn, project.descriptionHk, project.descriptionTw, project.descriptionJp),
     websiteUrl
   );
   const hasInfoDescription = localized
     ? Boolean(infoDescriptionLocalized)
     : Boolean(infoDescription || infoDescriptionKo);
-  const titleLocalized = pickLocalized(lang, project.title, project.titleZh, project.titleJa);
+  const titleLocalized = pickLocalized(lang, project.title, project.titleCn, project.titleHk, project.titleTw, project.titleJp);
   const subtitleLocalized = project.subtitle || project.subtitleKo || "";
-  const teamLocalized = pickLocalized(lang, project.team, project.teamZh, project.teamJa);
+  const teamLocalized = pickLocalized(lang, project.team, project.teamCn, project.teamHk, project.teamTw, project.teamJp);
   const personalWorkLocalized = pickLocalized(
     lang,
     personalWork || personalWorkKo,
-    project.personalWorkZh,
-    project.personalWorkJa
+    project.personalWorkCn,
+    project.personalWorkHk,
+    project.personalWorkTw,
+    project.personalWorkJp
   );
   const descriptions = [
     {
       afterImage: project.topDescriptionAfterImage ?? 0,
       description: topDescription,
       descriptionKo: topDescriptionKo,
-      descriptionZh: project.descriptionZh,
-      descriptionJa: project.descriptionJa,
+      descriptionCn: project.descriptionCn,
+      descriptionHk: project.descriptionHk,
+      descriptionTw: project.descriptionTw,
+      descriptionJp: project.descriptionJp,
       showText: false,
     },
     {
       afterImage: project.middleDescriptionAfterImage ?? Math.ceil(media.length / 2),
       description: project.middleDescription,
       descriptionKo: project.middleDescriptionKo,
-      descriptionZh: project.middleDescriptionZh,
-      descriptionJa: project.middleDescriptionJa,
+      descriptionCn: project.middleDescriptionCn,
+      descriptionHk: project.middleDescriptionHk,
+      descriptionTw: project.middleDescriptionTw,
+      descriptionJp: project.middleDescriptionJp,
       showText: true,
     },
     {
       afterImage: project.bottomDescriptionAfterImage ?? media.length,
       description: project.bottomDescription,
       descriptionKo: project.bottomDescriptionKo,
-      descriptionZh: project.bottomDescriptionZh,
-      descriptionJa: project.bottomDescriptionJa,
+      descriptionCn: project.bottomDescriptionCn,
+      descriptionHk: project.bottomDescriptionHk,
+      descriptionTw: project.bottomDescriptionTw,
+      descriptionJp: project.bottomDescriptionJp,
       showText: true,
     },
   ].map((item, index) => ({
@@ -158,13 +166,13 @@ const ProjectDetail = () => {
   }));
   const descriptionsAfter = (imageCount: number) =>
     descriptions
-      .filter(({ afterImage, description, descriptionKo, descriptionZh, descriptionJa, websiteUrl: itemWebsiteUrl, showText }) => {
+      .filter(({ afterImage, description, descriptionKo, descriptionCn, descriptionHk, descriptionTw, descriptionJp, websiteUrl: itemWebsiteUrl, showText }) => {
         if (afterImage !== imageCount) return false;
         // A website-only description (just the URL) belongs to the embedded
         // preview, so it keeps the wrapper but no empty text paragraph.
         const hasText = localized
           ? showText &&
-            Boolean(stripWebsiteUrl(pickLocalized(lang, description, descriptionZh, descriptionJa), itemWebsiteUrl))
+            Boolean(stripWebsiteUrl(pickLocalized(lang, description, descriptionCn, descriptionHk, descriptionTw, descriptionJp), itemWebsiteUrl))
           : showText &&
             Boolean(
               stripWebsiteUrl(description, itemWebsiteUrl) || stripWebsiteUrl(descriptionKo, itemWebsiteUrl)
@@ -177,8 +185,10 @@ const ProjectDetail = () => {
             <ProjectDescription
               description={item.description}
               descriptionKo={item.descriptionKo}
-              descriptionZh={item.descriptionZh}
-              descriptionJa={item.descriptionJa}
+              descriptionCn={item.descriptionCn}
+              descriptionHk={item.descriptionHk}
+              descriptionTw={item.descriptionTw}
+              descriptionJp={item.descriptionJp}
               websiteUrl={item.websiteUrl}
             />
           )}
@@ -190,7 +200,15 @@ const ProjectDetail = () => {
   const breakpoints = [
     ...new Set(
       descriptions
-        .filter((item) => item.description || item.descriptionKo || item.descriptionZh || item.descriptionJa)
+        .filter(
+          (item) =>
+            item.description ||
+            item.descriptionKo ||
+            item.descriptionCn ||
+            item.descriptionHk ||
+            item.descriptionTw ||
+            item.descriptionJp
+        )
         .map((item) => item.afterImage)
     ),
   ]
@@ -317,7 +335,7 @@ const ProjectDetail = () => {
                         rel="noreferrer"
                       >
                         {localized ? (
-                          <span>{pickLocalized(lang, link.label, link.labelZh, link.labelJa)}</span>
+                          <span>{pickLocalized(lang, link.label, link.labelCn, link.labelHk, link.labelTw, link.labelJp)}</span>
                         ) : (
                           <span className="bilingual-inline">
                             <span>{link.label}</span>
@@ -344,11 +362,18 @@ const ProjectDetail = () => {
                     <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                   </a>
                 )}
-                {Boolean(project.medium?.length || project.mediumKo?.length || project.mediumZh?.length || project.mediumJa?.length) && (
+                {Boolean(
+                  project.medium?.length ||
+                    project.mediumKo?.length ||
+                    project.mediumCn?.length ||
+                    project.mediumHk?.length ||
+                    project.mediumTw?.length ||
+                    project.mediumJp?.length
+                ) && (
                   <p className="portfolio-project-medium project-bilingual-line">
                     {localized ? (
                       <span>
-                        {pickLocalizedList(lang, project.medium, project.mediumZh, project.mediumJa).join(" · ")}
+                        {pickLocalizedList(lang, project.medium, project.mediumCn, project.mediumHk, project.mediumTw, project.mediumJp).join(" · ")}
                       </span>
                     ) : (
                       <span className={bilingualLayoutClass(project.medium?.join(" · "), project.mediumKo?.join(" · "))}>
@@ -383,7 +408,7 @@ const ProjectDetail = () => {
                       <li key={`${tag}-${index}`}>
                         <Link className="portfolio-project-tag" to={`/tags/${encodeURIComponent(tag)}`}>
                           {localized ? (
-                            <span>{pickLocalized(lang, tag, project.tagsZh?.[index], project.tagsJa?.[index])}</span>
+                            <span>{pickLocalized(lang, tag, project.tagsCn?.[index], project.tagsHk?.[index], project.tagsTw?.[index], project.tagsJp?.[index])}</span>
                           ) : (
                             <>
                               <span>{tag}</span>
@@ -477,7 +502,7 @@ const ProjectDetail = () => {
                 </span>
                 <span className={localized ? "project-next-title" : `project-next-title ${bilingualLayoutClass(nextProject.title, nextProject.titleKo)}`}>
                   {localized ? (
-                    <span>{pickLocalized(lang, nextProject.title, nextProject.titleZh, nextProject.titleJa)}</span>
+                    <span>{pickLocalized(lang, nextProject.title, nextProject.titleCn, nextProject.titleHk, nextProject.titleTw, nextProject.titleJp)}</span>
                   ) : (
                     <>
                       <span>{nextProject.title}</span>
@@ -548,7 +573,7 @@ const ProjectDetail = () => {
                     )}
                     <span className={localized ? "project-bilingual-line" : `project-bilingual-line ${bilingualLayoutClass(relatedProject.title, relatedProject.titleKo)}`}>
                       {localized ? (
-                        <span>{pickLocalized(lang, relatedProject.title, relatedProject.titleZh, relatedProject.titleJa)}</span>
+                        <span>{pickLocalized(lang, relatedProject.title, relatedProject.titleCn, relatedProject.titleHk, relatedProject.titleTw, relatedProject.titleJp)}</span>
                       ) : (
                         <>
                           <span>{relatedProject.title}</span>
@@ -639,21 +664,25 @@ const stripWebsiteUrl = (text: string | undefined, websiteUrl?: string) =>
 const ProjectDescription = ({
   description,
   descriptionKo,
-  descriptionZh,
-  descriptionJa,
+  descriptionCn,
+  descriptionHk,
+  descriptionTw,
+  descriptionJp,
   websiteUrl,
 }: {
   description?: string;
   descriptionKo?: string;
-  descriptionZh?: string;
-  descriptionJa?: string;
+  descriptionCn?: string;
+  descriptionHk?: string;
+  descriptionTw?: string;
+  descriptionJp?: string;
   websiteUrl?: string;
 }) => {
   const { lang, localized } = useLanguage();
   const english = stripWebsiteUrl(description, websiteUrl);
   const korean = stripWebsiteUrl(descriptionKo, websiteUrl);
   const localizedText = stripWebsiteUrl(
-    pickLocalized(lang, description, descriptionZh, descriptionJa),
+    pickLocalized(lang, description, descriptionCn, descriptionHk, descriptionTw, descriptionJp),
     websiteUrl
   );
 
@@ -732,7 +761,7 @@ const ProjectHeroImage = ({
 }) => {
   const [aspectRatio, setAspectRatio] = useState(16 / 9);
   const { lang, localized } = useLanguage();
-  const title = pickLocalized(lang, project.title, project.titleZh, project.titleJa);
+  const title = pickLocalized(lang, project.title, project.titleCn, project.titleHk, project.titleTw, project.titleJp);
 
   return (
     <div className="project-hero-image" style={{ aspectRatio, "--hero-ratio": aspectRatio } as CSSProperties}>

@@ -459,30 +459,62 @@ All colors MUST be HSL.
   outline-offset: 2px;
 }
 
-/* Chinese / Japanese modes use their own Noto Sans cut so glyph shapes and
-   weights stay native instead of borrowing Korean forms. */
-html[data-lang="zh"] .portfolio-shell,
-html[data-lang="zh"] .lightbox {
+/* Localized modes use their own Noto Sans cut so glyph shapes and weights
+   stay native instead of borrowing Korean forms. */
+html[data-lang="cn"] .portfolio-shell,
+html[data-lang="cn"] .lightbox {
   font-family: "Noto Sans SC", "Noto Sans KR", sans-serif;
 }
 
-html[data-lang="ja"] .portfolio-shell,
-html[data-lang="ja"] .lightbox {
+html[data-lang="hk"] .portfolio-shell,
+html[data-lang="hk"] .lightbox {
+  font-family: "Noto Sans HK", "Noto Sans TC", "Noto Sans KR", sans-serif;
+}
+
+html[data-lang="tw"] .portfolio-shell,
+html[data-lang="tw"] .lightbox {
+  font-family: "Noto Sans TC", "Noto Sans KR", sans-serif;
+}
+
+html[data-lang="jp"] .portfolio-shell,
+html[data-lang="jp"] .lightbox {
   font-family: "Noto Sans JP", "Noto Sans KR", sans-serif;
 }
 
-html[data-lang="zh"] .portfolio-shell,
-html[data-lang="ja"] .portfolio-shell {
+html[data-lang="cn"] .portfolio-shell,
+html[data-lang="hk"] .portfolio-shell,
+html[data-lang="tw"] .portfolio-shell,
+html[data-lang="jp"] .portfolio-shell {
   letter-spacing: -0.01em;
 }
 
 /* The base layer's `word-break: keep-all` suits Korean; Chinese and Japanese
    wrap between characters, so localized text uses normal word breaking. */
-html[data-lang="zh"] .portfolio-shell *,
-html[data-lang="ja"] .portfolio-shell *,
-html[data-lang="zh"] .lightbox *,
-html[data-lang="ja"] .lightbox * {
+html[data-lang="cn"] .portfolio-shell *,
+html[data-lang="hk"] .portfolio-shell *,
+html[data-lang="tw"] .portfolio-shell *,
+html[data-lang="jp"] .portfolio-shell *,
+html[data-lang="cn"] .lightbox *,
+html[data-lang="hk"] .lightbox *,
+html[data-lang="tw"] .lightbox *,
+html[data-lang="jp"] .lightbox * {
   word-break: normal;
+}
+
+/* On tablets the centered menu can reach the language switch on the right;
+   drop the switch to its own centered line there, like on phones. */
+@media (min-width: 701px) and (max-width: 1040px) {
+  .portfolio-lang {
+    position: static;
+    justify-content: center;
+    margin: -2px 0 4px;
+    transform: none;
+  }
+
+  .portfolio-lang-button {
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
 }
 
 .portfolio-about,

@@ -42,38 +42,50 @@ const projectTranslationsPath = path.join(rootDir, "src", "data", "project-trans
 const fieldAliases = {
   title: ["title", "name", "artwork", "artwork name", "project", "project name", "작품명", "제목"],
   titleKo: ["title ko", "title korean", "korean title", "제목 한국어", "한국어 제목"],
-  titleZh: ["title zh", "title chinese", "chinese title", "제목 중국어"],
-  titleJa: ["title ja", "title japanese", "japanese title", "제목 일본어"],
+  titleCn: ["title cn", "title zh", "title chinese", "chinese title", "제목 중국어"],
+  titleJp: ["title jp", "title ja", "title japanese", "japanese title", "제목 일본어"],
+  titleHk: ["title hk", "title tc", "title traditional chinese", "traditional chinese title", "title cantonese", "cantonese title", "title zh hk", "제목 광동어"],
+  titleTw: ["title tw", "title zh tw", "title taiwanese", "taiwanese title", "title zh hant", "제목 대만어"],
   subtitle: ["subtitle", "summary", "short description", "sub title", "부제", "한줄설명"],
   subtitleKo: ["subtitle ko", "subtitle korean", "korean subtitle", "부제 한국어"],
   year: ["year", "project term", "date", "created", "연도", "제작연도", "날짜"],
   description: ["description", "body", "details", "note", "설명", "작품설명"],
   descriptionKo: ["description ko", "description korean", "korean description", "설명 한국어"],
-  descriptionZh: ["description zh", "description chinese", "chinese description", "설명 중국어"],
-  descriptionJa: ["description ja", "description japanese", "japanese description", "설명 일본어"],
+  descriptionCn: ["description cn", "description zh", "description chinese", "chinese description", "설명 중국어"],
+  descriptionJp: ["description jp", "description ja", "description japanese", "japanese description", "설명 일본어"],
+  descriptionHk: ["description hk", "description tc", "description traditional chinese", "traditional chinese description", "description cantonese", "cantonese description", "설명 광동어"],
+  descriptionTw: ["description tw", "description zh tw", "description taiwanese", "description zh hant", "설명 대만어"],
   topDescription: ["top description"],
   topDescriptionKo: ["top description ko", "top description korean"],
   middleDescription: ["middle description"],
   middleDescriptionKo: ["middle description ko", "middle description korean"],
-  middleDescriptionZh: ["middle description zh", "middle description chinese"],
-  middleDescriptionJa: ["middle description ja", "middle description japanese"],
+  middleDescriptionCn: ["middle description cn", "middle description zh", "middle description chinese"],
+  middleDescriptionJp: ["middle description jp", "middle description ja", "middle description japanese"],
+  middleDescriptionHk: ["middle description hk", "middle description tc", "middle description traditional chinese", "middle description cantonese"],
+  middleDescriptionTw: ["middle description tw", "middle description zh tw", "middle description taiwanese", "middle description zh hant"],
   middleDescriptionAfterImage: ["middle description after image"],
   bottomDescription: ["bottom description"],
   bottomDescriptionKo: ["bottom description ko", "bottom description korean"],
-  bottomDescriptionZh: ["bottom description zh", "bottom description chinese"],
-  bottomDescriptionJa: ["bottom description ja", "bottom description japanese"],
+  bottomDescriptionCn: ["bottom description cn", "bottom description zh", "bottom description chinese"],
+  bottomDescriptionJp: ["bottom description jp", "bottom description ja", "bottom description japanese"],
+  bottomDescriptionHk: ["bottom description hk", "bottom description tc", "bottom description traditional chinese", "bottom description cantonese"],
+  bottomDescriptionTw: ["bottom description tw", "bottom description zh tw", "bottom description taiwanese", "bottom description zh hant"],
   bottomDescriptionAfterImage: ["bottom description after image"],
   topDescriptionAfterImage: ["top description after image"],
   role: ["role", "services", "역할", "분야"],
   roleKo: ["role ko", "role korean", "korean role", "역할 한국어"],
   team: ["team", "client", "팀", "클라이언트"],
   teamKo: ["team ko", "team korean", "korean team", "client ko", "클라이언트 한국어"],
-  teamZh: ["client zh", "team zh", "client chinese", "team chinese"],
-  teamJa: ["client ja", "team ja", "client japanese", "team japanese"],
+  teamCn: ["client cn", "team cn", "client zh", "team zh", "client chinese", "team chinese"],
+  teamJp: ["client jp", "team jp", "client ja", "team ja", "client japanese", "team japanese"],
+  teamHk: ["client hk", "team hk", "client tc", "team tc", "client traditional chinese", "team traditional chinese", "client cantonese", "team cantonese"],
+  teamTw: ["client tw", "team tw", "client zh tw", "team zh tw", "client taiwanese", "team taiwanese", "client zh hant", "team zh hant"],
   personalWork: ["personal work", "personal work en", "personal work (en)", "personal work english", "personal work (english)", "개인 작업 영어"],
   personalWorkKo: ["personal work ko", "personal work (ko)", "personal work korean", "personal work (korean)", "개인 작업 한국어"],
-  personalWorkZh: ["personal work zh", "personal work chinese", "개인 작업 중국어"],
-  personalWorkJa: ["personal work ja", "personal work japanese", "개인 작업 일본어"],
+  personalWorkCn: ["personal work cn", "personal work zh", "personal work chinese", "개인 작업 중국어"],
+  personalWorkJp: ["personal work jp", "personal work ja", "personal work japanese", "개인 작업 일본어"],
+  personalWorkHk: ["personal work hk", "personal work tc", "personal work traditional chinese", "personal work cantonese", "개인 작업 광동어"],
+  personalWorkTw: ["personal work tw", "personal work zh tw", "personal work taiwanese", "personal work zh hant", "개인 작업 대만어"],
   relatedWork: ["related work", "related works", "related work title", "related work titles", "관련 작업"],
   timeline: ["timeline", "duration", "period", "기간"],
   timelineKo: ["timeline ko", "timeline korean", "korean timeline", "기간 한국어"],
@@ -93,12 +105,16 @@ const fieldAliases = {
   category: ["category", "type", "tag", "tags", "분류", "카테고리"],
   tags: ["tags", "subcategories", "work types", "disciplines", "labels"],
   tagsKo: ["tags ko", "tags korean", "korean tags", "태그 한국어"],
-  tagsZh: ["tags zh", "tags chinese", "chinese tags", "태그 중국어"],
-  tagsJa: ["tags ja", "tags japanese", "japanese tags", "태그 일본어"],
+  tagsCn: ["tags cn", "tags zh", "tags chinese", "chinese tags", "태그 중국어"],
+  tagsJp: ["tags jp", "tags ja", "tags japanese", "japanese tags", "태그 일본어"],
+  tagsHk: ["tags hk", "tags tc", "tags traditional chinese", "traditional chinese tags", "tags cantonese", "cantonese tags"],
+  tagsTw: ["tags tw", "tags zh tw", "tags taiwanese", "tags zh hant", "태그 대만어"],
   medium: ["medium", "mediums", "design disciplines", "매체"],
   mediumKo: ["medium ko", "medium korean", "korean medium", "매체 한국어"],
-  mediumZh: ["medium zh", "medium chinese", "chinese medium", "매체 중국어"],
-  mediumJa: ["medium ja", "medium japanese", "japanese medium", "매체 일본어"],
+  mediumCn: ["medium cn", "medium zh", "medium chinese", "chinese medium", "매체 중국어"],
+  mediumJp: ["medium jp", "medium ja", "medium japanese", "japanese medium", "매체 일본어"],
+  mediumHk: ["medium hk", "medium tc", "medium traditional chinese", "traditional chinese medium", "medium cantonese", "cantonese medium"],
+  mediumTw: ["medium tw", "medium zh tw", "medium taiwanese", "medium zh hant", "매체 대만어"],
   featured: ["featured", "highlight", "대표", "추천"],
   externalUrl: ["url", "link", "external url", "project url", "article url", "링크"],
 };
@@ -304,38 +320,50 @@ const normalizeRecord = async ({ id, fields }) => {
     slug,
     title,
     titleKo: asText(findField(fields, fieldAliases.titleKo)),
-    titleZh: asText(findField(fields, fieldAliases.titleZh)),
-    titleJa: asText(findField(fields, fieldAliases.titleJa)),
+    titleCn: asText(findField(fields, fieldAliases.titleCn)),
+    titleHk: asText(findField(fields, fieldAliases.titleHk)),
+    titleTw: asText(findField(fields, fieldAliases.titleTw)),
+    titleJp: asText(findField(fields, fieldAliases.titleJp)),
     subtitle: asText(findField(fields, fieldAliases.subtitle)),
     subtitleKo: asText(findField(fields, fieldAliases.subtitleKo)),
     year: asText(findField(fields, fieldAliases.year)),
     description: asText(findField(fields, fieldAliases.description)),
     descriptionKo: asText(findField(fields, fieldAliases.descriptionKo)),
-    descriptionZh: asText(findField(fields, fieldAliases.descriptionZh)),
-    descriptionJa: asText(findField(fields, fieldAliases.descriptionJa)),
+    descriptionCn: asText(findField(fields, fieldAliases.descriptionCn)),
+    descriptionHk: asText(findField(fields, fieldAliases.descriptionHk)),
+    descriptionTw: asText(findField(fields, fieldAliases.descriptionTw)),
+    descriptionJp: asText(findField(fields, fieldAliases.descriptionJp)),
     topDescription: asText(findField(fields, fieldAliases.topDescription)),
     topDescriptionKo: asText(findField(fields, fieldAliases.topDescriptionKo)),
     middleDescription: asText(findField(fields, fieldAliases.middleDescription)),
     middleDescriptionKo: asText(findField(fields, fieldAliases.middleDescriptionKo)),
-    middleDescriptionZh: asText(findField(fields, fieldAliases.middleDescriptionZh)),
-    middleDescriptionJa: asText(findField(fields, fieldAliases.middleDescriptionJa)),
+    middleDescriptionCn: asText(findField(fields, fieldAliases.middleDescriptionCn)),
+    middleDescriptionHk: asText(findField(fields, fieldAliases.middleDescriptionHk)),
+    middleDescriptionTw: asText(findField(fields, fieldAliases.middleDescriptionTw)),
+    middleDescriptionJp: asText(findField(fields, fieldAliases.middleDescriptionJp)),
     middleDescriptionAfterImage: asImagePosition(findField(fields, fieldAliases.middleDescriptionAfterImage)),
     bottomDescription: asText(findField(fields, fieldAliases.bottomDescription)),
     bottomDescriptionKo: asText(findField(fields, fieldAliases.bottomDescriptionKo)),
-    bottomDescriptionZh: asText(findField(fields, fieldAliases.bottomDescriptionZh)),
-    bottomDescriptionJa: asText(findField(fields, fieldAliases.bottomDescriptionJa)),
+    bottomDescriptionCn: asText(findField(fields, fieldAliases.bottomDescriptionCn)),
+    bottomDescriptionHk: asText(findField(fields, fieldAliases.bottomDescriptionHk)),
+    bottomDescriptionTw: asText(findField(fields, fieldAliases.bottomDescriptionTw)),
+    bottomDescriptionJp: asText(findField(fields, fieldAliases.bottomDescriptionJp)),
     bottomDescriptionAfterImage: asImagePosition(findField(fields, fieldAliases.bottomDescriptionAfterImage)),
     topDescriptionAfterImage: asImagePosition(findField(fields, fieldAliases.topDescriptionAfterImage)),
     role: asText(findField(fields, fieldAliases.role)),
     roleKo: asText(findField(fields, fieldAliases.roleKo)),
     team: asText(findField(fields, fieldAliases.team)),
     teamKo: asText(findField(fields, fieldAliases.teamKo)),
-    teamZh: asText(findField(fields, fieldAliases.teamZh)),
-    teamJa: asText(findField(fields, fieldAliases.teamJa)),
+    teamCn: asText(findField(fields, fieldAliases.teamCn)),
+    teamHk: asText(findField(fields, fieldAliases.teamHk)),
+    teamTw: asText(findField(fields, fieldAliases.teamTw)),
+    teamJp: asText(findField(fields, fieldAliases.teamJp)),
     personalWork: asText(findField(fields, fieldAliases.personalWork)),
     personalWorkKo: asText(findField(fields, fieldAliases.personalWorkKo)),
-    personalWorkZh: asText(findField(fields, fieldAliases.personalWorkZh)),
-    personalWorkJa: asText(findField(fields, fieldAliases.personalWorkJa)),
+    personalWorkCn: asText(findField(fields, fieldAliases.personalWorkCn)),
+    personalWorkHk: asText(findField(fields, fieldAliases.personalWorkHk)),
+    personalWorkTw: asText(findField(fields, fieldAliases.personalWorkTw)),
+    personalWorkJp: asText(findField(fields, fieldAliases.personalWorkJp)),
     relatedWork: asText(findField(fields, fieldAliases.relatedWork)),
     timeline: asText(findField(fields, fieldAliases.timeline)),
     timelineKo: asText(findField(fields, fieldAliases.timelineKo)),
@@ -351,11 +379,19 @@ const normalizeRecord = async ({ id, fields }) => {
       .split(",")
       .map((tag) => tag.trim())
       .filter(Boolean),
-    tagsZh: asText(findField(fields, fieldAliases.tagsZh))
+    tagsCn: asText(findField(fields, fieldAliases.tagsCn))
       .split(",")
       .map((tag) => tag.trim())
       .filter(Boolean),
-    tagsJa: asText(findField(fields, fieldAliases.tagsJa))
+    tagsHk: asText(findField(fields, fieldAliases.tagsHk))
+      .split(",")
+      .map((tag) => tag.trim())
+      .filter(Boolean),
+    tagsTw: asText(findField(fields, fieldAliases.tagsTw))
+      .split(",")
+      .map((tag) => tag.trim())
+      .filter(Boolean),
+    tagsJp: asText(findField(fields, fieldAliases.tagsJp))
       .split(",")
       .map((tag) => tag.trim())
       .filter(Boolean),
@@ -367,11 +403,19 @@ const normalizeRecord = async ({ id, fields }) => {
       .split(",")
       .map((medium) => medium.trim())
       .filter(Boolean),
-    mediumZh: asText(findField(fields, fieldAliases.mediumZh))
+    mediumCn: asText(findField(fields, fieldAliases.mediumCn))
       .split(",")
       .map((medium) => medium.trim())
       .filter(Boolean),
-    mediumJa: asText(findField(fields, fieldAliases.mediumJa))
+    mediumHk: asText(findField(fields, fieldAliases.mediumHk))
+      .split(",")
+      .map((medium) => medium.trim())
+      .filter(Boolean),
+    mediumTw: asText(findField(fields, fieldAliases.mediumTw))
+      .split(",")
+      .map((medium) => medium.trim())
+      .filter(Boolean),
+    mediumJp: asText(findField(fields, fieldAliases.mediumJp))
       .split(",")
       .map((medium) => medium.trim())
       .filter(Boolean),
@@ -382,7 +426,7 @@ const normalizeRecord = async ({ id, fields }) => {
 };
 
 // ---------------------------------------------------------------------------
-// Google Sheet database (text content: `cv`, `intro` tabs)
+// Google Sheet database (text content: `cv`, `intro`, `project-lang` tabs)
 // ---------------------------------------------------------------------------
 
 // Parses a CSV document (quoted cells, doubled quotes, line breaks inside a cell).
@@ -433,7 +477,9 @@ const parseCsv = (text) => {
 // Reads one tab through the public CSV endpoint. The spreadsheet is shared as
 // "anyone with the link: viewer", so GitHub Actions needs no OAuth token.
 const fetchGoogleSheet = async (tabName) => {
-  const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}`;
+  // `headers=1` pins the first row as the header row. Without it gviz
+  // occasionally folds the first few data rows into the column labels.
+  const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tabName)}`;
   const response = await fetch(url);
   if (!response.ok) {
     throw new Error(`Google Sheet tab "${tabName}" request failed (HTTP ${response.status} ${response.statusText})`);
@@ -459,11 +505,22 @@ const fetchGoogleSheet = async (tabName) => {
 };
 
 const loadGoogleSheets = async () => {
-  const [cvRows, introRows] = await Promise.all([
+  // `project-lang` is its own tab so an error there does not take cv / intro
+  // down with it; its translations fall back to the repo JSON file.
+  const projectLangPromise = fetchGoogleSheet("project-lang")
+    .then((rows) => ({ rows, error: null }))
+    .catch((error) => ({ rows: null, error }));
+  const [cvRows, introRows, projectLangResult] = await Promise.all([
     fetchGoogleSheet("cv"),
     fetchGoogleSheet("intro"),
+    projectLangPromise,
   ]);
-  return { cvRows, introRows };
+  return {
+    cvRows,
+    introRows,
+    projectLangRows: projectLangResult.rows,
+    projectLangError: projectLangResult.error,
+  };
 };
 
 const rowText = (row, ...aliases) => asText(findField(row ?? {}, aliases)).trim();
@@ -477,21 +534,32 @@ const splitSheetList = (value) => {
 const cvEntryFromSheetRow = (row, index) => {
   const title = rowText(row, "project name", "title", "title en", "project");
   const titleKo = rowText(row, "project ko", "title ko");
-  const titleZh = rowText(row, "project zh", "title zh");
-  const titleJa = rowText(row, "project ja", "title ja");
+  // Headers use `cn` / `hk` / `tw` / `jp`; the older `zh` / `ja` / `tc` names are still read.
+  const titleCn = rowText(row, "project cn", "project zh", "title cn", "title zh");
+  const titleHk = rowText(row, "project hk", "project tc", "title hk", "title tc");
+  const titleTw = rowText(row, "project tw", "title tw");
+  const titleJp = rowText(row, "project jp", "project ja", "title jp", "title ja");
   const organization = rowText(row, "organization");
   const organizationKo = rowText(row, "organization ko");
-  const organizationZh = rowText(row, "organization zh");
-  const organizationJa = rowText(row, "organization ja");
+  const organizationCn = rowText(row, "organization cn", "organization zh");
+  const organizationHk = rowText(row, "organization hk", "organization tc");
+  const organizationTw = rowText(row, "organization tw");
+  const organizationJp = rowText(row, "organization jp", "organization ja");
   const description = rowText(row, "description", "description en");
   const descriptionKo = rowText(row, "description ko");
-  const descriptionZh = rowText(row, "description zh");
-  const descriptionJa = rowText(row, "description ja");
+  const descriptionCn = rowText(row, "description cn", "description zh");
+  const descriptionHk = rowText(row, "description hk", "description tc");
+  const descriptionTw = rowText(row, "description tw");
+  const descriptionJp = rowText(row, "description jp", "description ja");
   const year = rowText(row, "project term", "year", "period", "date", "dates", "timeline");
   const category = rowText(row, "category");
 
   if (
-    !(title || titleKo || titleZh || titleJa || organization || organizationKo || year || description || descriptionKo)
+    !(
+      title || titleKo || titleCn || titleHk || titleTw || titleJp ||
+      organization || organizationKo || organizationCn || organizationHk || organizationTw || organizationJp ||
+      year || description || descriptionKo || descriptionCn || descriptionHk || descriptionTw || descriptionJp
+    )
   ) {
     return null;
   }
@@ -501,16 +569,22 @@ const cvEntryFromSheetRow = (row, index) => {
     year,
     title,
     titleKo,
-    titleZh,
-    titleJa,
+    titleCn,
+    titleHk,
+    titleTw,
+    titleJp,
     organization,
     organizationKo,
-    organizationZh,
-    organizationJa,
+    organizationCn,
+    organizationHk,
+    organizationTw,
+    organizationJp,
     description,
     descriptionKo,
-    descriptionZh,
-    descriptionJa,
+    descriptionCn,
+    descriptionHk,
+    descriptionTw,
+    descriptionJp,
     category,
   };
 };
@@ -533,25 +607,31 @@ const applyIntroSheet = (introRows, introContent, collections) => {
     const fields = [
       ["intro", "description", "intro"],
       ["introKo", "description ko", "intro ko"],
-      ["introZh", "description zh", "intro zh"],
-      ["introJa", "description ja", "intro ja"],
+      ["introCn", "description cn", "description zh", "intro cn", "intro zh"],
+      ["introHk", "description hk", "description tc", "intro hk", "intro tc"],
+      ["introTw", "description tw", "intro tw"],
+      ["introJp", "description jp", "description ja", "intro jp", "intro ja"],
       ["postscript", "postscript"],
       ["postscriptKo", "postscript ko"],
-      ["postscriptZh", "postscript zh"],
-      ["postscriptJa", "postscript ja"],
+      ["postscriptCn", "postscript cn", "postscript zh"],
+      ["postscriptHk", "postscript hk", "postscript tc"],
+      ["postscriptTw", "postscript tw"],
+      ["postscriptJp", "postscript jp", "postscript ja"],
     ];
     for (const [field, ...aliases] of fields) {
       const value = rowText(about, ...aliases);
       if (value) nextIntro[field] = value;
     }
-    // The about row's title is the "About" menu label in Chinese / Japanese.
-    for (const [field, column] of [
+    // The about row's title is the "About" menu label in the localized modes.
+    for (const [field, ...aliases] of [
       ["aboutTitle", "title"],
       ["aboutTitleKo", "title ko"],
-      ["aboutTitleZh", "title zh"],
-      ["aboutTitleJa", "title ja"],
+      ["aboutTitleCn", "title cn", "title zh"],
+      ["aboutTitleHk", "title hk", "title tc"],
+      ["aboutTitleTw", "title tw"],
+      ["aboutTitleJp", "title jp", "title ja"],
     ]) {
-      const value = rowText(about, column);
+      const value = rowText(about, ...aliases);
       if (value) nextIntro[field] = value;
     }
   }
@@ -560,7 +640,10 @@ const applyIntroSheet = (introRows, introContent, collections) => {
     const row = rowsByKey.get(String(collection.category || "").toLowerCase());
     if (!row) return collection;
     const next = { ...collection };
-    for (const field of ["title", "titleKo", "titleZh", "titleJa", "description", "descriptionKo", "descriptionZh", "descriptionJa"]) {
+    for (const field of [
+      "title", "titleKo", "titleCn", "titleHk", "titleTw", "titleJp",
+      "description", "descriptionKo", "descriptionCn", "descriptionHk", "descriptionTw", "descriptionJp",
+    ]) {
       const value = rowText(row, field.replace(/[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`));
       if (value) next[field] = value;
     }
@@ -570,43 +653,183 @@ const applyIntroSheet = (introRows, introContent, collections) => {
   return { introContent: nextIntro, collections: nextCollections, matched: rowsByKey.size > 0 };
 };
 
-// Chinese / Japanese artwork translations kept in the repo
-// (`src/data/project-translations-zh-ja.json`, slug -> fields). The Google Sheet
-// `projects` tab is retired: English, Korean, photos and order come only from
-// Airtable `collections`, and these zh / ja values fill in only when the
-// Airtable record has no zh / ja value of its own (Airtable wins).
-// In the file `clientZh` / `clientJa` are the client columns of the old sheet;
-// they map to the site's `teamZh` / `teamJa` fields.
+const isMissingTranslation = (value) =>
+  value === undefined || value === null || value === "" || (Array.isArray(value) && value.length === 0);
+
+// ---------------------------------------------------------------------------
+// Artwork translations: `project-lang` tab (slug -> cn / hk / tw / jp fields).
+// English, Korean, photos and order come ONLY from Airtable `collections`; the
+// sheet only supplies the cn / hk / tw / jp translations. The `title (ref)`
+// column is a human reference and is never read.
+// ---------------------------------------------------------------------------
 const projectTranslationFields = [
-  { key: "titleZh", field: "titleZh" },
-  { key: "titleJa", field: "titleJa" },
-  { key: "clientZh", field: "teamZh" },
-  { key: "clientJa", field: "teamJa" },
-  { key: "mediumZh", field: "mediumZh", list: true },
-  { key: "mediumJa", field: "mediumJa", list: true },
-  { key: "tagsZh", field: "tagsZh", list: true },
-  { key: "tagsJa", field: "tagsJa", list: true },
-  { key: "descriptionZh", field: "descriptionZh" },
-  { key: "descriptionJa", field: "descriptionJa" },
-  { key: "middleDescriptionZh", field: "middleDescriptionZh" },
-  { key: "middleDescriptionJa", field: "middleDescriptionJa" },
-  { key: "bottomDescriptionZh", field: "bottomDescriptionZh" },
-  { key: "bottomDescriptionJa", field: "bottomDescriptionJa" },
-  { key: "personalWorkZh", field: "personalWorkZh" },
-  { key: "personalWorkJa", field: "personalWorkJa" },
+  { key: "titleCn", field: "titleCn" },
+  { key: "titleHk", field: "titleHk" },
+  { key: "titleTw", field: "titleTw" },
+  { key: "titleJp", field: "titleJp" },
+  { key: "teamCn", field: "teamCn" },
+  { key: "teamHk", field: "teamHk" },
+  { key: "teamTw", field: "teamTw" },
+  { key: "teamJp", field: "teamJp" },
+  { key: "mediumCn", field: "mediumCn", list: true },
+  { key: "mediumHk", field: "mediumHk", list: true },
+  { key: "mediumTw", field: "mediumTw", list: true },
+  { key: "mediumJp", field: "mediumJp", list: true },
+  { key: "tagsCn", field: "tagsCn", list: true },
+  { key: "tagsHk", field: "tagsHk", list: true },
+  { key: "tagsTw", field: "tagsTw", list: true },
+  { key: "tagsJp", field: "tagsJp", list: true },
+  { key: "descriptionCn", field: "descriptionCn" },
+  { key: "descriptionHk", field: "descriptionHk" },
+  { key: "descriptionTw", field: "descriptionTw" },
+  { key: "descriptionJp", field: "descriptionJp" },
+  { key: "middleDescriptionCn", field: "middleDescriptionCn" },
+  { key: "middleDescriptionHk", field: "middleDescriptionHk" },
+  { key: "middleDescriptionTw", field: "middleDescriptionTw" },
+  { key: "middleDescriptionJp", field: "middleDescriptionJp" },
+  { key: "bottomDescriptionCn", field: "bottomDescriptionCn" },
+  { key: "bottomDescriptionHk", field: "bottomDescriptionHk" },
+  { key: "bottomDescriptionTw", field: "bottomDescriptionTw" },
+  { key: "bottomDescriptionJp", field: "bottomDescriptionJp" },
+  { key: "personalWorkCn", field: "personalWorkCn" },
+  { key: "personalWorkHk", field: "personalWorkHk" },
+  { key: "personalWorkTw", field: "personalWorkTw" },
+  { key: "personalWorkJp", field: "personalWorkJp" },
 ];
 
+const projectLangColumns = [
+  { field: "titleCn", aliases: ["title cn", "title zh"] },
+  { field: "titleHk", aliases: ["title hk", "title tc"] },
+  { field: "titleTw", aliases: ["title tw"] },
+  { field: "titleJp", aliases: ["title jp", "title ja"] },
+  { field: "teamCn", aliases: ["client cn", "client zh", "team cn", "team zh"] },
+  { field: "teamHk", aliases: ["client hk", "client tc", "team hk", "team tc"] },
+  { field: "teamTw", aliases: ["client tw", "team tw"] },
+  { field: "teamJp", aliases: ["client jp", "client ja", "team jp", "team ja"] },
+  { field: "mediumCn", aliases: ["medium cn", "medium zh"], list: true },
+  { field: "mediumHk", aliases: ["medium hk", "medium tc"], list: true },
+  { field: "mediumTw", aliases: ["medium tw"], list: true },
+  { field: "mediumJp", aliases: ["medium jp", "medium ja"], list: true },
+  { field: "tagsCn", aliases: ["tags cn", "tags zh"], list: true },
+  { field: "tagsHk", aliases: ["tags hk", "tags tc"], list: true },
+  { field: "tagsTw", aliases: ["tags tw"], list: true },
+  { field: "tagsJp", aliases: ["tags jp", "tags ja"], list: true },
+  { field: "descriptionCn", aliases: ["description cn", "description zh"] },
+  { field: "descriptionHk", aliases: ["description hk", "description tc"] },
+  { field: "descriptionTw", aliases: ["description tw"] },
+  { field: "descriptionJp", aliases: ["description jp", "description ja"] },
+  { field: "middleDescriptionCn", aliases: ["middle description cn", "middle description zh"] },
+  { field: "middleDescriptionHk", aliases: ["middle description hk", "middle description tc"] },
+  { field: "middleDescriptionTw", aliases: ["middle description tw"] },
+  { field: "middleDescriptionJp", aliases: ["middle description jp", "middle description ja"] },
+  { field: "bottomDescriptionCn", aliases: ["bottom description cn", "bottom description zh"] },
+  { field: "bottomDescriptionHk", aliases: ["bottom description hk", "bottom description tc"] },
+  { field: "bottomDescriptionTw", aliases: ["bottom description tw"] },
+  { field: "bottomDescriptionJp", aliases: ["bottom description jp", "bottom description ja"] },
+  { field: "personalWorkCn", aliases: ["personal work cn", "personal work zh"] },
+  { field: "personalWorkHk", aliases: ["personal work hk", "personal work tc"] },
+  { field: "personalWorkTw", aliases: ["personal work tw"] },
+  { field: "personalWorkJp", aliases: ["personal work jp", "personal work ja"] },
+];
+
+const projectLangTranslations = (rows) => {
+  const translations = {};
+  for (const row of rows ?? []) {
+    const slug = rowText(row, "slug").trim();
+    if (!slug) continue;
+    const entry = {};
+    for (const { field, aliases, list } of projectLangColumns) {
+      const value = list ? splitSheetList(rowText(row, ...aliases)) : rowText(row, ...aliases);
+      if (!isMissingTranslation(value)) entry[field] = value;
+    }
+    if (Object.keys(entry).length > 0) translations[slug] = entry;
+  }
+  return translations;
+};
+
+// Field names used before the cn / hk / tw / jp rename (including the short
+// `tc` era), plus the old `client*` keys of the local fallback file (which map
+// to the site's `team*` fields).
+const legacyTranslationKeyAliases = {
+  titleZh: "titleCn", titleJa: "titleJp",
+  titleTc: "titleHk",
+  clientZh: "teamCn", clientJa: "teamJp", clientCn: "teamCn", clientJp: "teamJp",
+  clientTc: "teamHk", clientTw: "teamTw",
+  mediumZh: "mediumCn", mediumJa: "mediumJp", mediumTc: "mediumHk",
+  tagsZh: "tagsCn", tagsJa: "tagsJp", tagsTc: "tagsHk",
+  descriptionZh: "descriptionCn", descriptionJa: "descriptionJp", descriptionTc: "descriptionHk",
+  middleDescriptionZh: "middleDescriptionCn", middleDescriptionJa: "middleDescriptionJp", middleDescriptionTc: "middleDescriptionHk",
+  bottomDescriptionZh: "bottomDescriptionCn", bottomDescriptionJa: "bottomDescriptionJp", bottomDescriptionTc: "bottomDescriptionHk",
+  personalWorkZh: "personalWorkCn", personalWorkJa: "personalWorkJp", personalWorkTc: "personalWorkHk",
+};
+
+const normalizeTranslationEntry = (entry) => {
+  if (!entry || typeof entry !== "object") return null;
+  const next = {};
+  for (const [key, value] of Object.entries(entry)) {
+    if (legacyTranslationKeyAliases[key] || /Zh$|Ja$/.test(key)) continue;
+    next[key] = value;
+  }
+  for (const [key, value] of Object.entries(entry)) {
+    const target = legacyTranslationKeyAliases[key];
+    if (!target) continue;
+    if (isMissingTranslation(next[target]) && !isMissingTranslation(value)) next[target] = value;
+  }
+  return next;
+};
+
+// Fallback when the `project-lang` tab cannot be read: the repo file
+// `src/data/project-translations-zh-ja.json` (slug -> cn / hk / tw / jp fields).
 const readProjectTranslations = async () => {
   try {
     const existing = JSON.parse(await readFile(projectTranslationsPath, "utf8"));
-    return existing && typeof existing === "object" && !Array.isArray(existing) ? existing : {};
+    if (!existing || typeof existing !== "object" || Array.isArray(existing)) return {};
+    const normalized = {};
+    for (const [slug, entry] of Object.entries(existing)) {
+      const next = normalizeTranslationEntry(entry);
+      if (next) normalized[slug] = next;
+    }
+    return normalized;
   } catch {
     return {};
   }
 };
 
-const isMissingTranslation = (value) =>
-  value === undefined || value === null || value === "" || (Array.isArray(value) && value.length === 0);
+// Old JSON files in the repo still carry `*Zh` / `*Ja` field names. They are
+// folded into `*Cn` / `*Jp` when an existing JSON is reused without a fresh
+// sheet read, so only the new field names are ever written back.
+const legacyFieldAliases = {
+  titleZh: "titleCn", titleJa: "titleJp", titleTc: "titleHk",
+  descriptionZh: "descriptionCn", descriptionJa: "descriptionJp", descriptionTc: "descriptionHk",
+  middleDescriptionZh: "middleDescriptionCn", middleDescriptionJa: "middleDescriptionJp", middleDescriptionTc: "middleDescriptionHk",
+  bottomDescriptionZh: "bottomDescriptionCn", bottomDescriptionJa: "bottomDescriptionJp", bottomDescriptionTc: "bottomDescriptionHk",
+  teamZh: "teamCn", teamJa: "teamJp", teamTc: "teamHk",
+  personalWorkZh: "personalWorkCn", personalWorkJa: "personalWorkJp", personalWorkTc: "personalWorkHk",
+  tagsZh: "tagsCn", tagsJa: "tagsJp", tagsTc: "tagsHk",
+  mediumZh: "mediumCn", mediumJa: "mediumJp", mediumTc: "mediumHk",
+  introZh: "introCn", introJa: "introJp", introTc: "introHk",
+  postscriptZh: "postscriptCn", postscriptJa: "postscriptJp", postscriptTc: "postscriptHk",
+  aboutTitleZh: "aboutTitleCn", aboutTitleJa: "aboutTitleJp", aboutTitleTc: "aboutTitleHk",
+  organizationZh: "organizationCn", organizationJa: "organizationJp", organizationTc: "organizationHk",
+};
+
+const migrateLegacyFields = (value) => {
+  if (Array.isArray(value)) return value.map(migrateLegacyFields);
+  if (!value || typeof value !== "object") return value;
+  const next = {};
+  for (const [key, fieldValue] of Object.entries(value)) {
+    if (legacyFieldAliases[key]) continue;
+    next[key] = migrateLegacyFields(fieldValue);
+  }
+  for (const [legacyKey, currentKey] of Object.entries(legacyFieldAliases)) {
+    const legacyValue = value[legacyKey];
+    if (legacyValue === undefined) continue;
+    if (isMissingTranslation(next[currentKey]) && !isMissingTranslation(legacyValue)) {
+      next[currentKey] = migrateLegacyFields(legacyValue);
+    }
+  }
+  return next;
+};
 
 const applyProjectTranslations = (projects, translations) => {
   let matched = 0;
@@ -616,10 +839,10 @@ const applyProjectTranslations = (projects, translations) => {
     matched += 1;
     const next = { ...project };
     for (const { key, field, list } of projectTranslationFields) {
-      // A zh / ja value coming from Airtable always wins over the local file.
-      if (!isMissingTranslation(next[field])) continue;
       const value = list ? splitSheetList(translation[key]) : asText(translation[key]).trim();
       if (isMissingTranslation(value)) continue;
+      // Only the cn / hk / tw / jp translation fields are written here; the
+      // English, Korean, photo, category and order fields from Airtable stay untouched.
       next[field] = value;
     }
     return next;
@@ -629,7 +852,7 @@ const applyProjectTranslations = (projects, translations) => {
 
 const readExistingCv = async () => {
   try {
-    const existing = JSON.parse(await readFile(cvOutputPath, "utf8"));
+    const existing = migrateLegacyFields(JSON.parse(await readFile(cvOutputPath, "utf8")));
     return existing && typeof existing === "object" ? existing : {};
   } catch {
     return {};
@@ -639,7 +862,7 @@ const readExistingCv = async () => {
 const readExistingCollections = async () => {
   try {
     const existing = JSON.parse(await readFile(collectionsOutputPath, "utf8"));
-    return Array.isArray(existing) ? existing : [];
+    return Array.isArray(existing) ? migrateLegacyFields(existing) : [];
   } catch {
     return [];
   }
@@ -679,19 +902,35 @@ async function syncAirtable() {
   const isCI = Boolean(process.env.CI || process.env.GITHUB_ACTIONS);
   console.log(`\n[Sync] PORTFOLIO_TOKEN status: ${token ? `Found (length: ${token.length})` : "NOT FOUND"}`);
 
-  // 1. Google Sheet: text database for `cv` and `intro` only.
+  // 1. Google Sheet: text database for `cv`, `intro` and `project-lang`.
   let sheet = null;
   try {
     sheet = await loadGoogleSheets();
-    console.log(`✓ [Sync] Google Sheet loaded (cv: ${sheet.cvRows.length}, intro: ${sheet.introRows.length})`);
+    console.log(
+      `✓ [Sync] Google Sheet loaded (cv: ${sheet.cvRows.length}, intro: ${sheet.introRows.length}, project-lang: ${sheet.projectLangRows ? sheet.projectLangRows.length : 0})`
+    );
+    if (sheet.projectLangError) {
+      console.warn(`⚠️  [Sync] Could not read Google Sheet tab "project-lang": ${sheet.projectLangError.message}`);
+    }
   } catch (sheetError) {
     console.warn(`⚠️  [Sync] Could not read Google Sheet ${sheetId}: ${sheetError.message}`);
-    console.warn("ℹ️  [Sync] Keeping CV / intro from the existing JSON files.");
+    console.warn("ℹ️  [Sync] Keeping CV / intro / translations from the existing JSON files.");
   }
 
-  // 2. zh / ja artwork translations stored in the repo (no Sheet `projects` tab).
-  const translations = await readProjectTranslations();
-  console.log(`✓ [Sync] Project zh/ja translations loaded (${Object.keys(translations).length} slug(s)).`);
+  // 2. cn / hk / tw / jp artwork translations: the Google Sheet `project-lang` tab is
+  // the primary source; the repo file is the fallback when the tab is unavailable.
+  let translations;
+  let translationSource;
+  if (sheet?.projectLangRows) {
+    translations = projectLangTranslations(sheet.projectLangRows);
+    translationSource = "Google Sheet project-lang";
+  } else {
+    translations = await readProjectTranslations();
+    translationSource = "src/data/project-translations-zh-ja.json";
+  }
+  console.log(
+    `✓ [Sync] Project cn/hk/tw/jp translations loaded (${Object.keys(translations).length} slug(s) from ${translationSource}).`
+  );
 
   if (!token) {
     if (isCI) {
@@ -706,13 +945,14 @@ async function syncAirtable() {
 
     if (existsSync(outputPath)) {
       try {
-        const existing = JSON.parse(await readFile(outputPath, "utf8"));
+        const rawExisting = JSON.parse(await readFile(outputPath, "utf8"));
+        const existing = Array.isArray(rawExisting) ? migrateLegacyFields(rawExisting) : rawExisting;
         if (Array.isArray(existing) && existing.length > 0) {
           const merged = applyProjectTranslations(existing, translations);
           if (merged.matched > 0) {
             await writeFile(outputPath, `${JSON.stringify(merged.projects, null, 2)}\n`);
             console.log(
-              `✅ [Sync] Preserved ${existing.length} existing project(s) in airtable-projects.json and applied zh/ja translations to ${merged.matched} project(s).`
+              `✅ [Sync] Preserved ${existing.length} existing project(s) in airtable-projects.json and applied cn/hk/tw/jp translations to ${merged.matched} project(s).`
             );
           } else {
             console.log(`ℹ️  [Sync] Preserving ${existing.length} existing project(s) in airtable-projects.json.`);
@@ -770,7 +1010,7 @@ async function syncAirtable() {
     const translated = applyProjectTranslations(projects, translations);
     const outputProjects = translated.projects;
     console.log(
-      `✓ [Sync] Applied zh/ja translations to ${translated.matched}/${projects.length} project(s) (${translated.translationSlugs} slug(s) in project-translations-zh-ja.json).`
+      `✓ [Sync] Applied cn/hk/tw/jp translations to ${translated.matched}/${projects.length} project(s) (${translated.translationSlugs} slug(s) from ${translationSource}).`
     );
 
     await mkdir(path.dirname(outputPath), { recursive: true });

@@ -174,14 +174,18 @@ const Index = () => {
   const localizedIntro = pickLocalized(
     lang,
     cvContent.intro || designer.bio,
-    cvContent.introZh,
-    cvContent.introJa
+    cvContent.introCn,
+    cvContent.introHk,
+    cvContent.introTw,
+    cvContent.introJp
   );
   const localizedPostscript = pickLocalized(
     lang,
     cvContent.postscript,
-    cvContent.postscriptZh,
-    cvContent.postscriptJa
+    cvContent.postscriptCn,
+    cvContent.postscriptHk,
+    cvContent.postscriptTw,
+    cvContent.postscriptJp
   );
 
   return (
@@ -317,17 +321,17 @@ const Index = () => {
                               {localized ? (
                                 <div>
                                   <h4>
-                                    <span>{pickLocalized(lang, entry.title, entry.titleZh, entry.titleJa)}</span>
+                                    <span>{pickLocalized(lang, entry.title, entry.titleCn, entry.titleHk, entry.titleTw, entry.titleJp)}</span>
                                   </h4>
                                   <p>
                                     <span>
-                                      {pickLocalized(lang, entry.organization, entry.organizationZh, entry.organizationJa)}
+                                      {pickLocalized(lang, entry.organization, entry.organizationCn, entry.organizationHk, entry.organizationTw, entry.organizationJp)}
                                     </span>
                                   </p>
-                                  {pickLocalized(lang, entry.description, entry.descriptionZh, entry.descriptionJa) && (
+                                  {pickLocalized(lang, entry.description, entry.descriptionCn, entry.descriptionHk, entry.descriptionTw, entry.descriptionJp) && (
                                     <p className="about-cv-description">
                                       <span>
-                                        {pickLocalized(lang, entry.description, entry.descriptionZh, entry.descriptionJa)}
+                                        {pickLocalized(lang, entry.description, entry.descriptionCn, entry.descriptionHk, entry.descriptionTw, entry.descriptionJp)}
                                       </span>
                                     </p>
                                   )}

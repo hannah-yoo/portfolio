@@ -1,23 +1,25 @@
 # Airtable · Google Sheet 콘텐츠 관리 가이드
 
-사이트는 빌드할 때 **작품(projects)의 글·사진·순서·분류는 모두 Airtable `collections`**에서, **CV와 소개(`intro`)·분야 설명 글은 Google Sheet**에서 읽는다. 작품의 중국어·일본어 번역만 저장소 안의 `src/data/project-translations-zh-ja.json`에 함께 보관한다. 브라우저는 Airtable이나 Google Sheet에 직접 연결하지 않는다.
+사이트는 빌드할 때 **작품(projects)의 영문·한국어 글·사진·순서·분류는 모두 Airtable `collections`**에서, **CV·소개(`intro`)·작품 다국어 번역(`project-lang`, cn/hk/tw/jp)은 Google Sheet**에서 읽는다. 브라우저는 Airtable이나 Google Sheet에 직접 연결하지 않는다.
 
-## Google Sheet 데이터베이스 (`cv` · `intro` 텍스트)
+## Google Sheet 데이터베이스 (`cv` · `intro` · `project-lang`)
 
 - 스프레드시트 ID: `1rVz650MRdZYBrJ2hRc6OZKyToFWlKnPh-RhWhufHxus` (계정 `svnnynightsw@gmail.com`)
 - 주소: https://docs.google.com/spreadsheets/d/1rVz650MRdZYBrJ2hRc6OZKyToFWlKnPh-RhWhufHxus/edit
 - 공유: 링크가 있는 모든 사용자에게 보기 권한(파일 검색 노출은 끔). 빌드가 인증 없이 CSV로 읽으므로 이 공유 설정을 끄면 시트 동기화가 실패하고 저장소에 이미 들어 있는 `src/data/airtable-cv.json`·`airtable-collections.json` 값을 그대로 유지한다.
-- 탭: `cv`, `intro` (작품 글은 시트가 아니라 아래 Airtable `collections`에서 관리한다)
+- 탭: `cv`, `intro`, `project-lang` (작품의 영문·한국어 글·사진·순서·분류는 시트가 아니라 Airtable `collections`에서 관리한다)
+- 지원 언어 코드: `cn`(간체 중국어) · `hk`(홍콩 광동어·번체) · `tw`(대만 번체) · `jp`(일본어)
+- 빌드는 gviz CSV를 `headers=1`로 읽는다. 첫 행을 헤더로 고정하는 옵션이 없으면 gviz가 cv 탭의 첫 데이터 몇 줄을 열 제목에 합쳐 버리는 경우가 있어서다.
 
 ### `cv` 탭 — CV 항목
 
 | 열 | 내용 |
 | --- | --- |
-| `project name` / `project ko` / `project zh` / `project ja` | 활동명 (영문·한국어·중국어·일본어) |
+| `project name` / `project ko` / `project cn` / `project hk` / `project tw` / `project jp` | 활동명 (영문·한국어·간체 중국어·홍콩 번체·대만 번체·일본어) |
 | `category` | `Education`, `Professional Experience`, `Exhibition` 등. About 페이지에서 학력·업무경험·전시·기타 섹션으로 묶인다 |
 | `project term` | 연도 또는 기간 |
-| `organization` / `organization ko` / `organization zh` / `organization ja` | 기관·회사·학교 |
-| `description` / `description ko` / `description zh` / `description ja` | 상세 설명 |
+| `organization` / `organization ko` / `organization cn` / `organization hk` / `organization tw` / `organization jp` | 기관·회사·학교 |
+| `description` / `description ko` / `description cn` / `description hk` / `description tw` / `description jp` | 상세 설명 |
 
 ### `intro` 탭 — 소개와 분야 설명
 
@@ -26,28 +28,32 @@
 | 열 | 내용 |
 | --- | --- |
 | `key` | `about`, `design`, `fine-arts`, `photography-video` |
-| `title` / `title ko` / `title zh` / `title ja` | 메뉴·분야 제목. `about` 행의 제목은 상단 메뉴의 About 이름이 된다 |
-| `description` / `description ko` / `description zh` / `description ja` | `about` 행은 프로필 소개, 나머지 행은 분야 설명 |
-| `postscript` / `postscript ko` / `postscript zh` / `postscript ja` | `about` 행의 추가 소개 문구 |
+| `title` / `title ko` / `title cn` / `title hk` / `title tw` / `title jp` | 메뉴·분야 제목. `about` 행의 제목은 상단 메뉴의 About 이름이 된다 |
+| `description` / `description ko` / `description cn` / `description hk` / `description tw` / `description jp` | `about` 행은 프로필 소개, 나머지 행은 분야 설명 |
+| `postscript` / `postscript ko` / `postscript cn` / `postscript hk` / `postscript tw` / `postscript jp` | `about` 행의 추가 소개 문구 |
 
-### 작품 중국어·일본어 번역 (`src/data/project-translations-zh-ja.json`)
+### `project-lang` 탭 — 작품 번역 (cn · hk · tw · jp)
 
-작품의 영문·한국어 글, 사진, 순서는 Airtable `collections`가 유일한 원본이다. 中文·日本語 모드에 보여 줄 작품 번역만 저장소의 `src/data/project-translations-zh-ja.json`에 `slug`를 키로 두고 관리한다. (예전 Google Sheet `projects` 탭에 있던 zh·ja 칸을 옮겨 둔 파일로, 빌드할 때 `scripts/sync-airtable.mjs`가 `src/data/airtable-projects.json`에 보조 병합한다.)
+작품의 영문·한국어 글, 사진, 분류, 순서는 Airtable `collections`가 유일한 원본이다. 제목·클라이언트·매체·태그·설명·개인 작업 문구의 번역만 `project-lang` 탭에 `slug`를 키로 두고 관리한다.
 
-| 키 | 내용 | 사이트 필드 |
+| 열 | 내용 | 사이트 필드 |
 | --- | --- | --- |
-| `titleZh` / `titleJa` | 작품 제목 | `titleZh` / `titleJa` |
-| `clientZh` / `clientJa` | 클라이언트·협업 정보 | `teamZh` / `teamJa` |
-| `mediumZh` / `mediumJa` | 매체. 배열 또는 쉼표로 구분한 문자열 | `mediumZh` / `mediumJa` |
-| `tagsZh` / `tagsJa` | 태그. 배열 또는 쉼표로 구분한 문자열 | `tagsZh` / `tagsJa` |
-| `descriptionZh` / `descriptionJa` | 설명 블록 1 | `descriptionZh` / `descriptionJa` |
-| `middleDescriptionZh` / `middleDescriptionJa` | 설명 블록 2 | `middleDescriptionZh` / `middleDescriptionJa` |
-| `bottomDescriptionZh` / `bottomDescriptionJa` | 설명 블록 3 | `bottomDescriptionZh` / `bottomDescriptionJa` |
-| `personalWorkZh` / `personalWorkJa` | 개인 작업·졸업작품·협업 표시 | `personalWorkZh` / `personalWorkJa` |
+| `slug` | 작품 slug | `slug` |
+| `title (ref)` | 사람이 보기 위한 참고용 영문 제목. 빌드는 읽지 않는다 | (없음) |
+| `title cn` / `title hk` / `title tw` / `title jp` | 작품 제목 | `titleCn` / `titleHk` / `titleTw` / `titleJp` |
+| `client cn` / `client hk` / `client tw` / `client jp` | 클라이언트·협업 정보 | `teamCn` / `teamHk` / `teamTw` / `teamJp` |
+| `medium cn` / `medium hk` / `medium tw` / `medium jp` | 매체. 쉼표로 구분 | `mediumCn` / `mediumHk` / `mediumTw` / `mediumJp` |
+| `tags cn` / `tags hk` / `tags tw` / `tags jp` | 태그. 쉼표로 구분, 영문 `tags`와 같은 순서 | `tagsCn` / `tagsHk` / `tagsTw` / `tagsJp` |
+| `description cn` / `description hk` / `description tw` / `description jp` | 설명 블록 1 (제목 옆 정보 칸) | `descriptionCn` / `descriptionHk` / `descriptionTw` / `descriptionJp` |
+| `middle description cn` / `middle description hk` / `middle description tw` / `middle description jp` | 설명 블록 2 (상세 이미지 가운데) | `middleDescriptionCn` / `middleDescriptionHk` / `middleDescriptionTw` / `middleDescriptionJp` |
+| `bottom description cn` / `bottom description hk` / `bottom description tw` / `bottom description jp` | 설명 블록 3 (마지막 이미지 뒤) | `bottomDescriptionCn` / `bottomDescriptionHk` / `bottomDescriptionTw` / `bottomDescriptionJp` |
+| `personal work cn` / `personal work hk` / `personal work tw` / `personal work jp` | 개인 작업·졸업작품·협업 표시 | `personalWorkCn` / `personalWorkHk` / `personalWorkTw` / `personalWorkJp` |
 
 - 값이 없는 칸은 사이트에서 영문 값으로 대신 표시된다.
-- Airtable `collections` 레코드에 같은 뜻의 zh·ja 필드(`title zh`, `client zh` 등)가 값과 함께 있으면 Airtable 값이 우선한다. 비어 있을 때만 이 파일의 값이 채워진다.
-- 새 작품을 추가할 때는 Airtable `collections`에 사진과 함께 추가하고, 중국어·일본어까지 보여 주려면 이 파일에 같은 `slug` 항목을 추가한다.
+- `project-lang` 탭은 **cn · hk · tw · jp 번역만** 덮어쓴다. Airtable `collections`의 `title`, `title ko`, `description`, `description ko`, `client`, `medium`, `tags`, 사진, `category`, 순서는 절대 건드리지 않는다.
+- 시트 `project-lang` 탭을 읽지 못하면(공유 해제·탭 삭제 등) 저장소의 `src/data/project-translations-zh-ja.json`(slug -> `titleCn`/`titleHk`/`titleTw`/`titleJp` … 같은 구조)으로 폴백한다.
+- 하위 호환: 예전 열 이름 `zh` / `ja` / `tc`도 읽는다(`zh`→`cn`, `ja`→`jp`, `tc`→`hk`).
+- 새 작품을 추가할 때는 Airtable `collections`에 사진과 함께 추가하고, 번역까지 보여 주려면 이 탭에 같은 `slug` 행을 추가한다.
 
 ## Airtable 테이블
 
@@ -110,10 +116,10 @@ AIRTABLE_TABLE_NAME=collections
 AIRTABLE_VIEW_ID=viwraXnT87X1NKzpC
 ```
 
-로컬에서 `npm run sync`(또는 `npm run build`)를 실행하면 Google Sheet의 `cv`·`intro` 탭을 먼저 읽고, 이어서 Airtable에서 작품 데이터를 받아 `src/data/airtable-projects.json`, `src/data/airtable-cv.json`, `src/data/airtable-collections.json`을 갱신한다. `airtable-projects.json`에는 `src/data/project-translations-zh-ja.json`의 zh·ja 번역을 보조 병합한다. 스크립트는 Airtable 레코드나 시트를 수정하지 않는다.
+로컬에서 `npm run sync`(또는 `npm run build`)를 실행하면 Google Sheet의 `cv`·`intro`·`project-lang` 탭을 먼저 읽고, 이어서 Airtable에서 작품 데이터를 받아 `src/data/airtable-projects.json`, `src/data/airtable-cv.json`, `src/data/airtable-collections.json`을 갱신한다. `airtable-projects.json`에는 `project-lang` 탭의 cn·hk·tw·jp 번역이 들어가고, 시트를 읽지 못하면 `src/data/project-translations-zh-ja.json`의 번역을 보조 병합한다. 스크립트는 Airtable 레코드나 시트를 수정하지 않는다.
 
-`PORTFOLIO_TOKEN`이 없는 로컬에서는 Airtable에 접속하지 않고 기존 `airtable-projects.json`의 사진·구조를 그대로 둔 채 zh·ja 번역만 보완 병합한다. GitHub Actions에서는 Airtable 최신 글·사진·순서에 zh·ja 번역을 보완 병합한다. 시트 공유가 풀려 시트를 읽지 못하면 CV·소개는 저장소에 이미 들어 있는 `src/data/airtable-cv.json`·`src/data/airtable-collections.json` 값을 그대로 유지한다. 빌드는 Airtable `collections`만 읽고, 삭제된 `cv`·`intro` 테이블은 호출하지 않는다.
+`PORTFOLIO_TOKEN`이 없는 로컬에서는 Airtable에 접속하지 않고 기존 `airtable-projects.json`의 사진·구조를 그대로 둔 채 cn·hk·tw·jp 번역만 보완 병합한다. GitHub Actions에서는 Airtable 최신 글·사진·순서에 cn·hk·tw·jp 번역을 보완 병합한다. 시트 공유가 풀려 시트를 읽지 못하면 CV·소개는 저장소에 이미 들어 있는 `src/data/airtable-cv.json`·`src/data/airtable-collections.json` 값을 그대로 유지하고, 번역은 `src/data/project-translations-zh-ja.json`을 쓴다. 빌드는 Airtable `collections`만 읽고, 삭제된 `cv`·`intro` 테이블은 호출하지 않는다.
 
 GitHub Actions 배포 workflow도 위 테이블 이름을 사용한다. GitHub 저장소의 Actions secret에 `PORTFOLIO_TOKEN`을 설정한다. 배포는 `main`에 푸시할 때와 매시간 예약(`cron: "15 * * * *"`)으로 자동 실행된다.
 
-Google Sheet(`cv`·`intro` 탭)나 Airtable `collections`를 고친 뒤 바로 반영하고 싶으면 GitHub Actions에서 `Build and deploy portfolio` workflow를 수동 실행(`workflow_dispatch`)한다. 배포에는 보통 1–2분이 걸린다.
+Google Sheet(`cv`·`intro`·`project-lang` 탭)나 Airtable `collections`를 고친 뒤 바로 반영하고 싶으면 GitHub Actions에서 `Build and deploy portfolio` workflow를 수동 실행(`workflow_dispatch`)한다. 배포에는 보통 1–2분이 걸린다.

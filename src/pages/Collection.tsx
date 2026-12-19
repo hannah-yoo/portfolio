@@ -24,7 +24,9 @@ const WorkCard = ({ project, index }: { project: Project; index: number }) => {
   const prefersReducedMotion = useReducedMotion();
   const websiteUrl = getProjectWebsiteUrl(project);
   const { lang, localized } = useLanguage();
-  const title = localized ? pickLocalized(lang, project.title, project.titleZh, project.titleJa) : project.title;
+  const title = localized
+    ? pickLocalized(lang, project.title, project.titleCn, project.titleHk, project.titleTw, project.titleJp)
+    : project.title;
   const subtitle = localized ? project.subtitle || "" : project.subtitle;
 
   return (
@@ -117,8 +119,10 @@ const Collection = ({ kind }: CollectionProps) => {
             (projectTag) => normalizeTag(projectTag) === normalizeTag(tag)
           ) ?? -1;
           if (index < 0) return undefined;
-          if (lang === "zh") return project.tagsZh?.[index];
-          if (lang === "ja") return project.tagsJa?.[index];
+          if (lang === "cn") return project.tagsCn?.[index];
+          if (lang === "hk") return project.tagsHk?.[index];
+          if (lang === "tw") return project.tagsTw?.[index];
+          if (lang === "jp") return project.tagsJp?.[index];
           return project.tagsKo?.[index];
         })
         .find(Boolean)
@@ -148,12 +152,21 @@ const Collection = ({ kind }: CollectionProps) => {
 
   const collectionTitle = details?.title;
   const collectionTitleKo = details?.titleKo;
-  const collectionTitleLocalized = pickLocalized(lang, details?.title, details?.titleZh, details?.titleJa);
+  const collectionTitleLocalized = pickLocalized(
+    lang,
+    details?.title,
+    details?.titleCn,
+    details?.titleHk,
+    details?.titleTw,
+    details?.titleJp
+  );
   const collectionDescriptionLocalized = pickLocalized(
     lang,
     details?.description,
-    details?.descriptionZh,
-    details?.descriptionJa
+    details?.descriptionCn,
+    details?.descriptionHk,
+    details?.descriptionTw,
+    details?.descriptionJp
   );
 
   return (
