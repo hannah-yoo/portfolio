@@ -9,7 +9,7 @@ import { cn, resolveAssetUrl } from "@/lib/utils";
 import { Project } from "@/types";
 import { ProjectImageFrame } from "@/components/projects/ProjectImageFrame";
 import { ImageLightbox, type LightboxImage } from "@/components/projects/ImageLightbox";
-import { ArrowUpRight, ZoomIn } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PortfolioFooter } from "@/components/navigation/PortfolioChrome";
 import { getProjectWebsiteUrl, removeProjectWebsiteUrl } from "@/lib/projectWebsite";
 import { bilingualLayoutClass } from "@/lib/bilingual";
@@ -779,9 +779,6 @@ const ProjectHeroImage = ({
             if (width > 0 && height > 0) setAspectRatio(width / height);
           }}
         />
-        <span className="project-image-zoom" aria-hidden="true">
-          <ZoomIn />
-        </span>
       </button>
     </div>
   );
@@ -835,9 +832,6 @@ const ProjectImage = ({ src, alt, caption, aspectRatio, onOpen }: ProjectImagePr
               />
             ) : null}
           </div>
-          <span className="project-image-zoom" aria-hidden="true">
-            <ZoomIn />
-          </span>
         </button>
       </div>
       {caption && (

@@ -1499,7 +1499,9 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   height: auto;
 }
 
-/* Every hero and gallery image can be opened in the lightbox. */
+/* Every hero and gallery image can be opened in the lightbox. The photos stay
+   uncovered; the zoom affordance is a high-contrast custom cursor (white lens
+   with black outline and plus) that reads on both dark and light photos. */
 .project-image-open {
   position: relative;
   display: block;
@@ -1510,62 +1512,19 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   color: inherit;
   font: inherit;
   text-align: inherit;
-  cursor: zoom-in;
+  cursor:
+    url("./assets/cursors/zoom-in.svg") 12 12,
+    url("./assets/cursors/zoom-in-32.png") 12 12,
+    zoom-in;
 }
 
 .project-image-open:disabled {
   cursor: default;
 }
 
-.project-image-open:disabled .project-image-zoom {
-  display: none;
-}
-
 .project-image-open:focus-visible {
   outline: 2px solid var(--portfolio-foreground);
   outline-offset: 4px;
-}
-
-/* Magnifier badge on hero and gallery images. Kept visible at every size,
-   including touch screens, so the zoom affordance reads at a glance. */
-.project-image-zoom {
-  position: absolute;
-  z-index: 2;
-  top: clamp(10px, 1.1vw, 16px);
-  right: clamp(10px, 1.1vw, 16px);
-  display: grid;
-  width: clamp(38px, 3vw, 44px);
-  height: clamp(38px, 3vw, 44px);
-  place-items: center;
-  border: 1px solid rgb(255 255 255 / 55%);
-  border-radius: 50%;
-  background: rgb(18 18 18 / 46%);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: hsl(0 0% 100%);
-  box-shadow: 0 6px 18px rgb(0 0 0 / 24%);
-  pointer-events: none;
-  transition:
-    transform 180ms ease,
-    background-color 180ms ease,
-    box-shadow 180ms ease;
-}
-
-.project-image-zoom svg {
-  width: clamp(18px, 1.5vw, 22px);
-  height: clamp(18px, 1.5vw, 22px);
-  stroke-width: 2.1;
-}
-
-.project-image-open:hover .project-image-zoom,
-.project-image-open:focus-visible .project-image-zoom {
-  background: rgb(18 18 18 / 64%);
-  box-shadow: 0 8px 22px rgb(0 0 0 / 32%);
-  transform: scale(1.08);
-}
-
-.project-image-open:active .project-image-zoom {
-  transform: scale(0.96);
 }
 
 .project-hero-image > .project-image-open {
@@ -2275,11 +2234,17 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   overflow: hidden;
   padding: 8px clamp(56px, 8vw, 120px) 24px;
   touch-action: none;
-  cursor: zoom-in;
+  cursor:
+    url("./assets/cursors/zoom-in.svg") 12 12,
+    url("./assets/cursors/zoom-in-32.png") 12 12,
+    zoom-in;
 }
 
 .lightbox-stage.is-zoomed {
-  cursor: grab;
+  cursor:
+    url("./assets/cursors/zoom-out.svg") 12 12,
+    url("./assets/cursors/zoom-out-32.png") 12 12,
+    zoom-out;
 }
 
 .lightbox-stage.is-dragging {
