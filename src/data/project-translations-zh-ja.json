@@ -1,0 +1,314 @@
+{
+  "wardrobes-spaces-documents": {
+    "titleZh": "衣橱、庭院、文书",
+    "titleJa": "箪笥、庭、文書",
+    "tagsZh": [
+      "编辑设计",
+      "立体制作"
+    ],
+    "tagsJa": [
+      "エディトリアルデザイン",
+      "立体物制作"
+    ],
+    "personalWorkZh": "视觉传达设计专业 学士学位毕业作品",
+    "personalWorkJa": "視覚デザイン専攻 学士学位卒業制作"
+  },
+  "field-notes-on-gwanak": {
+    "titleZh": "冠岳观察笔记",
+    "titleJa": "冠岳観察ノート",
+    "clientZh": "首尔青年中心 冠岳",
+    "clientJa": "ソウル青年センター 冠岳",
+    "tagsZh": [
+      "编辑设计"
+    ],
+    "tagsJa": [
+      "エディトリアルデザイン"
+    ]
+  },
+  "birthday-cafe-pop-up": {
+    "titleZh": "生日咖啡厅快闪",
+    "titleJa": "バースデーカフェ ポップアップ",
+    "clientZh": "粉丝站 Aerod",
+    "clientJa": "ファンサイト「Aerod」",
+    "tagsZh": [
+      "平面设计"
+    ],
+    "tagsJa": [
+      "グラフィックデザイン"
+    ]
+  },
+  "up": {
+    "titleZh": "UP",
+    "titleJa": "UP",
+    "tagsZh": [
+      "网页设计"
+    ],
+    "tagsJa": [
+      "ウェブデザイン"
+    ],
+    "descriptionZh": "https://hannah-yoo.github.io/up/",
+    "descriptionJa": "https://hannah-yoo.github.io/up/",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "indie-novel-doggy-b": {
+    "titleZh": "独立小说「Doggy B****」",
+    "titleJa": "インディー小説「Doggy B****」",
+    "clientZh": "作家 Boksun",
+    "clientJa": "著者 ボクスン",
+    "tagsZh": [
+      "编辑设计",
+      "产品设计"
+    ],
+    "tagsJa": [
+      "エディトリアルデザイン",
+      "プロダクトデザイン"
+    ]
+  },
+  "floorings": {
+    "titleZh": "无名地板革",
+    "titleJa": "名もなきビニール床材",
+    "tagsZh": [
+      "网页设计"
+    ],
+    "tagsJa": [
+      "ウェブデザイン"
+    ],
+    "descriptionZh": "https://hannah-yoo.github.io/flooring/",
+    "descriptionJa": "https://hannah-yoo.github.io/flooring/",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "found-in-eurasia": {
+    "titleZh": "欧亚大陆拾遗",
+    "titleJa": "ユーラシアで見つけたもの",
+    "clientZh": "首尔大学 韩国语文学研究所",
+    "clientJa": "ソウル大学校 韓国語文学研究所",
+    "tagsZh": [
+      "字体排印"
+    ],
+    "tagsJa": [
+      "タイポグラフィ"
+    ],
+    "descriptionZh": "多语言字体设计",
+    "descriptionJa": "多言語のレタリング"
+  },
+  "frozen-pollock-fisheries": {
+    "titleZh": "冻明太鱼水产",
+    "titleJa": "冷凍スケトウダラ水産",
+    "tagsZh": [
+      "插画",
+      "产品设计"
+    ],
+    "tagsJa": [
+      "イラストレーション",
+      "プロダクトデザイン"
+    ],
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "derinkuyu": {
+    "titleZh": "代林库尤",
+    "titleJa": "デリンクユ",
+    "clientZh": "独立乐队 Stay at home",
+    "clientJa": "インディーバンド Stay at home",
+    "tagsZh": [
+      "插画"
+    ],
+    "tagsJa": [
+      "イラストレーション"
+    ]
+  },
+  "power-up-in-hk-seoul": {
+    "titleZh": "Power up in 香港&首尔",
+    "titleJa": "Power up in 香港＆ソウル",
+    "tagsZh": [
+      "海报设计"
+    ],
+    "tagsJa": [
+      "ポスターデザイン"
+    ],
+    "personalWorkZh": "与香港理工大学设计学院合作",
+    "personalWorkJa": "香港理工大学デザイン学部とのコラボレーション"
+  },
+  "sincere-letters": {
+    "titleZh": "倾注真心的信纸",
+    "titleJa": "真心を込めた便箋",
+    "tagsZh": [
+      "文创设计"
+    ],
+    "tagsJa": [
+      "グッズデザイン"
+    ],
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "abstracted-things": {
+    "titleZh": "抽象之物",
+    "titleJa": "抽象したものたち",
+    "tagsZh": [
+      "版画"
+    ],
+    "tagsJa": [
+      "版画"
+    ],
+    "descriptionZh": "布面丝网印刷",
+    "descriptionJa": "キャンバスにシルクスクリーン",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "verb-drwaings": {
+    "titleZh": "动词素描",
+    "titleJa": "動詞ドローイング",
+    "tagsZh": [
+      "素描"
+    ],
+    "tagsJa": [
+      "ドローイング"
+    ],
+    "descriptionZh": "纸上木炭与孔泰笔",
+    "descriptionJa": "紙に木炭とコンテ",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "floral-bier-carrier": {
+    "titleZh": "花饰丧舆·背架",
+    "titleJa": "花飾りの喪輿・背負い台",
+    "tagsZh": [
+      "立体装置"
+    ],
+    "tagsJa": [
+      "立体インスタレーション"
+    ],
+    "descriptionZh": "综合材料",
+    "descriptionJa": "ミクストメディア",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "figure-drawings": {
+    "titleZh": "人物素描",
+    "titleJa": "人物ドローイング",
+    "tagsZh": [
+      "素描"
+    ],
+    "tagsJa": [
+      "ドローイング"
+    ],
+    "descriptionZh": "纸上铅笔",
+    "descriptionJa": "紙に鉛筆",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "life-drawings": {
+    "titleZh": "动物素描",
+    "titleJa": "動物ドローイング",
+    "tagsZh": [
+      "素描"
+    ],
+    "tagsJa": [
+      "ドローイング"
+    ],
+    "descriptionZh": "纸上铅笔",
+    "descriptionJa": "紙に鉛筆",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "pour-drawings": {
+    "titleZh": "泼洒的素描",
+    "titleJa": "注いだドローイング",
+    "tagsZh": [
+      "素描"
+    ],
+    "tagsJa": [
+      "ドローイング"
+    ],
+    "descriptionZh": "纸上铅笔",
+    "descriptionJa": "紙に鉛筆",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "gwangalli-busan-kr": {
+    "titleZh": "釜山 广安里",
+    "titleJa": "釜山・広安里",
+    "tagsZh": [
+      "摄影"
+    ],
+    "tagsJa": [
+      "写真"
+    ],
+    "descriptionZh": "纸上照片转印与拉伸喷墨胶片",
+    "descriptionJa": "紙に写真転写とインクジェットフィルムの伸張",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "seafood-market-sokcho-kr": {
+    "titleZh": "束草 水产市场",
+    "titleJa": "束草 水産市場",
+    "tagsZh": [
+      "摄影"
+    ],
+    "tagsJa": [
+      "写真"
+    ],
+    "descriptionZh": "纸上照片转印与拉伸喷墨胶片",
+    "descriptionJa": "紙に写真転写とインクジェットフィルムの伸張",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "sticker-drawings": {
+    "titleZh": "贴纸素描",
+    "titleJa": "ステッカードローイング",
+    "tagsZh": [
+      "素描"
+    ],
+    "tagsJa": [
+      "ドローイング"
+    ],
+    "descriptionZh": "纸上木炭与孔泰笔",
+    "descriptionJa": "紙に木炭とコンテ",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "fish-market": {
+    "titleZh": "水产市场",
+    "titleJa": "水産市場",
+    "tagsZh": [
+      "版画"
+    ],
+    "tagsJa": [
+      "版画"
+    ],
+    "descriptionZh": "纸上丝网版画",
+    "descriptionJa": "紙にシルクスクリーン",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "nobody-home": {
+    "titleZh": "无人之家",
+    "titleJa": "ノーバディ・ホーム",
+    "tagsZh": [
+      "编辑设计"
+    ],
+    "tagsJa": [
+      "エディトリアルデザイン"
+    ],
+    "descriptionZh": "书籍艺术",
+    "descriptionJa": "ブックアート",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  },
+  "scene-of-husks": {
+    "titleZh": "空壳的场景",
+    "titleJa": "殻の場面",
+    "tagsZh": [
+      "版画"
+    ],
+    "tagsJa": [
+      "版画"
+    ],
+    "descriptionZh": "拼贴版画",
+    "descriptionJa": "コラグラフ",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
+  }
+}

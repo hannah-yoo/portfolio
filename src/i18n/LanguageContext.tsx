@@ -11,8 +11,8 @@ import {
 /**
  * The portfolio's three language modes:
  * - `default`: the bilingual Korean + English layout the site has always shown.
- * - `zh`: Simplified Chinese (texts come from the Google Sheet `zh` columns).
- * - `ja`: Japanese (texts come from the Google Sheet `ja` columns).
+ * - `zh`: Simplified Chinese (CV / intro from the Google Sheet `zh` columns; artwork text from `project-translations-zh-ja.json`).
+ * - `ja`: Japanese (CV / intro from the Google Sheet `ja` columns; artwork text from `project-translations-zh-ja.json`).
  */
 export type LanguageMode = "default" | "zh" | "ja";
 
