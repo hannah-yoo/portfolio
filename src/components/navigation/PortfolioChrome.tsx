@@ -45,7 +45,7 @@ const LanguageSwitch = () => {
 
 export const PortfolioHeader = () => {
   const { pathname } = useLocation();
-  const { lang } = useLanguage();
+  const { lang, localized } = useLanguage();
   const activePath = pathname === "/about" || pathname === "/cv" ? "/" : pathname;
   const prefersReducedMotion = useReducedMotion();
   const activeIndex = navigationItems.findIndex(({ to }) => to === activePath);
@@ -92,7 +92,14 @@ export const PortfolioHeader = () => {
       const linkBounds = activeLink.getBoundingClientRect();
       const delta = navBounds.left + navBounds.width / 2 - (linkBounds.left + linkBounds.width / 2);
       const currentOffset = new DOMMatrixReadOnly(getComputedStyle(track).transform).m41;
-      setOffset(currentOffset + delta);
+      let nextOffset = currentOffset + delta;
+      if (localized) {
+        // Translated menu labels are longer; when the whole menu fits inside the
+        // header, keep every tab in view instead of centring one past the edge.
+        const slack = Math.max(0, (navBounds.width - track.scrollWidth) / 2);
+        nextOffset = Math.min(slack, Math.max(-slack, nextOffset));
+      }
+      setOffset(nextOffset);
     };
 
     centerActiveLink();
@@ -105,7 +112,7 @@ export const PortfolioHeader = () => {
       observer.disconnect();
       window.removeEventListener("resize", centerActiveLink);
     };
-  }, [activePath, lang]);
+  }, [activePath, lang, localized]);
 
   const renderLink = (
     { key, to }: (typeof navigationItems)[number],
