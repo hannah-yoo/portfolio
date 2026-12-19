@@ -30,12 +30,9 @@ const token = rawToken.trim().replace(/^["']|["']$/g, "");
 const baseId = process.env.AIRTABLE_BASE_ID || "app1rO1j6Asf3Ltjp";
 const tableName = process.env.AIRTABLE_TABLE_NAME || "collections";
 const airtableViewId = process.env.AIRTABLE_VIEW_ID || "viwraXnT87X1NKzpC";
-const cvViewId = process.env.AIRTABLE_CV_VIEW_ID || "Grid view";
 const outputPath = path.join(rootDir, "src", "data", "airtable-projects.json");
 const collectionsOutputPath = path.join(rootDir, "src", "data", "airtable-collections.json");
-const cvTableName = process.env.AIRTABLE_CV_TABLE_NAME || "cv";
 const cvOutputPath = path.join(rootDir, "src", "data", "airtable-cv.json");
-const introTableName = process.env.AIRTABLE_INTRO_TABLE_NAME || "intro";
 const sheetId =
   process.env.PORTFOLIO_SHEET_ID || "1rVz650MRdZYBrJ2hRc6OZKyToFWlKnPh-RhWhufHxus";
 // Chinese / Japanese artwork text kept in the repo. English, Korean, photos and
@@ -186,81 +183,6 @@ const asImagePosition = (value) => {
   return Number.isInteger(position) && position >= 0 ? position : undefined;
 };
 
-const cvFieldAliases = {
-  intro: ["intro", "introduction", "about", "about me", "bio", "bibliography", "소개", "자기소개"],
-  introKo: ["intro ko", "intro korean", "korean intro", "intro kr", "소개 한국어", "한국어 소개"],
-  postscript: ["postscript", "post script", "ps", "closing", "맺음말", "추가 소개"],
-  postscriptKo: ["postscript ko", "postscript korean", "korean postscript", "postscript kr", "추가 소개 한국어", "맺음말 한국어"],
-  year: ["project term", "year", "years", "period", "term", "date", "dates", "timeline", "연도", "기간", "날짜", "연월", "재직 기간", "활동 기간"],
-  title: [
-    "project name",
-    "project",
-    "project title",
-    "title",
-    "title en",
-    "title english",
-    "english title",
-    "role",
-    "position",
-    "degree",
-    "program",
-    "programme",
-    "activity",
-    "name",
-    "제목",
-    "영문 제목",
-    "직함",
-    "직무",
-    "학위",
-    "과정",
-    "프로그램",
-    "활동",
-    "활동명",
-    "이름",
-  ],
-  titleKo: ["title ko", "project ko", "project korean", "project kr", "project name ko", "project name korean", "project name kr", "title korean", "korean title", "title kr", "직함 한국어", "활동 한국어", "제목 한국어", "한국어 제목"],
-  organization: [
-    "organization",
-    "organisation",
-    "organization name",
-    "organization en",
-    "organization english",
-    "company",
-    "school",
-    "university",
-    "institution",
-    "client",
-    "employer",
-    "기관",
-    "기관명",
-    "회사",
-    "회사명",
-    "학교",
-    "학교명",
-    "소속",
-    "소속 기관",
-  ],
-  organizationKo: ["organization ko", "organization korean", "korean organization", "organization kr", "기관 한국어", "소속 한국어", "한국어 기관"],
-  description: [
-    "description",
-    "description en",
-    "description english",
-    "english description",
-    "details",
-    "detail",
-    "note",
-    "notes",
-    "body",
-    "summary",
-    "설명",
-    "상세",
-    "내용",
-    "설명문",
-  ],
-  descriptionKo: ["description ko", "description korean", "korean description", "description kr", "설명 한국어", "한국어 설명", "상세 한국어"],
-  category: ["category", "categories", "section", "type", "kind", "group", "division", "분류", "카테고리", "구분", "섹션", "종류"],
-};
-
 const extractImages = (value, projectSlug, groupId) => {
   const values = Array.isArray(value) ? value : value ? [value] : [];
   const processed = [];
@@ -295,92 +217,6 @@ const extractImages = (value, projectSlug, groupId) => {
 };
 
 const TO_BE_INDICATED = "To be indicated";
-
-const normalizeCvRecords = (records) => {
-  let intro = "";
-  let introKo = "";
-  let postscript = "";
-  let postscriptKo = "";
-  const entries = [];
-
-  records.forEach(({ id, fields }, index) => {
-    const safeFields = fields || {};
-    const recordIntro = asText(findField(safeFields, cvFieldAliases.intro));
-    if (recordIntro && !intro) intro = recordIntro;
-    const recordIntroKo = asText(findField(safeFields, cvFieldAliases.introKo));
-    if (recordIntroKo && !introKo) introKo = recordIntroKo;
-    const recordPostscript = asText(findField(safeFields, cvFieldAliases.postscript));
-    if (recordPostscript && !postscript) postscript = recordPostscript;
-    const recordPostscriptKo = asText(findField(safeFields, cvFieldAliases.postscriptKo));
-    if (recordPostscriptKo && !postscriptKo) postscriptKo = recordPostscriptKo;
-
-    const title = asText(findField(safeFields, cvFieldAliases.title));
-    const titleKo = asText(findField(safeFields, cvFieldAliases.titleKo));
-    const organization = asText(findField(safeFields, cvFieldAliases.organization));
-    const organizationKo = asText(findField(safeFields, cvFieldAliases.organizationKo));
-    const year = asText(findField(safeFields, cvFieldAliases.year));
-    const description = asText(findField(safeFields, cvFieldAliases.description));
-    const descriptionKo = asText(findField(safeFields, cvFieldAliases.descriptionKo));
-    const category = asText(findField(safeFields, cvFieldAliases.category)).trim();
-    if (title || titleKo || organization || organizationKo || year || description || descriptionKo) {
-      entries.push({
-        id: String(id || `cv-${index + 1}`),
-        year,
-        title,
-        titleKo,
-        organization,
-        organizationKo,
-        description,
-        descriptionKo,
-        category,
-      });
-    }
-  });
-
-  return {
-    intro,
-    introKo,
-    postscript,
-    postscriptKo,
-    entries,
-  };
-};
-
-const collectionFields = [
-  { category: "design", field: "description", aliases: ["design description"] },
-  { category: "design", field: "descriptionKo", aliases: ["design description ko"] },
-  { category: "fine-arts", field: "description", aliases: ["fine arts description"] },
-  { category: "fine-arts", field: "descriptionKo", aliases: ["fine arts description ko"] },
-  { category: "photography-video", field: "description", aliases: ["photography video description"] },
-  { category: "photography-video", field: "descriptionKo", aliases: ["photography video description ko"] },
-];
-
-const normalizeIntroRecords = (records, fallbackCollections) => {
-  let intro = "";
-  let introKo = "";
-  let postscript = "";
-  let postscriptKo = "";
-  const collections = structuredClone(fallbackCollections);
-  let hasCollectionFields = false;
-
-  for (const { fields = {} } of records) {
-    intro ||= asText(findField(fields, cvFieldAliases.intro));
-    introKo ||= asText(findField(fields, cvFieldAliases.introKo));
-    postscript ||= asText(findField(fields, cvFieldAliases.postscript));
-    postscriptKo ||= asText(findField(fields, cvFieldAliases.postscriptKo));
-    for (const config of collectionFields) {
-      const matchingField = Object.keys(fields).find((name) =>
-        config.aliases.includes(normalizeKey(name))
-      );
-      if (!matchingField) continue;
-      hasCollectionFields = true;
-      collections.find((item) => item.category === config.category)[config.field] =
-        asText(fields[matchingField]);
-    }
-  }
-
-  return { intro, introKo, postscript, postscriptKo, collections: hasCollectionFields ? collections : fallbackCollections };
-};
 
 const normalizeRecord = async ({ id, fields }) => {
   const title = asText(findField(fields, fieldAliases.title), TO_BE_INDICATED);
@@ -809,24 +645,17 @@ const readExistingCollections = async () => {
   }
 };
 
-// Writes airtable-cv.json and airtable-collections.json. The Google Sheet is the
-// top-priority database for text; `cvContent` / `introContent` / `collections`
-// are the fallbacks from Airtable (or from the files already in the repo).
-const writeCvOutputs = async ({ cvContent, introContent, collections, sheet }) => {
-  const baseCv = cvContent ?? (await readExistingCv());
-  const baseIntro = introContent ?? {};
+// Writes airtable-cv.json and airtable-collections.json from the Google Sheet
+// (`cv` and `intro` tabs). CV and intro text lives only in the Google Sheet now
+// that the Airtable `cv` / `intro` tables are retired; if the sheet cannot be
+// read, the values already in the JSON files stay as they are.
+const writeCvOutputs = async ({ sheet }) => {
+  const cvCurrent = await readExistingCv();
   let cvNext = {
-    intro: baseIntro.intro || baseCv.intro || "",
-    introKo: baseIntro.introKo || baseCv.introKo || "",
-    introZh: baseIntro.introZh || baseCv.introZh || "",
-    introJa: baseIntro.introJa || baseCv.introJa || "",
-    postscript: baseIntro.postscript || baseCv.postscript || "",
-    postscriptKo: baseIntro.postscriptKo || baseCv.postscriptKo || "",
-    postscriptZh: baseIntro.postscriptZh || baseCv.postscriptZh || "",
-    postscriptJa: baseIntro.postscriptJa || baseCv.postscriptJa || "",
-    entries: Array.isArray(baseCv.entries) ? baseCv.entries : [],
+    ...cvCurrent,
+    entries: Array.isArray(cvCurrent.entries) ? cvCurrent.entries : [],
   };
-  let collectionsNext = collections ?? (await readExistingCollections());
+  let collectionsNext = await readExistingCollections();
 
   if (sheet) {
     const cvFromSheet = cvEntriesFromSheet(sheet.cvRows);
@@ -857,7 +686,7 @@ async function syncAirtable() {
     console.log(`✓ [Sync] Google Sheet loaded (cv: ${sheet.cvRows.length}, intro: ${sheet.introRows.length})`);
   } catch (sheetError) {
     console.warn(`⚠️  [Sync] Could not read Google Sheet ${sheetId}: ${sheetError.message}`);
-    console.warn("ℹ️  [Sync] Falling back to Airtable text and the existing JSON files.");
+    console.warn("ℹ️  [Sync] Keeping CV / intro from the existing JSON files.");
   }
 
   // 2. zh / ja artwork translations stored in the repo (no Sheet `projects` tab).
@@ -948,74 +777,17 @@ async function syncAirtable() {
     await writeFile(outputPath, `${JSON.stringify(outputProjects, null, 2)}\n`);
     console.log(`✅ [Sync] Successfully synced ${outputProjects.length} project(s) to src/data/airtable-projects.json\n`);
 
+    // CV and intro text comes only from the Google Sheet. The Airtable `cv`
+    // and `intro` tables were retired, so Airtable is never called for them.
     try {
-      const cvUrl = `https://api.airtable.com/v0/${baseId}/${encodeURIComponent(cvTableName)}`;
-      const cvRecords = [];
-      let cvOffset;
-
-      do {
-        const cvRequestUrl = new URL(cvUrl);
-        cvRequestUrl.searchParams.set("view", cvViewId);
-        if (cvOffset) cvRequestUrl.searchParams.set("offset", cvOffset);
-        const cvResponse = await fetch(cvRequestUrl, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (!cvResponse.ok) {
-          throw new Error(`Airtable CV API error (HTTP ${cvResponse.status} ${cvResponse.statusText})`);
-        }
-        const cvPayload = await cvResponse.json();
-        cvRecords.push(...(cvPayload.records || []));
-        cvOffset = cvPayload.offset;
-      } while (cvOffset);
-
-      const cvContent = normalizeCvRecords(cvRecords);
-      let introContent = { intro: "", introKo: "", postscript: "", postscriptKo: "" };
-      let collectionsContent;
-
-      try {
-        const introUrl = `https://api.airtable.com/v0/${baseId}/${encodeURIComponent(introTableName)}`;
-        const introRecords = [];
-        let introOffset;
-
-        do {
-          const introRequestUrl = new URL(introUrl);
-          if (introOffset) introRequestUrl.searchParams.set("offset", introOffset);
-          const introResponse = await fetch(introRequestUrl, {
-            headers: { Authorization: `Bearer ${token}` },
-          });
-          if (!introResponse.ok) {
-            throw new Error(`Airtable intro API error (HTTP ${introResponse.status} ${introResponse.statusText})`);
-          }
-          const introPayload = await introResponse.json();
-          introRecords.push(...(introPayload.records || []));
-          introOffset = introPayload.offset;
-        } while (introOffset);
-
-        const fallbackCollections = await readExistingCollections();
-        const normalizedIntro = normalizeIntroRecords(introRecords, fallbackCollections);
-        introContent = normalizedIntro;
-        collectionsContent = normalizedIntro.collections;
-        console.log(`✅ [Sync] Synced intro from ${introTableName}`);
-      } catch (introError) {
-        console.warn(`⚠️  [Sync] Could not sync intro table ${introTableName}: ${introError.message}`);
-        console.warn(`ℹ️  [Sync] Keeping legacy intro fields from ${cvTableName}.`);
+      await writeCvOutputs({ sheet });
+      if (sheet) {
+        console.log(`✅ [Sync] Successfully synced CV and intro from Google Sheet\n`);
+      } else {
+        console.log(`ℹ️  [Sync] Kept CV and intro from the existing JSON files (Google Sheet unavailable)\n`);
       }
-
-      await writeCvOutputs({
-        cvContent,
-        introContent,
-        collections: collectionsContent,
-        sheet,
-      });
-      console.log(`✅ [Sync] Successfully synced CV from ${sheet ? "Google Sheet + " : ""}${cvTableName}\n`);
-    } catch (cvError) {
-      console.warn(`⚠️  [Sync] Could not sync CV table ${cvTableName}: ${cvError.message}`);
-      console.warn("ℹ️  [Sync] Falling back to the Google Sheet and the existing airtable-cv.json.\n");
-      try {
-        await writeCvOutputs({ sheet });
-      } catch (writeError) {
-        console.warn(`⚠️  [Sync] Could not update airtable-cv.json: ${writeError.message}`);
-      }
+    } catch (writeError) {
+      console.warn(`⚠️  [Sync] Could not update airtable-cv.json: ${writeError.message}`);
     }
   } catch (err) {
     console.error(`\n❌ [Sync] Error fetching from Airtable:`, err.message);
