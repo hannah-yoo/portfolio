@@ -3,21 +3,33 @@
     "category": "design",
     "title": "Design",
     "titleKo": "디자인",
-    "description": "A graphic design practice centered on material outcomes, print, and physical artifacts.   ",
-    "descriptionKo": "실물 제작에 중점을 둔 그래픽 디자인 작업들"
+    "description": "A graphic design practice centered on material outcomes, print, and physical artifacts",
+    "descriptionKo": "실물 제작에 중점을 둔 그래픽 디자인 작업들",
+    "titleZh": "设计",
+    "titleJa": "デザイン",
+    "descriptionZh": "以实物产出、印刷与实体物件为核心的平面设计实践",
+    "descriptionJa": "印刷物や実体のあるモノづくりを中心に据えたグラフィックデザインの実践"
   },
   {
     "category": "fine-arts",
     "title": "Fine Arts",
     "titleKo": "순수미술",
     "description": "Painting, illustration, and work from the studio.",
-    "descriptionKo": "회화와 일러스트레이션, 스튜디오에서 이어가는 작업."
+    "descriptionKo": "드로잉을 중심으로 확장해 나가는 작업세계",
+    "titleZh": "纯艺术",
+    "titleJa": "ファインアート",
+    "descriptionZh": "绘画、插画，以及从画室里生长出来的创作。",
+    "descriptionJa": "絵画、イラストレーション、そしてアトリエでの制作。"
   },
   {
     "category": "photography-video",
     "title": "Photography & Video Production",
     "titleKo": "사진·영상 제작",
     "description": "Photography, moving image, and video production.",
-    "descriptionKo": "사진, 움직이는 이미지, 영상 제작."
+    "descriptionKo": "사진, 움직이는 이미지, 영상 제작.",
+    "titleZh": "摄影与影像制作",
+    "titleJa": "写真・映像制作",
+    "descriptionZh": "摄影、动态影像与视频制作。",
+    "descriptionJa": "写真、動くイメージ、映像制作。"
   }
 ]

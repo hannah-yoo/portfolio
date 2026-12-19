@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { t } from "@/i18n/strings";
 
 export interface LightboxImage {
   src: string;
@@ -46,6 +48,7 @@ export const ImageLightbox = ({
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [origin, setOrigin] = useState({ x: 50, y: 50 });
   const [dragging, setDragging] = useState(false);
+  const { lang, localized } = useLanguage();
 
   const dialogRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -270,7 +273,7 @@ export const ImageLightbox = ({
       className="lightbox"
       role="dialog"
       aria-modal="true"
-      aria-label={`${title} — image viewer`}
+      aria-label={localized ? `${title} — ${t(lang, "project.viewer")}` : `${title} — image viewer`}
     >
       <div className="lightbox-bar">
         <span className="lightbox-counter" aria-live="polite">{counter}</span>
@@ -289,20 +292,28 @@ export const ImageLightbox = ({
               }
             }}
             aria-pressed={zoomed}
-            aria-label={zoomed ? "Zoom out" : "Zoom in on original detail"}
+            aria-label={
+              localized
+                ? zoomed
+                  ? t(lang, "project.zoomOut")
+                  : t(lang, "project.zoomInDetail")
+                : zoomed
+                  ? "Zoom out"
+                  : "Zoom in on original detail"
+            }
           >
             {zoomed ? <ZoomOut aria-hidden="true" /> : <ZoomIn aria-hidden="true" />}
-            <span>{zoomed ? "Fit" : "Zoom"}</span>
+            <span>{localized ? (zoomed ? t(lang, "project.fit") : t(lang, "project.zoom")) : zoomed ? "Fit" : "Zoom"}</span>
           </button>
           <button
             ref={closeButtonRef}
             type="button"
             className="lightbox-button"
             onClick={onClose}
-            aria-label="Close image viewer"
+            aria-label={localized ? t(lang, "project.closeViewer") : "Close image viewer"}
           >
             <X aria-hidden="true" />
-            <span>Close</span>
+            <span>{localized ? t(lang, "project.close") : "Close"}</span>
           </button>
         </div>
       </div>
@@ -336,7 +347,7 @@ export const ImageLightbox = ({
             type="button"
             className="lightbox-nav lightbox-nav-prev"
             onClick={() => go(-1)}
-            aria-label="Previous image"
+            aria-label={localized ? t(lang, "project.prevImage") : "Previous image"}
           >
             <ChevronLeft aria-hidden="true" />
           </button>
@@ -344,7 +355,7 @@ export const ImageLightbox = ({
             type="button"
             className="lightbox-nav lightbox-nav-next"
             onClick={() => go(1)}
-            aria-label="Next image"
+            aria-label={localized ? t(lang, "project.nextImage") : "Next image"}
           >
             <ChevronRight aria-hidden="true" />
           </button>

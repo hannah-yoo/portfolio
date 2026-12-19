@@ -11,6 +11,8 @@ import { resolveAssetUrl } from "@/lib/utils";
 import { getCollections } from "@/data/projects";
 import { getProjectWebsiteUrl } from "@/lib/projectWebsite";
 import { bilingualLayoutClass } from "@/lib/bilingual";
+import { pickLocalized, useLanguage } from "@/i18n/LanguageContext";
+import { t } from "@/i18n/strings";
 
 type CollectionKind = "design" | "fine-arts" | "photography-video";
 
@@ -21,6 +23,9 @@ interface CollectionProps {
 const WorkCard = ({ project, index }: { project: Project; index: number }) => {
   const prefersReducedMotion = useReducedMotion();
   const websiteUrl = getProjectWebsiteUrl(project);
+  const { lang, localized } = useLanguage();
+  const title = localized ? pickLocalized(lang, project.title, project.titleZh, project.titleJa) : project.title;
+  const subtitle = localized ? project.subtitle || "" : project.subtitle;
 
   return (
     <motion.div
@@ -64,17 +69,25 @@ const WorkCard = ({ project, index }: { project: Project; index: number }) => {
           <div className="work-card-caption">
             <div>
               <h2 className="project-bilingual-line">
-                <span className={bilingualLayoutClass(project.title, project.titleKo)}>
-                  <span>{project.title}</span>
-                  {project.titleKo && <span className="project-inline-ko" lang="ko">{project.titleKo}</span>}
-                </span>
-              </h2>
-              {(project.subtitle || project.subtitleKo) && (
-                <p className="project-bilingual-line">
-                  <span className={bilingualLayoutClass(project.subtitle, project.subtitleKo)}>
-                    {project.subtitle && <span>{project.subtitle}</span>}
-                    {project.subtitleKo && <span className="project-inline-ko" lang="ko">{project.subtitleKo}</span>}
+                {localized ? (
+                  <span>{title}</span>
+                ) : (
+                  <span className={bilingualLayoutClass(project.title, project.titleKo)}>
+                    <span>{project.title}</span>
+                    {project.titleKo && <span className="project-inline-ko" lang="ko">{project.titleKo}</span>}
                   </span>
+                )}
+              </h2>
+              {subtitle && (
+                <p className="project-bilingual-line">
+                  {localized ? (
+                    <span>{subtitle}</span>
+                  ) : (
+                    <span className={bilingualLayoutClass(project.subtitle, project.subtitleKo)}>
+                      <span>{project.subtitle}</span>
+                      {project.subtitleKo && <span className="project-inline-ko" lang="ko">{project.subtitleKo}</span>}
+                    </span>
+                  )}
                 </p>
               )}
             </div>
@@ -90,6 +103,7 @@ const Collection = ({ kind }: CollectionProps) => {
   const { tag } = useParams<{ tag: string }>();
   const [projects, setProjects] = useState<Project[]>(getAllProjects());
   const details = kind ? getCollections().find((collection) => collection.category === kind) : undefined;
+  const { lang, localized } = useLanguage();
   const normalizeTag = (value: string) => value.trim().normalize("NFKC").toLocaleLowerCase();
   const tagProjects = tag
     ? projects.filter((project) =>
@@ -102,7 +116,10 @@ const Collection = ({ kind }: CollectionProps) => {
           const index = project.tags?.findIndex(
             (projectTag) => normalizeTag(projectTag) === normalizeTag(tag)
           ) ?? -1;
-          return index >= 0 ? project.tagsKo?.[index] : undefined;
+          if (index < 0) return undefined;
+          if (lang === "zh") return project.tagsZh?.[index];
+          if (lang === "ja") return project.tagsJa?.[index];
+          return project.tagsKo?.[index];
         })
         .find(Boolean)
     : undefined;
@@ -129,6 +146,16 @@ const Collection = ({ kind }: CollectionProps) => {
     return projects.filter((project) => project.category === kind);
   }, [kind, projects, tag]);
 
+  const collectionTitle = details?.title;
+  const collectionTitleKo = details?.titleKo;
+  const collectionTitleLocalized = pickLocalized(lang, details?.title, details?.titleZh, details?.titleJa);
+  const collectionDescriptionLocalized = pickLocalized(
+    lang,
+    details?.description,
+    details?.descriptionZh,
+    details?.descriptionJa
+  );
+
   return (
     <PageTransition>
       <div className="portfolio-shell">
@@ -136,17 +163,31 @@ const Collection = ({ kind }: CollectionProps) => {
           <div className="portfolio-page-heading">
             <div className="collection-heading-copy">
               <h1 className="portfolio-title project-title-bilingual">
-                <span className={bilingualLayoutClass(tag ?? details?.title, tag ? localizedTag : details?.titleKo)}>
-                  {tag ?? details?.title}
-                  {(tag ? localizedTag : details?.titleKo) && (
-                    <span className="project-inline-ko" lang="ko">{tag ? localizedTag : details?.titleKo}</span>
-                  )}
-                </span>
+                {localized ? (
+                  <span>{tag ? localizedTag || tag : collectionTitleLocalized}</span>
+                ) : (
+                  <span className={bilingualLayoutClass(tag ?? collectionTitle, tag ? localizedTag : collectionTitleKo)}>
+                    {tag ?? collectionTitle}
+                    {(tag ? localizedTag : collectionTitleKo) && (
+                      <span className="project-inline-ko" lang="ko">{tag ? localizedTag : collectionTitleKo}</span>
+                    )}
+                  </span>
+                )}
               </h1>
               {tag ? (
+                localized ? (
+                  <div className="collection-description">
+                    <p className="collection-description-en">{t(lang, "collection.taggedWith")}</p>
+                  </div>
+                ) : (
+                  <div className="collection-description">
+                    <p className="collection-description-en">Projects tagged with</p>
+                    <p className="collection-description-ko" lang="ko">이 태그가 포함된 작업</p>
+                  </div>
+                )
+              ) : localized ? (
                 <div className="collection-description">
-                  <p className="collection-description-en">Projects tagged with</p>
-                  <p className="collection-description-ko" lang="ko">이 태그가 포함된 작업</p>
+                  <p className="collection-description-en">{collectionDescriptionLocalized}</p>
                 </div>
               ) : (
                 <div className="collection-description">
@@ -165,7 +206,19 @@ const Collection = ({ kind }: CollectionProps) => {
             />
           ) : (
             <div className="portfolio-empty">
-              {tag ? (
+              {localized ? (
+                tag ? (
+                  <>
+                    <h2>{t(lang, "collection.emptyTagHeading")}</h2>
+                    <p>{t(lang, "collection.emptyTagNote")}</p>
+                  </>
+                ) : (
+                  <>
+                    <h2>{t(lang, "collection.emptyHeading")}</h2>
+                    <p className="portfolio-empty-note">{t(lang, "collection.emptyNote")}</p>
+                  </>
+                )
+              ) : tag ? (
                 <>
                   <h2 className="project-bilingual-line">
                     <span>No projects yet</span>

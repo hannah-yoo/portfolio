@@ -2,23 +2,84 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { designer } from "@/data/designer";
+import { getCv } from "@/data/cv";
+import { getCollections } from "@/data/projects";
+import {
+  LANGUAGE_LABELS,
+  LANGUAGE_OPTIONS,
+  pickLocalized,
+  useLanguage,
+} from "@/i18n/LanguageContext";
+import { t } from "@/i18n/strings";
 
-const navigation = [
-  { label: "About", to: "/" },
-  { label: "Design", to: "/design" },
-  { label: "Fine Arts", to: "/fine-arts" },
-];
+const navigationItems = [
+  { key: "about", label: "About", to: "/" },
+  { key: "design", label: "Design", to: "/design" },
+  { key: "fine-arts", label: "Fine Arts", to: "/fine-arts" },
+] as const;
+
+const LanguageSwitch = () => {
+  const { lang, setLang } = useLanguage();
+
+  return (
+    <div
+      className="portfolio-lang"
+      role="group"
+      aria-label={lang === "default" ? "Language" : t(lang, "nav.language")}
+    >
+      {LANGUAGE_OPTIONS.map((mode) => (
+        <button
+          key={mode}
+          type="button"
+          className="portfolio-lang-button"
+          aria-pressed={lang === mode}
+          lang={mode === "zh" ? "zh-CN" : mode === "ja" ? "ja" : undefined}
+          onClick={() => setLang(mode)}
+        >
+          {LANGUAGE_LABELS[mode]}
+        </button>
+      ))}
+    </div>
+  );
+};
 
 export const PortfolioHeader = () => {
   const { pathname } = useLocation();
+  const { lang } = useLanguage();
   const activePath = pathname === "/about" || pathname === "/cv" ? "/" : pathname;
   const prefersReducedMotion = useReducedMotion();
-  const activeIndex = navigation.findIndex(({ to }) => to === activePath);
+  const activeIndex = navigationItems.findIndex(({ to }) => to === activePath);
   const centerIndex = activeIndex >= 0 ? activeIndex : 1;
   const navRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const activeLinkRef = useRef<HTMLAnchorElement>(null);
   const [offset, setOffset] = useState(0);
+
+  // In the Chinese / Japanese modes the menu labels come from the Google Sheet
+  // (intro tab titles), falling back to the built-in defaults.
+  const cvContent = getCv();
+  const collections = getCollections();
+  const localizedLabel = (key: (typeof navigationItems)[number]["key"], fallback: string, zh: string, ja: string) => {
+    if (lang === "default") return fallback;
+    return pickLocalized(lang, fallback, zh, ja);
+  };
+  const designCollection = collections.find((item) => item.category === "design");
+  const fineArtsCollection = collections.find((item) => item.category === "fine-arts");
+  const navigationLabels: Record<(typeof navigationItems)[number]["key"], string> = {
+    about: localizedLabel(
+      "about",
+      "About",
+      cvContent.aboutTitleZh || "关于",
+      cvContent.aboutTitleJa || "プロフィール"
+    ),
+    design: localizedLabel("design", "Design", designCollection?.titleZh || "设计", designCollection?.titleJa || "デザイン"),
+    "fine-arts": localizedLabel(
+      "fine-arts",
+      "Fine Arts",
+      fineArtsCollection?.titleZh || "纯艺术",
+      fineArtsCollection?.titleJa || "ファインアート"
+    ),
+  };
 
   useLayoutEffect(() => {
     const nav = navRef.current;
@@ -44,10 +105,10 @@ export const PortfolioHeader = () => {
       observer.disconnect();
       window.removeEventListener("resize", centerActiveLink);
     };
-  }, [activePath]);
+  }, [activePath, lang]);
 
   const renderLink = (
-    { label, to }: (typeof navigation)[number],
+    { key, to }: (typeof navigationItems)[number],
     isActive: boolean,
     isCentered: boolean
   ) => (
@@ -70,31 +131,38 @@ export const PortfolioHeader = () => {
           aria-hidden="true"
         />
       )}
-      <span className="portfolio-nav-label">{label}</span>
+      <span className="portfolio-nav-label">{navigationLabels[key]}</span>
     </Link>
   );
 
   return (
     <header className="portfolio-header">
       <div className="portfolio-ruler" aria-hidden="true" />
-      <nav ref={navRef} className="portfolio-nav" aria-label="Primary navigation">
-        <LayoutGroup id="portfolio-navigation">
-          <motion.div
-            ref={trackRef}
-            className="portfolio-nav-track"
-            animate={{ x: offset }}
-            transition={
-              prefersReducedMotion
-                ? { duration: 0 }
-                : { type: "spring", stiffness: 220, damping: 30 }
-            }
-          >
-            {navigation.map((item, index) =>
-              renderLink(item, index === activeIndex, index === centerIndex)
-            )}
-          </motion.div>
-        </LayoutGroup>
-      </nav>
+      <div className="portfolio-header-row">
+        <nav
+          ref={navRef}
+          className="portfolio-nav"
+          aria-label={lang === "default" ? "Primary navigation" : t(lang, "nav.primary")}
+        >
+          <LayoutGroup id="portfolio-navigation">
+            <motion.div
+              ref={trackRef}
+              className="portfolio-nav-track"
+              animate={{ x: offset }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { type: "spring", stiffness: 220, damping: 30 }
+              }
+            >
+              {navigationItems.map((item, index) =>
+                renderLink(item, index === activeIndex, index === centerIndex)
+              )}
+            </motion.div>
+          </LayoutGroup>
+        </nav>
+        <LanguageSwitch />
+      </div>
     </header>
   );
 };
@@ -129,6 +197,7 @@ const copyText = async (text: string) => {
 export const PortfolioFooter = () => {
   const [copied, setCopied] = useState(false);
   const resetTimer = useRef<number>();
+  const { lang } = useLanguage();
 
   useEffect(() => () => window.clearTimeout(resetTimer.current), []);
 
@@ -139,18 +208,26 @@ export const PortfolioFooter = () => {
     resetTimer.current = window.setTimeout(() => setCopied(false), 1800);
   };
 
+  const copyLabel = lang === "default" ? "Copied ✓" : t(lang, "footer.copied");
+  const copiedAria = lang === "default" ? "Email address copied" : t(lang, "footer.emailCopied");
+  const copyAria =
+    lang === "default"
+      ? `Copy email address ${designer.email}`
+      : `${t(lang, "footer.copyEmail")} ${designer.email}`;
+  const copyTitle = lang === "default" ? "Copy email address" : t(lang, "footer.copyEmail");
+
   return (
     <footer className="portfolio-footer">
       <span>© {new Date().getFullYear()} {designer.name}</span>
-      <nav aria-label="Social links">
+      <nav aria-label={lang === "default" ? "Social links" : t(lang, "footer.social")}>
         <button
           type="button"
           className={`footer-email-copy${copied ? " is-copied" : ""}`}
           onClick={handleCopyEmail}
-          aria-label={copied ? "Email address copied" : `Copy email address ${designer.email}`}
-          title="Copy email address"
+          aria-label={copied ? copiedAria : copyAria}
+          title={copyTitle}
         >
-          <span aria-live="polite">{copied ? "Copied ✓" : designer.email}</span>
+          <span aria-live="polite">{copied ? copyLabel : designer.email}</span>
         </button>
         {designer.socialLinks.instagram && (
           <a href={designer.socialLinks.instagram} target="_blank" rel="noreferrer">Instagram</a>

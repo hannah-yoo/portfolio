@@ -408,6 +408,83 @@ All colors MUST be HSL.
   font-weight: 500;
 }
 
+/* Header row: the centred bilingual menu plus the language switch on the right. */
+.portfolio-header-row {
+  position: relative;
+}
+
+.portfolio-lang {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  transform: translateY(-50%);
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+.portfolio-lang-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 8px;
+  background: transparent;
+  color: var(--portfolio-faint);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.portfolio-lang-button:hover {
+  background: var(--portfolio-highlight);
+  color: var(--portfolio-subtle);
+}
+
+.portfolio-lang-button[aria-pressed="true"] {
+  color: var(--portfolio-foreground);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.portfolio-lang-button:focus-visible {
+  outline: 2px solid var(--portfolio-foreground);
+  outline-offset: 2px;
+}
+
+/* Chinese / Japanese modes use their own Noto Sans cut so glyph shapes and
+   weights stay native instead of borrowing Korean forms. */
+html[data-lang="zh"] .portfolio-shell,
+html[data-lang="zh"] .lightbox {
+  font-family: "Noto Sans SC", "Noto Sans KR", sans-serif;
+}
+
+html[data-lang="ja"] .portfolio-shell,
+html[data-lang="ja"] .lightbox {
+  font-family: "Noto Sans JP", "Noto Sans KR", sans-serif;
+}
+
+html[data-lang="zh"] .portfolio-shell,
+html[data-lang="ja"] .portfolio-shell {
+  letter-spacing: -0.01em;
+}
+
+/* The base layer's `word-break: keep-all` suits Korean; Chinese and Japanese
+   wrap between characters, so localized text uses normal word breaking. */
+html[data-lang="zh"] .portfolio-shell *,
+html[data-lang="ja"] .portfolio-shell *,
+html[data-lang="zh"] .lightbox *,
+html[data-lang="ja"] .lightbox * {
+  word-break: normal;
+}
+
 .portfolio-about,
 .portfolio-page,
 .portfolio-project {
@@ -1926,6 +2003,18 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
   .portfolio-nav-link {
     padding: 8px 10px;
     font-size: 14px;
+  }
+
+  .portfolio-lang {
+    position: static;
+    justify-content: center;
+    margin: -2px 0 4px;
+    transform: none;
+  }
+
+  .portfolio-lang-button {
+    padding: 6px 10px;
+    font-size: 12.5px;
   }
 
   .portfolio-about,

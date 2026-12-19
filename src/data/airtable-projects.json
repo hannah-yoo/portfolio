@@ -20,7 +20,7 @@
     "team": "",
     "teamKo": "",
     "personalWork": "BFA Graduation project",
-    "personalWorkKo": "학사 졸업작품",
+    "personalWorkKo": "시각디자인전공 학사학위 졸업작품",
     "relatedWork": "",
     "timeline": "",
     "timelineKo": "",
@@ -140,7 +140,19 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "design"
+    "category": "design",
+    "titleZh": "衣橱、庭院、文书",
+    "titleJa": "箪笥、庭、文書",
+    "tagsZh": [
+      "编辑设计",
+      "立体制作"
+    ],
+    "tagsJa": [
+      "エディトリアルデザイン",
+      "立体物制作"
+    ],
+    "personalWorkZh": "视觉传达设计专业 学士学位毕业作品",
+    "personalWorkJa": "視覚デザイン専攻 学士学位卒業制作"
   },
   {
     "id": "reciNFi98C994dnt2",
@@ -204,7 +216,17 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "design"
+    "category": "design",
+    "titleZh": "冠岳观察笔记",
+    "titleJa": "冠岳観察ノート",
+    "teamZh": "首尔青年中心 冠岳",
+    "teamJa": "ソウル青年センター 冠岳",
+    "tagsZh": [
+      "编辑设计"
+    ],
+    "tagsJa": [
+      "エディトリアルデザイン"
+    ]
   },
   {
     "id": "recScBrsgz8v4GVcC",
@@ -292,7 +314,17 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "design"
+    "category": "design",
+    "titleZh": "生日咖啡厅快闪",
+    "titleJa": "バースデーカフェ ポップアップ",
+    "teamZh": "粉丝站 Aerod",
+    "teamJa": "ファンサイト「Aerod」",
+    "tagsZh": [
+      "平面设计"
+    ],
+    "tagsJa": [
+      "グラフィックデザイン"
+    ]
   },
   {
     "id": "reccbrLfcctrOya8Z",
@@ -302,7 +334,7 @@
     "subtitle": "",
     "subtitleKo": "",
     "year": "2026",
-    "description": "",
+    "description": "https://hannah-yoo.github.io/up/",
     "descriptionKo": "",
     "topDescription": "https://hannah-yoo.github.io/up/",
     "topDescriptionKo": "",
@@ -333,7 +365,19 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "design"
+    "category": "design",
+    "titleZh": "UP",
+    "titleJa": "UP",
+    "tagsZh": [
+      "网页设计"
+    ],
+    "tagsJa": [
+      "ウェブデザイン"
+    ],
+    "descriptionZh": "https://hannah-yoo.github.io/up/",
+    "descriptionJa": "https://hannah-yoo.github.io/up/",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
   },
   {
     "id": "recLx0gdWJg8UDPrY",
@@ -399,7 +443,19 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "design"
+    "category": "design",
+    "titleZh": "独立小说「Doggy B****」",
+    "titleJa": "インディー小説「Doggy B****」",
+    "teamZh": "作家 Boksun",
+    "teamJa": "著者 ボクスン",
+    "tagsZh": [
+      "编辑设计",
+      "产品设计"
+    ],
+    "tagsJa": [
+      "エディトリアルデザイン",
+      "プロダクトデザイン"
+    ]
   },
   {
     "id": "rec9VmIXdKokakWPN",
@@ -409,7 +465,7 @@
     "subtitle": "",
     "subtitleKo": "",
     "year": "2026",
-    "description": "",
+    "description": "https://hannah-yoo.github.io/flooring/",
     "descriptionKo": "",
     "topDescription": "https://hannah-yoo.github.io/flooring/",
     "topDescriptionKo": "",
@@ -440,7 +496,19 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "design"
+    "category": "design",
+    "titleZh": "无名地板革",
+    "titleJa": "名もなきビニール床材",
+    "tagsZh": [
+      "网页设计"
+    ],
+    "tagsJa": [
+      "ウェブデザイン"
+    ],
+    "descriptionZh": "https://hannah-yoo.github.io/flooring/",
+    "descriptionJa": "https://hannah-yoo.github.io/flooring/",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
   },
   {
     "id": "recfyE7hurmPGEngy",
@@ -584,7 +652,19 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "design"
+    "category": "design",
+    "titleZh": "冻明太鱼水产",
+    "titleJa": "冷凍スケトウダラ水産",
+    "tagsZh": [
+      "插画",
+      "产品设计"
+    ],
+    "tagsJa": [
+      "イラストレーション",
+      "プロダクトデザイン"
+    ],
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
   },
   {
     "id": "recXXpi7Tq0WakJWt",
@@ -670,7 +750,17 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "design"
+    "category": "design",
+    "titleZh": "代林库尤",
+    "titleJa": "デリンクユ",
+    "teamZh": "独立乐队 Stay at home",
+    "teamJa": "インディーバンド Stay at home",
+    "tagsZh": [
+      "插画"
+    ],
+    "tagsJa": [
+      "イラストレーション"
+    ]
   },
   {
     "id": "recZS7fVhSHKqsMEb",
@@ -711,7 +801,17 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "design"
+    "category": "design",
+    "titleZh": "倾注真心的信纸",
+    "titleJa": "真心を込めた便箋",
+    "tagsZh": [
+      "文创设计"
+    ],
+    "tagsJa": [
+      "グッズデザイン"
+    ],
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
   },
   {
     "id": "recErXXN26kjNNSPI",
@@ -797,7 +897,17 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "design"
+    "category": "design",
+    "titleZh": "Power up in 香港&首尔",
+    "titleJa": "Power up in 香港＆ソウル",
+    "tagsZh": [
+      "海报设计"
+    ],
+    "tagsJa": [
+      "ポスターデザイン"
+    ],
+    "personalWorkZh": "与香港理工大学设计学院合作",
+    "personalWorkJa": "香港理工大学デザイン学部とのコラボレーション"
   },
   {
     "id": "rec9JK3uTOqVC6nhW",
@@ -807,8 +917,8 @@
     "subtitle": "",
     "subtitleKo": "",
     "year": "2023",
-    "description": "",
-    "descriptionKo": "",
+    "description": "Silkscreen on canvas",
+    "descriptionKo": "캔버스에 실크스크린",
     "topDescription": "Silkscreen on canvas",
     "topDescriptionKo": "캔버스에 실크스크린",
     "middleDescription": "",
@@ -883,7 +993,19 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "fine-arts"
+    "category": "fine-arts",
+    "titleZh": "抽象之物",
+    "titleJa": "抽象したものたち",
+    "tagsZh": [
+      "版画"
+    ],
+    "tagsJa": [
+      "版画"
+    ],
+    "descriptionZh": "布面丝网印刷",
+    "descriptionJa": "キャンバスにシルクスクリーン",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
   },
   {
     "id": "recUa2CayMqgWX5MS",
@@ -893,8 +1015,8 @@
     "subtitle": "",
     "subtitleKo": "",
     "year": "2024",
-    "description": "",
-    "descriptionKo": "",
+    "description": "Charcoal and conté crayon on paper",
+    "descriptionKo": "종이에 목탄과 콘테",
     "topDescription": "Charcoal and conté crayon on paper",
     "topDescriptionKo": "종이에 목탄과 콘테",
     "middleDescription": "",
@@ -980,7 +1102,19 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "fine-arts"
+    "category": "fine-arts",
+    "titleZh": "动词素描",
+    "titleJa": "動詞ドローイング",
+    "tagsZh": [
+      "素描"
+    ],
+    "tagsJa": [
+      "ドローイング"
+    ],
+    "descriptionZh": "纸上木炭与孔泰笔",
+    "descriptionJa": "紙に木炭とコンテ",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
   },
   {
     "id": "recexTHFJGZtqkwmo",
@@ -990,7 +1124,7 @@
     "subtitle": "",
     "subtitleKo": "",
     "year": "2026",
-    "description": "",
+    "description": "Mixed media",
     "descriptionKo": "",
     "topDescription": "Mixed media",
     "topDescriptionKo": "",
@@ -1021,7 +1155,19 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "fine-arts"
+    "category": "fine-arts",
+    "titleZh": "花饰丧舆·背架",
+    "titleJa": "花飾りの喪輿・背負い台",
+    "tagsZh": [
+      "立体装置"
+    ],
+    "tagsJa": [
+      "立体インスタレーション"
+    ],
+    "descriptionZh": "综合材料",
+    "descriptionJa": "ミクストメディア",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
   },
   {
     "id": "recGzz3PkY9KcZtbu",
@@ -1031,8 +1177,8 @@
     "subtitle": "",
     "subtitleKo": "",
     "year": "2024",
-    "description": "",
-    "descriptionKo": "",
+    "description": "Graphite on paper",
+    "descriptionKo": "종이에 수채와 목탄",
     "topDescription": "Graphite on paper",
     "topDescriptionKo": "종이에 수채와 목탄",
     "middleDescription": "",
@@ -1074,7 +1220,19 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "fine-arts"
+    "category": "fine-arts",
+    "titleZh": "泼洒的素描",
+    "titleJa": "注いだドローイング",
+    "tagsZh": [
+      "素描"
+    ],
+    "tagsJa": [
+      "ドローイング"
+    ],
+    "descriptionZh": "纸上铅笔",
+    "descriptionJa": "紙に鉛筆",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
   },
   {
     "id": "recVqFh9ZlVpjfYn0",
@@ -1084,8 +1242,8 @@
     "subtitle": "",
     "subtitleKo": "",
     "year": "2024",
-    "description": "",
-    "descriptionKo": "",
+    "description": "Photo transfer and stretched inkjet film on paper",
+    "descriptionKo": "종이에 사진 전사와 잉크젯 필름 늘리기",
     "topDescription": "Photo transfer and stretched inkjet film on paper",
     "topDescriptionKo": "종이에 사진 전사와 잉크젯 필름 늘리기",
     "middleDescription": "",
@@ -1149,7 +1307,19 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "fine-arts"
+    "category": "fine-arts",
+    "titleZh": "釜山 广安里",
+    "titleJa": "釜山・広安里",
+    "tagsZh": [
+      "摄影"
+    ],
+    "tagsJa": [
+      "写真"
+    ],
+    "descriptionZh": "纸上照片转印与拉伸喷墨胶片",
+    "descriptionJa": "紙に写真転写とインクジェットフィルムの伸張",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
   },
   {
     "id": "recUBa0LLUGFcZOtm",
@@ -1159,8 +1329,8 @@
     "subtitle": "",
     "subtitleKo": "",
     "year": "2024",
-    "description": "",
-    "descriptionKo": "",
+    "description": "Photo transfer and stretched inkjet film on paper",
+    "descriptionKo": "종이에 사진 전사와 잉크젯 필름 늘리기",
     "topDescription": "Photo transfer and stretched inkjet film on paper",
     "topDescriptionKo": "종이에 사진 전사와 잉크젯 필름 늘리기",
     "middleDescription": "",
@@ -1213,7 +1383,19 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "fine-arts"
+    "category": "fine-arts",
+    "titleZh": "束草 水产市场",
+    "titleJa": "束草 水産市場",
+    "tagsZh": [
+      "摄影"
+    ],
+    "tagsJa": [
+      "写真"
+    ],
+    "descriptionZh": "纸上照片转印与拉伸喷墨胶片",
+    "descriptionJa": "紙に写真転写とインクジェットフィルムの伸張",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
   },
   {
     "id": "recByHvpolNJgbiiS",
@@ -1223,8 +1405,8 @@
     "subtitle": "",
     "subtitleKo": "",
     "year": "2024",
-    "description": "",
-    "descriptionKo": "",
+    "description": "Charcoal and conté crayon on paper",
+    "descriptionKo": "종이에 목탄과 콘테",
     "topDescription": "Charcoal and conté crayon on paper",
     "topDescriptionKo": "종이에 목탄과 콘테",
     "middleDescription": "",
@@ -1266,7 +1448,19 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "fine-arts"
+    "category": "fine-arts",
+    "titleZh": "贴纸素描",
+    "titleJa": "ステッカードローイング",
+    "tagsZh": [
+      "素描"
+    ],
+    "tagsJa": [
+      "ドローイング"
+    ],
+    "descriptionZh": "纸上木炭与孔泰笔",
+    "descriptionJa": "紙に木炭とコンテ",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
   },
   {
     "id": "rec6B1dgKyLo6PPcq",
@@ -1276,8 +1470,8 @@
     "subtitle": "",
     "subtitleKo": "",
     "year": "2023",
-    "description": "",
-    "descriptionKo": "",
+    "description": "Silkscreen on paper",
+    "descriptionKo": "종이에 실크스크린",
     "topDescription": "Silkscreen on paper",
     "topDescriptionKo": "종이에 실크스크린",
     "middleDescription": "",
@@ -1363,7 +1557,19 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "fine-arts"
+    "category": "fine-arts",
+    "titleZh": "水产市场",
+    "titleJa": "水産市場",
+    "tagsZh": [
+      "版画"
+    ],
+    "tagsJa": [
+      "版画"
+    ],
+    "descriptionZh": "纸上丝网版画",
+    "descriptionJa": "紙にシルクスクリーン",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
   },
   {
     "id": "recql6dtFwmDrfE3y",
@@ -1373,8 +1579,8 @@
     "subtitle": "",
     "subtitleKo": "",
     "year": "2024",
-    "description": "",
-    "descriptionKo": "",
+    "description": "Bookmaking",
+    "descriptionKo": "북아트",
     "topDescription": "Bookmaking",
     "topDescriptionKo": "북아트",
     "middleDescription": "",
@@ -1404,7 +1610,19 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "fine-arts"
+    "category": "fine-arts",
+    "titleZh": "无人之家",
+    "titleJa": "ノーバディ・ホーム",
+    "tagsZh": [
+      "编辑设计"
+    ],
+    "tagsJa": [
+      "エディトリアルデザイン"
+    ],
+    "descriptionZh": "书籍艺术",
+    "descriptionJa": "ブックアート",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
   },
   {
     "id": "recnbNoecHJ8GQEON",
@@ -1414,8 +1632,8 @@
     "subtitle": "",
     "subtitleKo": "",
     "year": "2023",
-    "description": "",
-    "descriptionKo": "",
+    "description": "Collagraphy",
+    "descriptionKo": "종이에 지판화",
     "topDescription": "Collagraphy",
     "topDescriptionKo": "종이에 지판화",
     "middleDescription": "",
@@ -1457,6 +1675,18 @@
     "mediumKo": [],
     "gridWidth": 6,
     "featured": false,
-    "category": "fine-arts"
+    "category": "fine-arts",
+    "titleZh": "空壳的场景",
+    "titleJa": "殻の場面",
+    "tagsZh": [
+      "版画"
+    ],
+    "tagsJa": [
+      "版画"
+    ],
+    "descriptionZh": "拼贴版画",
+    "descriptionJa": "コラグラフ",
+    "personalWorkZh": "个人作品",
+    "personalWorkJa": "個人制作"
   }
 ]

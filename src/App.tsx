@@ -12,6 +12,7 @@ import Collection from "./pages/Collection";
 import ProjectDetail from "./pages/ProjectDetail";
 import { Contact } from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import { LanguageProvider } from "@/i18n/LanguageContext";
 
 const queryClient = new QueryClient();
 
@@ -67,10 +68,12 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter basename={routerBasename === "/" ? undefined : routerBasename}>
-          <SkipToContent />
-          <AnimatedRoutes />
-        </BrowserRouter>
+        <LanguageProvider>
+          <BrowserRouter basename={routerBasename === "/" ? undefined : routerBasename}>
+            <SkipToContent />
+            <AnimatedRoutes />
+          </BrowserRouter>
+        </LanguageProvider>
       </TooltipProvider>
     </ThemeProvider>
   </QueryClientProvider>

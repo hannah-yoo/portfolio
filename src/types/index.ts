@@ -37,8 +37,12 @@ export interface CollectionContent {
   category: ProjectCategory;
   title: string;
   titleKo?: string;
+  titleZh?: string;
+  titleJa?: string;
   description: string;
   descriptionKo?: string;
+  descriptionZh?: string;
+  descriptionJa?: string;
 }
 
 export interface Project {
@@ -46,26 +50,38 @@ export interface Project {
   slug: string;
   title: string;
   titleKo?: string;
+  titleZh?: string;
+  titleJa?: string;
   subtitle?: string;
   subtitleKo?: string;
   year: string;
   description: string;
   descriptionKo?: string;
+  descriptionZh?: string;
+  descriptionJa?: string;
   topDescription?: string;
   topDescriptionKo?: string;
   topDescriptionAfterImage?: number;
   middleDescription?: string;
   middleDescriptionKo?: string;
+  middleDescriptionZh?: string;
+  middleDescriptionJa?: string;
   middleDescriptionAfterImage?: number;
   bottomDescription?: string;
   bottomDescriptionKo?: string;
+  bottomDescriptionZh?: string;
+  bottomDescriptionJa?: string;
   bottomDescriptionAfterImage?: number;
   role: string;
   roleKo?: string;
   team: string;
   teamKo?: string;
+  teamZh?: string;
+  teamJa?: string;
   personalWork?: string;
   personalWorkKo?: string;
+  personalWorkZh?: string;
+  personalWorkJa?: string;
   relatedWork?: string;
   timeline: string;
   timelineKo?: string;
@@ -79,8 +95,12 @@ export interface Project {
   category: ProjectCategory;
   tags?: string[];
   tagsKo?: string[];
+  tagsZh?: string[];
+  tagsJa?: string[];
   medium?: string[];
   mediumKo?: string[];
+  mediumZh?: string[];
+  mediumJa?: string[];
 }
 
 export interface Testimonial {

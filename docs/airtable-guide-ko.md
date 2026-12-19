@@ -1,12 +1,60 @@
-# Airtable 콘텐츠 관리 가이드
+# Airtable · Google Sheet 콘텐츠 관리 가이드
 
-사이트는 빌드할 때 Airtable에서 작품, CV, 소개를 읽는다. 브라우저는 Airtable에 직접 연결하지 않는다.
+사이트는 빌드할 때 **글(텍스트)은 Google Sheet**에서, **작품 사진·순서·분류 같은 구조 데이터는 Airtable**에서 읽는다. 브라우저는 Airtable이나 Google Sheet에 직접 연결하지 않는다.
 
-## 현재 테이블
+## Google Sheet 데이터베이스 (텍스트)
 
-- `collections`: 작품 데이터
-- `cv`: 경력 및 활동 데이터
-- `intro`: 프로필 소개
+- 스프레드시트 ID: `1rVz650MRdZYBrJ2hRc6OZKyToFWlKnPh-RhWhufHxus` (계정 `svnnynightsw@gmail.com`)
+- 주소: https://docs.google.com/spreadsheets/d/1rVz650MRdZYBrJ2hRc6OZKyToFWlKnPh-RhWhufHxus/edit
+- 공유: 링크가 있는 모든 사용자에게 보기 권한(파일 검색 노출은 끔). 빌드가 인증 없이 CSV로 읽으므로 이 공유 설정을 끄면 시트 동기화가 실패하고 Airtable의 기존 글을 사용한다.
+- 탭: `cv`, `intro`, `projects`
+
+### `cv` 탭 — CV 항목
+
+| 열 | 내용 |
+| --- | --- |
+| `project name` / `project ko` / `project zh` / `project ja` | 활동명 (영문·한국어·중국어·일본어) |
+| `category` | `Education`, `Professional Experience`, `Exhibition` 등. About 페이지에서 학력·업무경험·전시·기타 섹션으로 묶인다 |
+| `project term` | 연도 또는 기간 |
+| `organization` / `organization ko` / `organization zh` / `organization ja` | 기관·회사·학교 |
+| `description` / `description ko` / `description zh` / `description ja` | 상세 설명 |
+
+### `intro` 탭 — 소개와 분야 설명
+
+한 행이 `key`로 구분된다: `about`(프로필 소개·추가 소개), `design`, `fine-arts`, `photography-video`.
+
+| 열 | 내용 |
+| --- | --- |
+| `key` | `about`, `design`, `fine-arts`, `photography-video` |
+| `title` / `title ko` / `title zh` / `title ja` | 메뉴·분야 제목. `about` 행의 제목은 상단 메뉴의 About 이름이 된다 |
+| `description` / `description ko` / `description zh` / `description ja` | `about` 행은 프로필 소개, 나머지 행은 분야 설명 |
+| `postscript` / `postscript ko` / `postscript zh` / `postscript ja` | `about` 행의 추가 소개 문구 |
+
+### `projects` 탭 — 작품 글
+
+첫 열 `slug`로 Airtable `collections`의 같은 작품과 연결된다. 사진, 순서, `category`, 이미지 위치 설정(`* after image`)은 Airtable에서 관리하고, 아래 글 열은 시트의 값이 우선한다.
+
+| 열 | 내용 |
+| --- | --- |
+| `slug` | 작품 연결 키 (Airtable `title`을 소문자·하이픈으로 바꾼 값. 예: `wardrobes-spaces-documents`) |
+| `category` | 참고용 표시. 사이트 분류는 Airtable의 `category`를 따른다 |
+| `project term` | 연도 또는 기간 |
+| `title` / `title ko` / `title zh` / `title ja` | 작품 제목 |
+| `client` / `client ko` / `client zh` / `client ja` | 클라이언트·협업 정보 (Airtable `client`/`team`) |
+| `medium` / `medium ko` / `medium zh` / `medium ja` | 매체. 쉼표로 구분 |
+| `tags` / `tags ko` / `tags zh` / `tags ja` | 태그. 쉼표로 구분 |
+| `description` / `description ko` / `description zh` / `description ja` | 설명 블록 1 (상세 페이지 제목 옆) |
+| `middle description` / `middle description ko` / `middle description zh` / `middle description ja` | 설명 블록 2 (이미지 가운데) |
+| `bottom description` / `bottom description ko` / `bottom description zh` / `bottom description ja` | 설명 블록 3 (마지막 이미지 뒤) |
+| `personal work` / `personal work ko` / `personal work zh` / `personal work ja` | 개인 작업·졸업작품·협업 표시 |
+
+비어 있는 `zh` / `ja` 칸은 사이트에서 영문 값으로 대신 표시된다. 시트에 없는 `slug`의 작품은 Airtable의 글을 그대로 쓴다. 새 작품은 Airtable에 사진과 함께 추가하고, `projects` 탭에 같은 `slug` 행을 추가하면 중국어·일본어까지 번역해 넣을 수 있다. `npm run sync`(또는 `npm run build`)를 실행하면 시트 글을 `src/data/*.json`에 내려받는다.
+
+## Airtable 테이블 (사진·구조)
+
+- `collections`: 작품 사진, 순서, `category`, 이미지 위치 설정
+- `cv`: (예전 자리) 시트 `cv` 탭을 읽지 못했을 때만 대신 쓰는 이전 CV 데이터
+- `intro`: (예전 자리) 시트 `intro` 탭을 읽지 못했을 때만 대신 쓰는 이전 소개 데이터
 
 `collections`는 테이블 이름이다. 테이블 안 각 행은 작품 한 개다.
 
@@ -85,6 +133,8 @@ CV 항목은 `cv` 테이블의 `category` 값에 따라 `Education`(학력), `Ex
 
 ## 동기화와 배포
 
+Google Sheet는 링크 공유(보기)만으로 읽으므로 별도 토큰이 필요 없다. 스프레드시트 ID를 바꾸려면 `PORTFOLIO_SHEET_ID` 환경 변수를 쓴다.
+
 Personal Access Token에는 `data.records:read` 권한과 대상 Base 접근 권한이 필요하다. 비밀 토큰을 `VITE_` 변수나 채팅에 넣지 않는다.
 
 프로젝트 루트 `.env`에 다음 값을 둔다.
@@ -99,7 +149,9 @@ AIRTABLE_CV_VIEW_ID=Grid view
 AIRTABLE_INTRO_TABLE_NAME=intro
 ```
 
-로컬에서 `npm run sync`를 실행하면 `src/data/airtable-projects.json`, `src/data/airtable-cv.json`을 갱신한다. 스크립트는 Airtable 레코드를 수정하지 않는다.
+로컬에서 `npm run sync`(또는 `npm run build`)를 실행하면 Google Sheet의 `cv`·`intro`·`projects` 탭을 먼저 읽고, 이어서 Airtable에서 사진·구조 데이터를 받아 `src/data/airtable-projects.json`, `src/data/airtable-cv.json`, `src/data/airtable-collections.json`을 갱신한다. 스크립트는 Airtable 레코드나 시트를 수정하지 않는다.
+
+`PORTFOLIO_TOKEN`이 없는 로컬에서는 Airtable에 접속하지 않고 기존 `airtable-projects.json`의 사진·구조를 그대로 둔 채 시트 글만 병합한다. GitHub Actions에서는 Airtable 최신 사진·순서에 시트 글을 병합한다. 시트 공유가 풀려 시트를 읽지 못하면 Airtable의 기존 글로 폴백한다.
 
 GitHub Actions 배포 workflow도 위 테이블 이름을 사용한다. GitHub 저장소의 Actions secret에 `PORTFOLIO_TOKEN`을 설정한다. 배포는 매시간 자동 실행되며, 아래 Airtable 자동화를 설정하면 `intro` 변경 직후에도 실행된다.
 

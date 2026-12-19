@@ -5,18 +5,33 @@ export type CvEntry = {
   year: string;
   title: string;
   titleKo?: string;
+  titleZh?: string;
+  titleJa?: string;
   organization: string;
   organizationKo?: string;
+  organizationZh?: string;
+  organizationJa?: string;
   description: string;
   descriptionKo?: string;
+  descriptionZh?: string;
+  descriptionJa?: string;
   category?: string;
 };
 
 export type CvContent = {
   intro: string;
   introKo?: string;
+  introZh?: string;
+  introJa?: string;
   postscript?: string;
   postscriptKo?: string;
+  postscriptZh?: string;
+  postscriptJa?: string;
+  /** "About" label from the sheet's `intro` tab (about row). */
+  aboutTitle?: string;
+  aboutTitleKo?: string;
+  aboutTitleZh?: string;
+  aboutTitleJa?: string;
   entries: CvEntry[];
 };
 

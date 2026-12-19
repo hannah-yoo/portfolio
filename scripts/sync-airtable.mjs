@@ -36,6 +36,8 @@ const collectionsOutputPath = path.join(rootDir, "src", "data", "airtable-collec
 const cvTableName = process.env.AIRTABLE_CV_TABLE_NAME || "cv";
 const cvOutputPath = path.join(rootDir, "src", "data", "airtable-cv.json");
 const introTableName = process.env.AIRTABLE_INTRO_TABLE_NAME || "intro";
+const sheetId =
+  process.env.PORTFOLIO_SHEET_ID || "1rVz650MRdZYBrJ2hRc6OZKyToFWlKnPh-RhWhufHxus";
 
 const fieldAliases = {
   title: ["title", "name", "artwork", "artwork name", "project", "project name", "작품명", "제목"],
@@ -496,9 +498,334 @@ const normalizeRecord = async ({ id, fields }) => {
   };
 };
 
+// ---------------------------------------------------------------------------
+// Google Sheet database (text content: `cv`, `intro`, `projects` tabs)
+// ---------------------------------------------------------------------------
+
+// Parses a CSV document (quoted cells, doubled quotes, line breaks inside a cell).
+const parseCsv = (text) => {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let inQuotes = false;
+  const input = String(text ?? "").replace(/^\uFEFF/, "");
+
+  for (let i = 0; i < input.length; i += 1) {
+    const char = input[i];
+    if (inQuotes) {
+      if (char === '"') {
+        if (input[i + 1] === '"') {
+          field += '"';
+          i += 1;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += char;
+      }
+      continue;
+    }
+    if (char === '"') {
+      inQuotes = true;
+    } else if (char === ",") {
+      row.push(field);
+      field = "";
+    } else if (char === "\n" || char === "\r") {
+      if (char === "\r" && input[i + 1] === "\n") i += 1;
+      row.push(field);
+      field = "";
+      rows.push(row);
+      row = [];
+    } else {
+      field += char;
+    }
+  }
+  if (field !== "" || row.length > 0) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
+};
+
+// Reads one tab through the public CSV endpoint. The spreadsheet is shared as
+// "anyone with the link: viewer", so GitHub Actions needs no OAuth token.
+const fetchGoogleSheet = async (tabName) => {
+  const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}`;
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Google Sheet tab "${tabName}" request failed (HTTP ${response.status} ${response.statusText})`);
+  }
+  const text = await response.text();
+  if (/^\s*</.test(text)) {
+    throw new Error(
+      `Google Sheet tab "${tabName}" did not return CSV. Check that the file is shared with "anyone with the link".`
+    );
+  }
+  const [headerRow = [], ...bodyRows] = parseCsv(text);
+  const headers = headerRow.map((name) => normalizeKey(name));
+  return bodyRows
+    .map((cells) => cells.map((cell) => cell.trim()))
+    .filter((cells) => cells.some(Boolean))
+    .map((cells) => {
+      const row = {};
+      headers.forEach((name, index) => {
+        if (name) row[name] = cells[index] ?? "";
+      });
+      return row;
+    });
+};
+
+const loadGoogleSheets = async () => {
+  const [cvRows, introRows, projectRows] = await Promise.all([
+    fetchGoogleSheet("cv"),
+    fetchGoogleSheet("intro"),
+    fetchGoogleSheet("projects"),
+  ]);
+  return { cvRows, introRows, projectRows };
+};
+
+const rowText = (row, ...aliases) => asText(findField(row ?? {}, aliases)).trim();
+
+const splitSheetList = (value) =>
+  String(value ?? "")
+    .split(/[,，、]/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+const cvEntryFromSheetRow = (row, index) => {
+  const title = rowText(row, "project name", "title", "title en", "project");
+  const titleKo = rowText(row, "project ko", "title ko");
+  const titleZh = rowText(row, "project zh", "title zh");
+  const titleJa = rowText(row, "project ja", "title ja");
+  const organization = rowText(row, "organization");
+  const organizationKo = rowText(row, "organization ko");
+  const organizationZh = rowText(row, "organization zh");
+  const organizationJa = rowText(row, "organization ja");
+  const description = rowText(row, "description", "description en");
+  const descriptionKo = rowText(row, "description ko");
+  const descriptionZh = rowText(row, "description zh");
+  const descriptionJa = rowText(row, "description ja");
+  const year = rowText(row, "project term", "year", "period", "date", "dates", "timeline");
+  const category = rowText(row, "category");
+
+  if (
+    !(title || titleKo || titleZh || titleJa || organization || organizationKo || year || description || descriptionKo)
+  ) {
+    return null;
+  }
+
+  return {
+    id: `cv-sheet-${index + 1}`,
+    year,
+    title,
+    titleKo,
+    titleZh,
+    titleJa,
+    organization,
+    organizationKo,
+    organizationZh,
+    organizationJa,
+    description,
+    descriptionKo,
+    descriptionZh,
+    descriptionJa,
+    category,
+  };
+};
+
+const cvEntriesFromSheet = (cvRows) =>
+  cvRows.map((row, index) => cvEntryFromSheetRow(row, index)).filter(Boolean);
+
+// `intro` tab: one row per key — `about` carries the profile intro and
+// postscript, the three category keys carry the collection headings/descriptions.
+const applyIntroSheet = (introRows, introContent, collections) => {
+  const rowsByKey = new Map();
+  introRows.forEach((row) => {
+    const key = rowText(row, "key").normalize("NFKC").toLowerCase();
+    if (key && !rowsByKey.has(key)) rowsByKey.set(key, row);
+  });
+
+  const nextIntro = { ...introContent };
+  const about = rowsByKey.get("about");
+  if (about) {
+    const fields = [
+      ["intro", "description", "intro"],
+      ["introKo", "description ko", "intro ko"],
+      ["introZh", "description zh", "intro zh"],
+      ["introJa", "description ja", "intro ja"],
+      ["postscript", "postscript"],
+      ["postscriptKo", "postscript ko"],
+      ["postscriptZh", "postscript zh"],
+      ["postscriptJa", "postscript ja"],
+    ];
+    for (const [field, ...aliases] of fields) {
+      const value = rowText(about, ...aliases);
+      if (value) nextIntro[field] = value;
+    }
+    // The about row's title is the "About" menu label in Chinese / Japanese.
+    for (const [field, column] of [
+      ["aboutTitle", "title"],
+      ["aboutTitleKo", "title ko"],
+      ["aboutTitleZh", "title zh"],
+      ["aboutTitleJa", "title ja"],
+    ]) {
+      const value = rowText(about, column);
+      if (value) nextIntro[field] = value;
+    }
+  }
+
+  const nextCollections = (Array.isArray(collections) ? collections : []).map((collection) => {
+    const row = rowsByKey.get(String(collection.category || "").toLowerCase());
+    if (!row) return collection;
+    const next = { ...collection };
+    for (const field of ["title", "titleKo", "titleZh", "titleJa", "description", "descriptionKo", "descriptionZh", "descriptionJa"]) {
+      const value = rowText(row, field.replace(/[A-Z]/g, (letter) => ` ${letter.toLowerCase()}`));
+      if (value) next[field] = value;
+    }
+    return next;
+  });
+
+  return { introContent: nextIntro, collections: nextCollections, matched: rowsByKey.size > 0 };
+};
+
+// `projects` tab: text columns merged into the Airtable record of the same slug.
+const projectSheetColumns = [
+  { field: "year", column: "project term" },
+  { field: "title", column: "title" },
+  { field: "titleKo", column: "title ko" },
+  { field: "titleZh", column: "title zh" },
+  { field: "titleJa", column: "title ja" },
+  { field: "team", column: "client" },
+  { field: "teamKo", column: "client ko" },
+  { field: "teamZh", column: "client zh" },
+  { field: "teamJa", column: "client ja" },
+  { field: "medium", column: "medium", list: true },
+  { field: "mediumKo", column: "medium ko", list: true },
+  { field: "mediumZh", column: "medium zh", list: true },
+  { field: "mediumJa", column: "medium ja", list: true },
+  { field: "tags", column: "tags", list: true },
+  { field: "tagsKo", column: "tags ko", list: true },
+  { field: "tagsZh", column: "tags zh", list: true },
+  { field: "tagsJa", column: "tags ja", list: true },
+  { field: "description", column: "description" },
+  { field: "descriptionKo", column: "description ko" },
+  { field: "descriptionZh", column: "description zh" },
+  { field: "descriptionJa", column: "description ja" },
+  { field: "middleDescription", column: "middle description" },
+  { field: "middleDescriptionKo", column: "middle description ko" },
+  { field: "middleDescriptionZh", column: "middle description zh" },
+  { field: "middleDescriptionJa", column: "middle description ja" },
+  { field: "bottomDescription", column: "bottom description" },
+  { field: "bottomDescriptionKo", column: "bottom description ko" },
+  { field: "bottomDescriptionZh", column: "bottom description zh" },
+  { field: "bottomDescriptionJa", column: "bottom description ja" },
+  { field: "personalWork", column: "personal work" },
+  { field: "personalWorkKo", column: "personal work ko" },
+  { field: "personalWorkZh", column: "personal work zh" },
+  { field: "personalWorkJa", column: "personal work ja" },
+];
+
+const applyProjectSheetRow = (project, row) => {
+  if (!row) return project;
+  const next = { ...project };
+  for (const { field, column, list } of projectSheetColumns) {
+    const value = rowText(row, column);
+    if (!value) continue;
+    next[field] = list ? splitSheetList(value) : value;
+  }
+  // The first description block is rendered from topDescription when a record has
+  // one; keep both in step so an edit in the sheet always wins.
+  if (rowText(row, "description")) next.topDescription = next.description;
+  if (rowText(row, "description ko")) next.topDescriptionKo = next.descriptionKo;
+  return next;
+};
+
+const mergeProjectsWithSheet = (projects, projectRows) => {
+  const rowsBySlug = new Map();
+  projectRows.forEach((row) => {
+    const slug = rowText(row, "slug");
+    if (slug && !rowsBySlug.has(slug)) rowsBySlug.set(slug, row);
+  });
+  let matched = 0;
+  const merged = projects.map((project) => {
+    const row = rowsBySlug.get(project.slug);
+    if (!row) return project;
+    matched += 1;
+    return applyProjectSheetRow(project, row);
+  });
+  return { projects: merged, matched, sheetRows: rowsBySlug.size };
+};
+
+const readExistingCv = async () => {
+  try {
+    const existing = JSON.parse(await readFile(cvOutputPath, "utf8"));
+    return existing && typeof existing === "object" ? existing : {};
+  } catch {
+    return {};
+  }
+};
+
+const readExistingCollections = async () => {
+  try {
+    const existing = JSON.parse(await readFile(collectionsOutputPath, "utf8"));
+    return Array.isArray(existing) ? existing : [];
+  } catch {
+    return [];
+  }
+};
+
+// Writes airtable-cv.json and airtable-collections.json. The Google Sheet is the
+// top-priority database for text; `cvContent` / `introContent` / `collections`
+// are the fallbacks from Airtable (or from the files already in the repo).
+const writeCvOutputs = async ({ cvContent, introContent, collections, sheet }) => {
+  const baseCv = cvContent ?? (await readExistingCv());
+  const baseIntro = introContent ?? {};
+  let cvNext = {
+    intro: baseIntro.intro || baseCv.intro || "",
+    introKo: baseIntro.introKo || baseCv.introKo || "",
+    introZh: baseIntro.introZh || baseCv.introZh || "",
+    introJa: baseIntro.introJa || baseCv.introJa || "",
+    postscript: baseIntro.postscript || baseCv.postscript || "",
+    postscriptKo: baseIntro.postscriptKo || baseCv.postscriptKo || "",
+    postscriptZh: baseIntro.postscriptZh || baseCv.postscriptZh || "",
+    postscriptJa: baseIntro.postscriptJa || baseCv.postscriptJa || "",
+    entries: Array.isArray(baseCv.entries) ? baseCv.entries : [],
+  };
+  let collectionsNext = collections ?? (await readExistingCollections());
+
+  if (sheet) {
+    const cvFromSheet = cvEntriesFromSheet(sheet.cvRows);
+    if (cvFromSheet.length > 0) {
+      cvNext = { ...cvNext, entries: cvFromSheet };
+      console.log(`✓ [Sync] CV entries from Google Sheet: ${cvFromSheet.length} row(s).`);
+    }
+    const applied = applyIntroSheet(sheet.introRows, cvNext, collectionsNext);
+    cvNext = applied.introContent;
+    collectionsNext = applied.collections;
+    if (applied.matched) {
+      console.log(`✓ [Sync] Intro / collection text from Google Sheet (${sheet.introRows.length} row(s)).`);
+    }
+  }
+
+  await writeFile(cvOutputPath, `${JSON.stringify(cvNext, null, 2)}\n`);
+  await writeFile(collectionsOutputPath, `${JSON.stringify(collectionsNext, null, 2)}\n`);
+};
+
 async function syncAirtable() {
   const isCI = Boolean(process.env.CI || process.env.GITHUB_ACTIONS);
   console.log(`\n[Sync] PORTFOLIO_TOKEN status: ${token ? `Found (length: ${token.length})` : "NOT FOUND"}`);
+
+  // 1. Google Sheet: primary database for the text content (cv / intro / projects).
+  let sheet = null;
+  try {
+    sheet = await loadGoogleSheets();
+    console.log(
+      `✓ [Sync] Google Sheet loaded (cv: ${sheet.cvRows.length}, intro: ${sheet.introRows.length}, projects: ${sheet.projectRows.length} rows)`
+    );
+  } catch (sheetError) {
+    console.warn(`⚠️  [Sync] Could not read Google Sheet ${sheetId}: ${sheetError.message}`);
+    console.warn("ℹ️  [Sync] Falling back to Airtable text and the existing JSON files.");
+  }
 
   if (!token) {
     if (isCI) {
@@ -515,7 +842,17 @@ async function syncAirtable() {
       try {
         const existing = JSON.parse(await readFile(outputPath, "utf8"));
         if (Array.isArray(existing) && existing.length > 0) {
-          console.log(`ℹ️  [Sync] Preserving ${existing.length} existing project(s) in airtable-projects.json.\n`);
+          if (sheet) {
+            const merged = mergeProjectsWithSheet(existing, sheet.projectRows);
+            await writeFile(outputPath, `${JSON.stringify(merged.projects, null, 2)}\n`);
+            console.log(
+              `✅ [Sync] Preserved ${existing.length} existing project(s) in airtable-projects.json and applied sheet text to ${merged.matched}/${merged.sheetRows} sheet row(s).`
+            );
+          } else {
+            console.log(`ℹ️  [Sync] Preserving ${existing.length} existing project(s) in airtable-projects.json.`);
+          }
+          await writeCvOutputs({ sheet });
+          console.log("");
           return;
         }
       } catch {}
@@ -523,6 +860,7 @@ async function syncAirtable() {
 
     await mkdir(path.dirname(outputPath), { recursive: true });
     await writeFile(outputPath, "[]\n");
+    await writeCvOutputs({ sheet });
     return;
   }
 
@@ -563,9 +901,18 @@ async function syncAirtable() {
       if (project) projects.push(project);
     }
 
+    let outputProjects = projects;
+    if (sheet) {
+      const merged = mergeProjectsWithSheet(projects, sheet.projectRows);
+      outputProjects = merged.projects;
+      console.log(
+        `✓ [Sync] Applied Google Sheet projects text by slug: ${merged.matched}/${merged.sheetRows} sheet row(s) matched ${projects.length} project(s).`
+      );
+    }
+
     await mkdir(path.dirname(outputPath), { recursive: true });
-    await writeFile(outputPath, `${JSON.stringify(projects, null, 2)}\n`);
-    console.log(`✅ [Sync] Successfully synced ${projects.length} project(s) to src/data/airtable-projects.json\n`);
+    await writeFile(outputPath, `${JSON.stringify(outputProjects, null, 2)}\n`);
+    console.log(`✅ [Sync] Successfully synced ${outputProjects.length} project(s) to src/data/airtable-projects.json\n`);
 
     try {
       const cvUrl = `https://api.airtable.com/v0/${baseId}/${encodeURIComponent(cvTableName)}`;
@@ -589,6 +936,7 @@ async function syncAirtable() {
 
       const cvContent = normalizeCvRecords(cvRecords);
       let introContent = { intro: "", introKo: "", postscript: "", postscriptKo: "" };
+      let collectionsContent;
 
       try {
         const introUrl = `https://api.airtable.com/v0/${baseId}/${encodeURIComponent(introTableName)}`;
@@ -609,29 +957,31 @@ async function syncAirtable() {
           introOffset = introPayload.offset;
         } while (introOffset);
 
-        const fallbackCollections = JSON.parse(await readFile(collectionsOutputPath, "utf8"));
-        introContent = normalizeIntroRecords(introRecords, fallbackCollections);
-        await writeFile(
-          collectionsOutputPath,
-          `${JSON.stringify(introContent.collections, null, 2)}\n`
-        );
-        console.log(`✅ [Sync] Successfully synced intro from ${introTableName}`);
+        const fallbackCollections = await readExistingCollections();
+        const normalizedIntro = normalizeIntroRecords(introRecords, fallbackCollections);
+        introContent = normalizedIntro;
+        collectionsContent = normalizedIntro.collections;
+        console.log(`✅ [Sync] Synced intro from ${introTableName}`);
       } catch (introError) {
         console.warn(`⚠️  [Sync] Could not sync intro table ${introTableName}: ${introError.message}`);
         console.warn(`ℹ️  [Sync] Keeping legacy intro fields from ${cvTableName}.`);
       }
 
-      await writeFile(cvOutputPath, `${JSON.stringify({
-        ...cvContent,
-        intro: introContent.intro || cvContent.intro,
-        introKo: introContent.introKo || cvContent.introKo,
-        postscript: introContent.postscript || cvContent.postscript,
-        postscriptKo: introContent.postscriptKo || cvContent.postscriptKo,
-      }, null, 2)}\n`);
-      console.log(`✅ [Sync] Successfully synced CV from ${cvTableName}\n`);
+      await writeCvOutputs({
+        cvContent,
+        introContent,
+        collections: collectionsContent,
+        sheet,
+      });
+      console.log(`✅ [Sync] Successfully synced CV from ${sheet ? "Google Sheet + " : ""}${cvTableName}\n`);
     } catch (cvError) {
       console.warn(`⚠️  [Sync] Could not sync CV table ${cvTableName}: ${cvError.message}`);
-      console.warn("ℹ️  [Sync] Keeping existing airtable-cv.json.\n");
+      console.warn("ℹ️  [Sync] Falling back to the Google Sheet and the existing airtable-cv.json.\n");
+      try {
+        await writeCvOutputs({ sheet });
+      } catch (writeError) {
+        console.warn(`⚠️  [Sync] Could not update airtable-cv.json: ${writeError.message}`);
+      }
     }
   } catch (err) {
     console.error(`\n❌ [Sync] Error fetching from Airtable:`, err.message);

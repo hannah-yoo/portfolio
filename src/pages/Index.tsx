@@ -10,6 +10,8 @@ import { designer } from "@/data/designer";
 import { useTheme } from "next-themes";
 import { List, ListFilter, Moon, Sun } from "lucide-react";
 import { bilingualLayoutClass } from "@/lib/bilingual";
+import { pickLocalized, useLanguage } from "@/i18n/LanguageContext";
+import { t, type UiKey } from "@/i18n/strings";
 
 interface HyParticle {
   id: number;
@@ -61,6 +63,13 @@ const cvGroupDefinitions: CvGroupDefinition[] = [
   { key: "other", label: "Other", labelKo: "기타", keywords: [] },
 ];
 
+const cvGroupLabelKeys: Record<CvGroupKey, UiKey> = {
+  education: "cv.group.education",
+  experience: "cv.group.experience",
+  exhibition: "cv.group.exhibition",
+  other: "cv.group.other",
+};
+
 const normalizeCvCategory = (category?: string) =>
   (category || "").toLowerCase().replace(/\s+/g, " ").trim();
 
@@ -107,6 +116,7 @@ const Index = () => {
   const lastPointer = useRef<{ x: number; y: number } | null>(null);
   const prefersReducedMotion = useReducedMotion();
   const { resolvedTheme, setTheme } = useTheme();
+  const { lang, localized } = useLanguage();
 
   useEffect(() => {
     let active = true;
@@ -146,6 +156,33 @@ const Index = () => {
       },
     ]);
   };
+
+  const themeLabel = localized
+    ? resolvedTheme === "dark"
+      ? t(lang, "about.light")
+      : t(lang, "about.dark")
+    : resolvedTheme === "dark"
+      ? "Light"
+      : "Dark";
+  const themeAriaLabel = localized
+    ? resolvedTheme === "dark"
+      ? t(lang, "about.switchToLight")
+      : t(lang, "about.switchToDark")
+    : resolvedTheme === "dark"
+      ? "Switch to light mode"
+      : "Switch to dark mode";
+  const localizedIntro = pickLocalized(
+    lang,
+    cvContent.intro || designer.bio,
+    cvContent.introZh,
+    cvContent.introJa
+  );
+  const localizedPostscript = pickLocalized(
+    lang,
+    cvContent.postscript,
+    cvContent.postscriptZh,
+    cvContent.postscriptJa
+  );
 
   return (
     <PageTransition>
@@ -192,21 +229,29 @@ const Index = () => {
               <span className="about-title-name">{designer.name}</span>
               <span className="about-title-ko" lang="ko">유해나</span>
             </h1>
-            <p className="portfolio-lede">{cvContent.intro || designer.bio}</p>
-            {cvContent.introKo && (
-              <p className="portfolio-lede bilingual-secondary" lang="ko">{cvContent.introKo}</p>
+            {localized ? (
+              localizedIntro && <p className="portfolio-lede">{localizedIntro}</p>
+            ) : (
+              <>
+                <p className="portfolio-lede">{cvContent.intro || designer.bio}</p>
+                {cvContent.introKo && (
+                  <p className="portfolio-lede bilingual-secondary" lang="ko">{cvContent.introKo}</p>
+                )}
+              </>
             )}
-            {cvContent.postscript && <p className="portfolio-postscript">{cvContent.postscript}</p>}
+            {localized
+              ? localizedPostscript && <p className="portfolio-postscript">{localizedPostscript}</p>
+              : cvContent.postscript && <p className="portfolio-postscript">{cvContent.postscript}</p>}
             <div className="about-built-by">
               <button
                 type="button"
                 className="theme-toggle"
                 onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-                aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+                aria-label={themeAriaLabel}
                 aria-pressed={resolvedTheme === "dark"}
               >
                 {resolvedTheme === "dark" ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
-                <span>{resolvedTheme === "dark" ? "Light" : "Dark"}</span>
+                <span>{themeLabel}</span>
               </button>
             </div>
           </section>
@@ -223,16 +268,30 @@ const Index = () => {
                     className="about-cv-toggle"
                     onClick={() => setExperienceOnly((current) => !current)}
                     aria-controls="cv-groups"
-                    aria-label={experienceOnly ? "Show all CV sections" : "Show experience only"}
+                    aria-label={
+                      experienceOnly
+                        ? localized
+                          ? t(lang, "cv.toggle.showAll")
+                          : "Show all CV sections"
+                        : localized
+                          ? t(lang, "cv.toggle.showExperienceOnly")
+                          : "Show experience only"
+                    }
                     data-state={experienceOnly ? "experience" : "all"}
                   >
                     {experienceOnly ? <List aria-hidden="true" /> : <ListFilter aria-hidden="true" />}
-                    <span className="bilingual-inline">
-                      <span>{experienceOnly ? "All" : "Experience only"}</span>
-                      <span lang="ko" className="project-inline-ko">
-                        {experienceOnly ? "전체" : "업무경험만"}
+                    {localized ? (
+                      <span>
+                        {experienceOnly ? t(lang, "cv.toggle.all") : t(lang, "cv.toggle.experienceOnly")}
                       </span>
-                    </span>
+                    ) : (
+                      <span className="bilingual-inline">
+                        <span>{experienceOnly ? "All" : "Experience only"}</span>
+                        <span lang="ko" className="project-inline-ko">
+                          {experienceOnly ? "전체" : "업무경험만"}
+                        </span>
+                      </span>
+                    )}
                   </button>
                 )}
               </div>
@@ -242,37 +301,61 @@ const Index = () => {
                     {column.groups.map((group) => (
                       <div className="about-cv-group" key={group.key}>
                         <h3 className="about-cv-group-heading" id={`cv-group-${group.key}`}>
-                          <span className={bilingualLayoutClass(group.label, group.labelKo)}>
-                            <span>{group.label}</span>
-                            <span lang="ko" className="project-inline-ko">{group.labelKo}</span>
-                          </span>
+                          {localized ? (
+                            <span>{t(lang, cvGroupLabelKeys[group.key])}</span>
+                          ) : (
+                            <span className={bilingualLayoutClass(group.label, group.labelKo)}>
+                              <span>{group.label}</span>
+                              <span lang="ko" className="project-inline-ko">{group.labelKo}</span>
+                            </span>
+                          )}
                         </h3>
                         <ul className="about-cv-list" aria-labelledby={`cv-group-${group.key}`}>
                           {group.entries.map((entry) => (
                             <li key={entry.id}>
                               <span className="about-cv-year">{entry.year}</span>
-                              <div>
-                                <h4>
-                                  <span className={bilingualLayoutClass(entry.title, entry.titleKo)}>
-                                    <span>{entry.title}</span>
-                                    {entry.titleKo && <span lang="ko" className="project-inline-ko">{entry.titleKo}</span>}
-                                  </span>
-                                </h4>
-                                <p>
-                                  <span className={bilingualLayoutClass(entry.organization, entry.organizationKo)}>
-                                    <span>{entry.organization}</span>
-                                    {entry.organizationKo && <span lang="ko" className="project-inline-ko">{entry.organizationKo}</span>}
-                                  </span>
-                                </p>
-                                {(entry.description || entry.descriptionKo) && (
-                                  <p className="about-cv-description">
-                                    <span className={bilingualLayoutClass(entry.description, entry.descriptionKo)}>
-                                      {entry.description && <span>{entry.description}</span>}
-                                      {entry.descriptionKo && <span lang="ko" className="project-inline-ko">{entry.descriptionKo}</span>}
+                              {localized ? (
+                                <div>
+                                  <h4>
+                                    <span>{pickLocalized(lang, entry.title, entry.titleZh, entry.titleJa)}</span>
+                                  </h4>
+                                  <p>
+                                    <span>
+                                      {pickLocalized(lang, entry.organization, entry.organizationZh, entry.organizationJa)}
                                     </span>
                                   </p>
-                                )}
-                              </div>
+                                  {pickLocalized(lang, entry.description, entry.descriptionZh, entry.descriptionJa) && (
+                                    <p className="about-cv-description">
+                                      <span>
+                                        {pickLocalized(lang, entry.description, entry.descriptionZh, entry.descriptionJa)}
+                                      </span>
+                                    </p>
+                                  )}
+                                </div>
+                              ) : (
+                                <div>
+                                  <h4>
+                                    <span className={bilingualLayoutClass(entry.title, entry.titleKo)}>
+                                      <span>{entry.title}</span>
+                                      {entry.titleKo && <span lang="ko" className="project-inline-ko">{entry.titleKo}</span>}
+                                    </span>
+                                  </h4>
+                                  <p>
+                                    <span className={bilingualLayoutClass(entry.organization, entry.organizationKo)}>
+                                      <span>{entry.organization}</span>
+                                      {entry.organizationKo && <span lang="ko" className="project-inline-ko">{entry.organizationKo}</span>}
+                                    </span>
+                                  </p>
+                                  {(entry.description || entry.descriptionKo) && (
+                                    <p className="about-cv-description">
+                                      <span className={bilingualLayoutClass(entry.description, entry.descriptionKo)}>
+                                        {entry.description && <span>{entry.description}</span>}
+                                        {entry.descriptionKo && <span lang="ko" className="project-inline-ko">{entry.descriptionKo}</span>}
+                                      </span>
+                                    </p>
+                                  )}
+                                </div>
+                              )}
                             </li>
                           ))}
                         </ul>

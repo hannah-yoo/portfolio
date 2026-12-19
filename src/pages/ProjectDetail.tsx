@@ -14,6 +14,8 @@ import { PortfolioFooter } from "@/components/navigation/PortfolioChrome";
 import { getProjectWebsiteUrl, removeProjectWebsiteUrl } from "@/lib/projectWebsite";
 import { bilingualLayoutClass } from "@/lib/bilingual";
 import { projectExternalLinks } from "@/data/projectLinks";
+import { pickLocalized, pickLocalizedList, useLanguage } from "@/i18n/LanguageContext";
+import { t } from "@/i18n/strings";
 
 /**
  * ProjectDetail Page
@@ -25,6 +27,7 @@ const ProjectDetail = () => {
   const [projects, setProjects] = useState<Project[]>(getAllProjects());
   const [isLoading, setIsLoading] = useState(true);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const { lang, localized } = useLanguage();
 
   useEffect(() => {
     let active = true;
@@ -49,8 +52,14 @@ const ProjectDetail = () => {
       <div className="portfolio-shell">
         <main id="main-content" className="portfolio-project">
           <p className="portfolio-muted project-bilingual-line">
-            <span>Loading project…</span>
-            <span lang="ko">프로젝트를 불러오는 중…</span>
+            {localized ? (
+              <span>{t(lang, "project.loading")}</span>
+            ) : (
+              <>
+                <span>Loading project…</span>
+                <span lang="ko">프로젝트를 불러오는 중…</span>
+              </>
+            )}
           </p>
         </main>
         <PortfolioFooter />
@@ -98,24 +107,45 @@ const ProjectDetail = () => {
   const topDescriptionKo = project.topDescriptionKo || project.descriptionKo;
   const infoDescription = stripWebsiteUrl(topDescription, websiteUrl);
   const infoDescriptionKo = stripWebsiteUrl(topDescriptionKo, websiteUrl);
-  const hasInfoDescription = Boolean(infoDescription || infoDescriptionKo);
+  const infoDescriptionLocalized = stripWebsiteUrl(
+    pickLocalized(lang, topDescription, project.descriptionZh, project.descriptionJa),
+    websiteUrl
+  );
+  const hasInfoDescription = localized
+    ? Boolean(infoDescriptionLocalized)
+    : Boolean(infoDescription || infoDescriptionKo);
+  const titleLocalized = pickLocalized(lang, project.title, project.titleZh, project.titleJa);
+  const subtitleLocalized = project.subtitle || project.subtitleKo || "";
+  const teamLocalized = pickLocalized(lang, project.team, project.teamZh, project.teamJa);
+  const personalWorkLocalized = pickLocalized(
+    lang,
+    personalWork || personalWorkKo,
+    project.personalWorkZh,
+    project.personalWorkJa
+  );
   const descriptions = [
     {
       afterImage: project.topDescriptionAfterImage ?? 0,
       description: topDescription,
       descriptionKo: topDescriptionKo,
+      descriptionZh: project.descriptionZh,
+      descriptionJa: project.descriptionJa,
       showText: false,
     },
     {
       afterImage: project.middleDescriptionAfterImage ?? Math.ceil(media.length / 2),
       description: project.middleDescription,
       descriptionKo: project.middleDescriptionKo,
+      descriptionZh: project.middleDescriptionZh,
+      descriptionJa: project.middleDescriptionJa,
       showText: true,
     },
     {
       afterImage: project.bottomDescriptionAfterImage ?? media.length,
       description: project.bottomDescription,
       descriptionKo: project.bottomDescriptionKo,
+      descriptionZh: project.bottomDescriptionZh,
+      descriptionJa: project.bottomDescriptionJa,
       showText: true,
     },
   ].map((item, index) => ({
@@ -128,15 +158,17 @@ const ProjectDetail = () => {
   }));
   const descriptionsAfter = (imageCount: number) =>
     descriptions
-      .filter(({ afterImage, description, descriptionKo, websiteUrl: itemWebsiteUrl, showText }) => {
+      .filter(({ afterImage, description, descriptionKo, descriptionZh, descriptionJa, websiteUrl: itemWebsiteUrl, showText }) => {
         if (afterImage !== imageCount) return false;
         // A website-only description (just the URL) belongs to the embedded
         // preview, so it keeps the wrapper but no empty text paragraph.
-        const hasText =
-          showText &&
-          Boolean(
-            stripWebsiteUrl(description, itemWebsiteUrl) || stripWebsiteUrl(descriptionKo, itemWebsiteUrl)
-          );
+        const hasText = localized
+          ? showText &&
+            Boolean(stripWebsiteUrl(pickLocalized(lang, description, descriptionZh, descriptionJa), itemWebsiteUrl))
+          : showText &&
+            Boolean(
+              stripWebsiteUrl(description, itemWebsiteUrl) || stripWebsiteUrl(descriptionKo, itemWebsiteUrl)
+            );
         return hasText || Boolean(itemWebsiteUrl);
       })
       .map((item, index) => (
@@ -145,6 +177,8 @@ const ProjectDetail = () => {
             <ProjectDescription
               description={item.description}
               descriptionKo={item.descriptionKo}
+              descriptionZh={item.descriptionZh}
+              descriptionJa={item.descriptionJa}
               websiteUrl={item.websiteUrl}
             />
           )}
@@ -153,7 +187,15 @@ const ProjectDetail = () => {
           )}
         </FadeIn>
       ));
-  const breakpoints = [...new Set(descriptions.filter((item) => item.description || item.descriptionKo).map((item) => item.afterImage))].filter((value) => value > 0).sort((x, y) => x - y);
+  const breakpoints = [
+    ...new Set(
+      descriptions
+        .filter((item) => item.description || item.descriptionKo || item.descriptionZh || item.descriptionJa)
+        .map((item) => item.afterImage)
+    ),
+  ]
+    .filter((value) => value > 0)
+    .sort((x, y) => x - y);
   const segments = [...new Set([...breakpoints, media.length])]
     .filter((end) => end > 0)
     .map((end, index, ends) => {
@@ -181,57 +223,88 @@ const ProjectDetail = () => {
               <FadeIn>
                 {project.year && <p className="portfolio-eyebrow">{project.year}</p>}
                 <h1 className="portfolio-title project-title-bilingual">
-                  <span className={bilingualLayoutClass(project.title, project.titleKo)}>
-                    {project.title}
-                    {project.titleKo && <span className="project-inline-ko" lang="ko">{project.titleKo}</span>}
-                  </span>
+                  {localized ? (
+                    <span>{titleLocalized}</span>
+                  ) : (
+                    <span className={bilingualLayoutClass(project.title, project.titleKo)}>
+                      {project.title}
+                      {project.titleKo && <span className="project-inline-ko" lang="ko">{project.titleKo}</span>}
+                    </span>
+                  )}
                 </h1>
                 {(project.subtitle || project.subtitleKo) && (
                   <p className="portfolio-lede project-bilingual-line">
-                    <span className={bilingualLayoutClass(project.subtitle, project.subtitleKo)}>
-                      {project.subtitle && <span>{project.subtitle}</span>}
-                      {project.subtitleKo && <span className="project-inline-ko" lang="ko">{project.subtitleKo}</span>}
-                    </span>
+                    {localized ? (
+                      <span>{subtitleLocalized}</span>
+                    ) : (
+                      <span className={bilingualLayoutClass(project.subtitle, project.subtitleKo)}>
+                        {project.subtitle && <span>{project.subtitle}</span>}
+                        {project.subtitleKo && <span className="project-inline-ko" lang="ko">{project.subtitleKo}</span>}
+                      </span>
+                    )}
                   </p>
                 )}
                 {[project.team, personalWork, personalWorkKo, project.timeline].some(Boolean) && (
-                  <p className="portfolio-project-top-meta project-bilingual-line">
-                    {(hasPersonalWork || project.team || localizedTeam) && (
-                      <span className={`project-bilingual-pair ${bilingualLayoutClass(
-                        hasPersonalWork ? personalWork : project.team,
-                        hasPersonalWork ? personalWorkKo : localizedTeam
-                      )}`}>
-                        {hasPersonalWork ? (
-                          <>
-                            {personalWork && <span>{personalWork}</span>}
-                            {personalWorkKo && <span className="project-inline-ko" lang="ko">{personalWorkKo}</span>}
-                          </>
-                        ) : (
-                          <>
-                            {project.team && (
-                              <span>{showClientLabel ? `Client: ${project.team}` : project.team}</span>
-                            )}
-                            {localizedTeam && (
-                              <span className="project-inline-ko" lang="ko">
-                                {showClientLabel ? `클라이언트: ${localizedTeam}` : localizedTeam}
-                              </span>
-                            )}
-                          </>
-                        )}
-                      </span>
-                    )}
-                    {(project.timeline || localizedTimeline) && (
-                      <span className={`project-bilingual-pair ${bilingualLayoutClass(
-                        project.timeline,
-                        localizedTimeline
-                      )}`}>
-                        {project.timeline && <span>{project.timeline}</span>}
-                        {localizedTimeline && (
-                          <span className="project-inline-ko" lang="ko">{localizedTimeline}</span>
-                        )}
-                      </span>
-                    )}
-                  </p>
+                  localized ? (
+                    <p className="portfolio-project-top-meta project-bilingual-line">
+                      {(hasPersonalWork || project.team || localizedTeam) && (
+                        <span className="project-bilingual-pair">
+                          {hasPersonalWork ? (
+                            <span>{personalWorkLocalized}</span>
+                          ) : (
+                            <span>
+                              {showClientLabel
+                                ? `${t(lang, "project.clientPrefix")}${teamLocalized}`
+                                : teamLocalized}
+                            </span>
+                          )}
+                        </span>
+                      )}
+                      {(project.timeline || localizedTimeline) && (
+                        <span className="project-bilingual-pair">
+                          <span>{project.timeline || localizedTimeline}</span>
+                        </span>
+                      )}
+                    </p>
+                  ) : (
+                    <p className="portfolio-project-top-meta project-bilingual-line">
+                      {(hasPersonalWork || project.team || localizedTeam) && (
+                        <span className={`project-bilingual-pair ${bilingualLayoutClass(
+                          hasPersonalWork ? personalWork : project.team,
+                          hasPersonalWork ? personalWorkKo : localizedTeam
+                        )}`}>
+                          {hasPersonalWork ? (
+                            <>
+                              {personalWork && <span>{personalWork}</span>}
+                              {personalWorkKo && <span className="project-inline-ko" lang="ko">{personalWorkKo}</span>}
+                            </>
+                          ) : (
+                            <>
+                              {project.team && (
+                                <span>{showClientLabel ? `Client: ${project.team}` : project.team}</span>
+                              )}
+                              {localizedTeam && (
+                                <span className="project-inline-ko" lang="ko">
+                                  {showClientLabel ? `클라이언트: ${localizedTeam}` : localizedTeam}
+                                </span>
+                              )}
+                            </>
+                          )}
+                        </span>
+                      )}
+                      {(project.timeline || localizedTimeline) && (
+                        <span className={`project-bilingual-pair ${bilingualLayoutClass(
+                          project.timeline,
+                          localizedTimeline
+                        )}`}>
+                          {project.timeline && <span>{project.timeline}</span>}
+                          {localizedTimeline && (
+                            <span className="project-inline-ko" lang="ko">{localizedTimeline}</span>
+                          )}
+                        </span>
+                      )}
+                    </p>
+                  )
                 )}
                 {externalLinks.length > 0 && (
                   <div className="portfolio-project-outlinks">
@@ -243,10 +316,14 @@ const ProjectDetail = () => {
                         target="_blank"
                         rel="noreferrer"
                       >
-                        <span className="bilingual-inline">
-                          <span>{link.label}</span>
-                          <span className="project-inline-ko" lang="ko">{link.labelKo}</span>
-                        </span>
+                        {localized ? (
+                          <span>{pickLocalized(lang, link.label, link.labelZh, link.labelJa)}</span>
+                        ) : (
+                          <span className="bilingual-inline">
+                            <span>{link.label}</span>
+                            <span className="project-inline-ko" lang="ko">{link.labelKo}</span>
+                          </span>
+                        )}
                         <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
                       </a>
                     ))}
@@ -254,39 +331,66 @@ const ProjectDetail = () => {
                 )}
                 {project.externalUrl && (
                   <a className="portfolio-project-link" href={project.externalUrl} target="_blank" rel="noreferrer">
-                    <span className="project-action-label bilingual-inline">
-                      <span>Open original</span>
-                      <span className="project-inline-ko" lang="ko">원본 보기</span>
-                    </span>
+                    {localized ? (
+                      <span className="project-action-label">
+                        <span>{t(lang, "project.openOriginal")}</span>
+                      </span>
+                    ) : (
+                      <span className="project-action-label bilingual-inline">
+                        <span>Open original</span>
+                        <span className="project-inline-ko" lang="ko">원본 보기</span>
+                      </span>
+                    )}
                     <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
                   </a>
                 )}
-                {Boolean(project.medium?.length || project.mediumKo?.length) && (
+                {Boolean(project.medium?.length || project.mediumKo?.length || project.mediumZh?.length || project.mediumJa?.length) && (
                   <p className="portfolio-project-medium project-bilingual-line">
-                    <span className={bilingualLayoutClass(project.medium?.join(" · "), project.mediumKo?.join(" · "))}>
-                      {project.medium && project.medium.length > 0 && <span>{project.medium.join(" · ")}</span>}
-                      {project.mediumKo?.length ? (
-                        <span className="project-inline-ko" lang="ko">{project.mediumKo.join(" · ")}</span>
-                      ) : null}
-                    </span>
+                    {localized ? (
+                      <span>
+                        {pickLocalizedList(lang, project.medium, project.mediumZh, project.mediumJa).join(" · ")}
+                      </span>
+                    ) : (
+                      <span className={bilingualLayoutClass(project.medium?.join(" · "), project.mediumKo?.join(" · "))}>
+                        {project.medium && project.medium.length > 0 && <span>{project.medium.join(" · ")}</span>}
+                        {project.mediumKo?.length ? (
+                          <span className="project-inline-ko" lang="ko">{project.mediumKo.join(" · ")}</span>
+                        ) : null}
+                      </span>
+                    )}
                   </p>
                 )}
                 {(project.role || project.roleKo) && (
-                  <h2 className="portfolio-project-role project-bilingual-line">
-                    <span className={bilingualLayoutClass(project.role?.split(",")[0], project.roleKo)}>
-                      {project.role && <span>{project.role.split(",")[0]}</span>}
-                      {project.roleKo && <span className="project-inline-ko" lang="ko">{project.roleKo}</span>}
-                    </span>
-                  </h2>
+                  localized ? (
+                    <h2 className="portfolio-project-role project-bilingual-line">
+                      <span>{project.role?.split(",")[0] || project.roleKo}</span>
+                    </h2>
+                  ) : (
+                    <h2 className="portfolio-project-role project-bilingual-line">
+                      <span className={bilingualLayoutClass(project.role?.split(",")[0], project.roleKo)}>
+                        {project.role && <span>{project.role.split(",")[0]}</span>}
+                        {project.roleKo && <span className="project-inline-ko" lang="ko">{project.roleKo}</span>}
+                      </span>
+                    </h2>
+                  )
                 )}
                 {!!project.tags?.length && (
-                  <ul className="portfolio-project-tags" aria-label="Project tags">
+                  <ul
+                    className="portfolio-project-tags"
+                    aria-label={localized ? t(lang, "project.tagsAria") : "Project tags"}
+                  >
                     {project.tags.map((tag, index) => (
                       <li key={`${tag}-${index}`}>
                         <Link className="portfolio-project-tag" to={`/tags/${encodeURIComponent(tag)}`}>
-                          <span>{tag}</span>
-                          {project.tagsKo?.[index] && (
-                            <span lang="ko">{project.tagsKo[index]}</span>
+                          {localized ? (
+                            <span>{pickLocalized(lang, tag, project.tagsZh?.[index], project.tagsJa?.[index])}</span>
+                          ) : (
+                            <>
+                              <span>{tag}</span>
+                              {project.tagsKo?.[index] && (
+                                <span lang="ko">{project.tagsKo[index]}</span>
+                              )}
+                            </>
                           )}
                         </Link>
                       </li>
@@ -295,12 +399,16 @@ const ProjectDetail = () => {
                 )}
                 {hasInfoDescription && (
                   <p className="portfolio-project-description portfolio-project-info-description">
-                    <span className={bilingualLayoutClass(infoDescription, infoDescriptionKo)}>
-                      {infoDescription && <span>{infoDescription}</span>}
-                      {infoDescriptionKo && (
-                        <span className="project-inline-ko" lang="ko">{infoDescriptionKo}</span>
-                      )}
-                    </span>
+                    {localized ? (
+                      <span>{infoDescriptionLocalized}</span>
+                    ) : (
+                      <span className={bilingualLayoutClass(infoDescription, infoDescriptionKo)}>
+                        {infoDescription && <span>{infoDescription}</span>}
+                        {infoDescriptionKo && (
+                          <span className="project-inline-ko" lang="ko">{infoDescriptionKo}</span>
+                        )}
+                      </span>
+                    )}
                   </p>
                 )}
               </FadeIn>
@@ -357,29 +465,53 @@ const ProjectDetail = () => {
           <FadeIn>
             {nextProject ? (
               <Link to={`/projects/${nextProject.slug}`}>
-                <span className={`project-next-label ${bilingualLayoutClass("Next work", "다음 작업")}`}>
-                  <span>Next work</span>
-                  <span lang="ko">다음 작업</span>
+                <span className={localized ? "project-next-label" : `project-next-label ${bilingualLayoutClass("Next work", "다음 작업")}`}>
+                  {localized ? (
+                    <span>{t(lang, "project.nextWork")}</span>
+                  ) : (
+                    <>
+                      <span>Next work</span>
+                      <span lang="ko">다음 작업</span>
+                    </>
+                  )}
                 </span>
-                <span className={`project-next-title ${bilingualLayoutClass(nextProject.title, nextProject.titleKo)}`}>
-                  <span>{nextProject.title}</span>
-                  {nextProject.titleKo && (
-                    <span className="project-inline-ko" lang="ko">{nextProject.titleKo}</span>
+                <span className={localized ? "project-next-title" : `project-next-title ${bilingualLayoutClass(nextProject.title, nextProject.titleKo)}`}>
+                  {localized ? (
+                    <span>{pickLocalized(lang, nextProject.title, nextProject.titleZh, nextProject.titleJa)}</span>
+                  ) : (
+                    <>
+                      <span>{nextProject.title}</span>
+                      {nextProject.titleKo && (
+                        <span className="project-inline-ko" lang="ko">{nextProject.titleKo}</span>
+                      )}
+                    </>
                   )}
                 </span>
               </Link>
             ) : (
               <Link to="/design">
                 <span className="project-next-label bilingual-stacked">
-                  <span>Back to work</span>
-                  <span lang="ko">작업으로 돌아가기</span>
+                  {localized ? (
+                    <span>{t(lang, "project.backToWork")}</span>
+                  ) : (
+                    <>
+                      <span>Back to work</span>
+                      <span lang="ko">작업으로 돌아가기</span>
+                    </>
+                  )}
                 </span>
               </Link>
             )}
             <Link to="/design">
-              <span className={`project-next-label ${bilingualLayoutClass("All work", "전체 작업")}`}>
-                <span>All work</span>
-                <span lang="ko">전체 작업</span>
+              <span className={localized ? "project-next-label" : `project-next-label ${bilingualLayoutClass("All work", "전체 작업")}`}>
+                {localized ? (
+                  <span>{t(lang, "project.allWork")}</span>
+                ) : (
+                  <>
+                    <span>All work</span>
+                    <span lang="ko">전체 작업</span>
+                  </>
+                )}
               </span>
             </Link>
           </FadeIn>
@@ -388,9 +520,15 @@ const ProjectDetail = () => {
           <section className="portfolio-related-work">
             <FadeIn>
               <h2 className="project-bilingual-line">
-                <span className={`project-next-title ${bilingualLayoutClass("Related work", "관련 작업")}`}>
-                  <span>Related work</span>
-                  <span className="project-inline-ko" lang="ko">관련 작업</span>
+                <span className={localized ? "project-next-title" : `project-next-title ${bilingualLayoutClass("Related work", "관련 작업")}`}>
+                  {localized ? (
+                    <span>{t(lang, "project.relatedWork")}</span>
+                  ) : (
+                    <>
+                      <span>Related work</span>
+                      <span className="project-inline-ko" lang="ko">관련 작업</span>
+                    </>
+                  )}
                 </span>
               </h2>
               <div className="portfolio-related-grid">
@@ -408,9 +546,15 @@ const ProjectDetail = () => {
                         />
                       </div>
                     )}
-                    <span className={`project-bilingual-line ${bilingualLayoutClass(relatedProject.title, relatedProject.titleKo)}`}>
-                      <span>{relatedProject.title}</span>
-                      {relatedProject.titleKo && <span className="project-inline-ko" lang="ko">{relatedProject.titleKo}</span>}
+                    <span className={localized ? "project-bilingual-line" : `project-bilingual-line ${bilingualLayoutClass(relatedProject.title, relatedProject.titleKo)}`}>
+                      {localized ? (
+                        <span>{pickLocalized(lang, relatedProject.title, relatedProject.titleZh, relatedProject.titleJa)}</span>
+                      ) : (
+                        <>
+                          <span>{relatedProject.title}</span>
+                          {relatedProject.titleKo && <span className="project-inline-ko" lang="ko">{relatedProject.titleKo}</span>}
+                        </>
+                      )}
                     </span>
                   </Link>
                 ))}
@@ -427,7 +571,7 @@ const ProjectDetail = () => {
             index={Math.min(lightboxIndex, lightboxImages.length - 1)}
             onIndexChange={setLightboxIndex}
             onClose={() => setLightboxIndex(null)}
-            title={project.title}
+            title={titleLocalized}
           />
         )}
       </div>
@@ -495,14 +639,34 @@ const stripWebsiteUrl = (text: string | undefined, websiteUrl?: string) =>
 const ProjectDescription = ({
   description,
   descriptionKo,
+  descriptionZh,
+  descriptionJa,
   websiteUrl,
 }: {
   description?: string;
   descriptionKo?: string;
+  descriptionZh?: string;
+  descriptionJa?: string;
   websiteUrl?: string;
 }) => {
+  const { lang, localized } = useLanguage();
   const english = stripWebsiteUrl(description, websiteUrl);
   const korean = stripWebsiteUrl(descriptionKo, websiteUrl);
+  const localizedText = stripWebsiteUrl(
+    pickLocalized(lang, description, descriptionZh, descriptionJa),
+    websiteUrl
+  );
+
+  if (localized) {
+    if (!localizedText) return null;
+    return (
+      <div className="portfolio-project-gallery-description">
+        <p className="portfolio-project-description">
+          <span>{localizedText}</span>
+        </p>
+      </div>
+    );
+  }
 
   if (!english && !korean) return null;
 
@@ -519,6 +683,7 @@ const ProjectDescription = ({
 };
 
 const ProjectWebsiteEmbed = ({ url, title }: { url: string; title: string }) => {
+  const { lang, localized } = useLanguage();
   const targetUrl = new URL(url);
   const appBasePath = new URL(import.meta.env.BASE_URL, window.location.origin).pathname;
   const isPortfolioPage =
@@ -537,7 +702,7 @@ const ProjectWebsiteEmbed = ({ url, title }: { url: string; title: string }) => 
         />
       )}
       <a href={url} target="_blank" rel="noreferrer">
-        Open website in a new tab
+        {localized ? t(lang, "project.openWebsite") : "Open website in a new tab"}
       </a>
     </div>
   );
@@ -566,6 +731,8 @@ const ProjectHeroImage = ({
   onOpen: () => void;
 }) => {
   const [aspectRatio, setAspectRatio] = useState(16 / 9);
+  const { lang, localized } = useLanguage();
+  const title = pickLocalized(lang, project.title, project.titleZh, project.titleJa);
 
   return (
     <div className="project-hero-image" style={{ aspectRatio, "--hero-ratio": aspectRatio } as CSSProperties}>
@@ -573,7 +740,7 @@ const ProjectHeroImage = ({
         type="button"
         className="project-image-open"
         onClick={onOpen}
-        aria-label={`Open ${project.title} hero image larger`}
+        aria-label={localized ? `${t(lang, "project.openHero")}: ${title}` : `Open ${project.title} hero image larger`}
       >
         <ProjectImageFrame
           src={src}
@@ -605,6 +772,7 @@ interface ProjectImageProps {
 const ProjectImage = ({ src, alt, caption, aspectRatio, onOpen }: ProjectImageProps) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageAspectRatio, setImageAspectRatio] = useState(aspectRatio || 16 / 9);
+  const { lang, localized } = useLanguage();
   const [ref, isIntersecting] = useIntersectionObserver({
     rootMargin: "150px",
     threshold: 0.1,
@@ -617,7 +785,7 @@ const ProjectImage = ({ src, alt, caption, aspectRatio, onOpen }: ProjectImagePr
           type="button"
           className="project-image-open"
           onClick={onOpen}
-          aria-label={`Open image larger: ${alt}`}
+          aria-label={localized ? `${t(lang, "project.openImage")}: ${alt}` : `Open image larger: ${alt}`}
           disabled={!onOpen}
         >
           <div ref={ref} style={{ aspectRatio: imageAspectRatio }}>
