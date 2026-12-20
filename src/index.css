@@ -1826,9 +1826,10 @@ main.portfolio-project > section.portfolio-project-gallery > div > .portfolio-pr
 }
 
 /* Bilingual descriptions stack the English and Korean blocks. Keep a clear
-   one-line gap between them so the two scripts do not run together. */
+   blank line (one line box, matching line-height 1.5) between them so the two
+   scripts do not run together. */
 .portfolio-project-description .bilingual-stacked {
-  gap: 1em;
+  gap: 1.5em;
 }
 
 .portfolio-project-gallery-description p + p {
