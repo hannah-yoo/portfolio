@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import type { Keyword } from "@/data/keywords";
 import { pickLocalized, useLanguage } from "@/i18n/LanguageContext";
 import { t } from "@/i18n/strings";
@@ -16,15 +17,35 @@ interface KeywordTabsProps {
  */
 export const KeywordTabs = ({ keywords, activeKey, onSelect }: KeywordTabsProps) => {
   const { lang, localized } = useLanguage();
+  const barRef = useRef<HTMLDivElement>(null);
+  const activeTabRef = useRef<HTMLButtonElement>(null);
+
+  // Phones scroll the bar on one line: when a shared `?tag=` link opens on a
+  // keyword that sits past the right edge, bring its tab into view.
+  useEffect(() => {
+    const bar = barRef.current;
+    const tab = activeTabRef.current;
+    if (!bar || !tab) return;
+    if (bar.scrollWidth <= bar.clientWidth + 1) return;
+    const target = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
+    const left = Math.max(0, Math.min(target, bar.scrollWidth - bar.clientWidth));
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    bar.scrollTo({ left, behavior: reduced ? "auto" : "smooth" });
+  }, [activeKey, keywords.length, localized]);
+
   if (keywords.length === 0) return null;
 
   return (
     <div
+      ref={barRef}
       className="work-keywords"
       role="group"
       aria-label={localized ? t(lang, "keywords.label") : "Browse works by keyword"}
     >
       <button
+        ref={activeKey === null ? activeTabRef : undefined}
         type="button"
         className="work-keyword-tab"
         aria-pressed={activeKey === null}
@@ -43,6 +64,7 @@ export const KeywordTabs = ({ keywords, activeKey, onSelect }: KeywordTabsProps)
       </button>
       {keywords.map((keyword) => (
         <button
+          ref={activeKey === keyword.key ? activeTabRef : undefined}
           key={keyword.key}
           type="button"
           className="work-keyword-tab"

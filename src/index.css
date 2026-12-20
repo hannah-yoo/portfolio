@@ -1279,6 +1279,7 @@ html[data-lang="jp"] .lightbox * {
    artwork tag buttons' material (border, soft edge, two-line label) and invert
    to the ink colour when selected. */
 .work-keywords {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: stretch;
