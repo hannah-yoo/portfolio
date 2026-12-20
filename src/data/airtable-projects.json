@@ -130,10 +130,12 @@
     ],
     "tags": [
       "Editorial Design",
+      "Editorial Photography",
       "3D Installation"
     ],
     "tagsKo": [
       "편집 디자인",
+      "출판 사진",
       "입체물 제작"
     ],
     "medium": [],
@@ -147,10 +149,12 @@
     "personalWorkJp": "視覚デザイン専攻 学士学位卒業制作",
     "tagsCn": [
       "编辑设计",
+      "编辑摄影",
       "立体装置"
     ],
     "tagsJp": [
       "エディトリアルデザイン",
+      "エディトリアル写真",
       "立体インスタレーション"
     ],
     "descriptionCn": "三个字都读作「장（Jang）」：收进衣橱的藏、众人相聚的场、记录成文的章。独立杂志「藏、场、章。」每期从衣橱般幽深的角落发掘一种独特的生活方式，把它带到众人共享的庭院，再记录成册。",
@@ -160,11 +164,13 @@
     "personalWorkHk": "視覺傳達設計學系學士學位畢業作品",
     "tagsHk": [
       "編輯設計",
+      "編輯攝影",
       "立體裝置"
     ],
     "titleTw": "藏、場、章。",
     "tagsTw": [
       "編輯設計",
+      "編輯攝影",
       "立體裝置"
     ],
     "descriptionTw": "三個字都讀作「장（Jang）」：收進衣櫃的藏、眾人相聚的場、記錄成文的章。獨立雜誌「藏、場、章。」每期從衣櫃般幽深的角落發掘一種獨特的生活方式，將它帶到眾人共享的庭院，再記錄成冊。",
@@ -223,10 +229,12 @@
       }
     ],
     "tags": [
-      "Editorial Design"
+      "Editorial Design",
+      "Editorial Photography"
     ],
     "tagsKo": [
-      "편집 디자인"
+      "편집 디자인",
+      "출판 사진"
     ],
     "medium": [],
     "mediumKo": [],
@@ -238,20 +246,24 @@
     "teamCn": "首尔青年中心 冠岳",
     "teamJp": "ソウル青年センター 冠岳",
     "tagsCn": [
-      "编辑设计"
+      "编辑设计",
+      "编辑摄影"
     ],
     "tagsJp": [
-      "エディトリアルデザイン"
+      "エディトリアルデザイン",
+      "エディトリアル写真"
     ],
     "titleHk": "冠岳觀察筆記",
     "teamHk": "首爾青年中心 冠岳",
     "tagsHk": [
-      "編輯設計"
+      "編輯設計",
+      "編輯攝影"
     ],
     "titleTw": "冠岳觀察筆記",
     "teamTw": "首爾青年中心 冠岳",
     "tagsTw": [
-      "編輯設計"
+      "編輯設計",
+      "編輯攝影"
     ]
   },
   {
@@ -329,12 +341,14 @@
       }
     ],
     "tags": [
-      "Graphic Design"
+      "Art Directing",
+      "Typography",
+      "Visual Merchandising"
     ],
     "tagsKo": [
       "아트디렉팅",
       "타이포그래피",
-      "제품 디자인"
+      "비주얼 머천다이징"
     ],
     "medium": [],
     "mediumKo": [],
@@ -346,20 +360,28 @@
     "teamCn": "粉丝站 Aerod",
     "teamJp": "ファンサイト「Aerod」",
     "tagsCn": [
-      "平面设计"
+      "艺术指导",
+      "字体排印",
+      "视觉陈列"
     ],
     "tagsJp": [
-      "グラフィックデザイン"
+      "アートディレクション",
+      "タイポグラフィ",
+      "ビジュアルマーチャンダイジング"
     ],
     "titleHk": "生日咖啡店快閃",
     "teamHk": "粉絲站 Aerod",
     "tagsHk": [
-      "平面設計"
+      "藝術指導",
+      "字體排印",
+      "視覺陳列"
     ],
     "titleTw": "生日咖啡廳快閃",
     "teamTw": "粉絲站 Aerod",
     "tagsTw": [
-      "平面設計"
+      "藝術指導",
+      "字體排印",
+      "視覺陳列"
     ]
   },
   {
@@ -481,7 +503,7 @@
     ],
     "tags": [
       "Editorial Design",
-      "Product Design"
+      "Drawing"
     ],
     "tagsKo": [
       "편집 디자인",
@@ -498,23 +520,23 @@
     "teamJp": "著者 ボクスン",
     "tagsCn": [
       "编辑设计",
-      "产品设计"
+      "素描"
     ],
     "tagsJp": [
       "エディトリアルデザイン",
-      "プロダクトデザイン"
+      "ドローイング"
     ],
     "titleHk": "獨立小說「Doggy B****」",
     "teamHk": "作家 Boksun",
     "tagsHk": [
       "編輯設計",
-      "產品設計"
+      "素描"
     ],
     "titleTw": "獨立小說「Doggy B****」",
     "teamTw": "作家 Boksun",
     "tagsTw": [
       "編輯設計",
-      "產品設計"
+      "素描"
     ]
   },
   {
@@ -886,7 +908,7 @@
     "externalUrl": "",
     "images": [],
     "tags": [
-      "Goods Design"
+      "Product Design"
     ],
     "tagsKo": [
       "제품 디자인"
@@ -901,19 +923,19 @@
     "personalWorkCn": "个人作品",
     "personalWorkJp": "個人制作",
     "tagsCn": [
-      "文创设计"
+      "产品设计"
     ],
     "tagsJp": [
-      "グッズデザイン"
+      "プロダクトデザイン"
     ],
     "titleHk": "滿載真心的信紙",
     "personalWorkHk": "個人作品",
     "tagsHk": [
-      "文創設計"
+      "產品設計"
     ],
     "titleTw": "滿載真心的信紙",
     "tagsTw": [
-      "文創設計"
+      "產品設計"
     ],
     "personalWorkTw": "個人作品"
   },
@@ -992,10 +1014,10 @@
       }
     ],
     "tags": [
-      "Poster Design"
+      "Typography"
     ],
     "tagsKo": [
-      "포스터 디자인"
+      "타이포그래피"
     ],
     "medium": [],
     "mediumKo": [],
@@ -1007,19 +1029,19 @@
     "personalWorkCn": "与香港理工大学设计学院合作",
     "personalWorkJp": "香港理工大学デザイン学部とのコラボレーション",
     "tagsCn": [
-      "海报设计"
+      "字体排印"
     ],
     "tagsJp": [
-      "ポスターデザイン"
+      "タイポグラフィ"
     ],
     "titleHk": "Power up in 香港&首爾",
     "personalWorkHk": "與香港理工大學設計學院合作",
     "tagsHk": [
-      "海報設計"
+      "字體排印"
     ],
     "titleTw": "Power up in 香港&首爾",
     "tagsTw": [
-      "海報設計"
+      "字體排印"
     ],
     "personalWorkTw": "與香港理工大學設計學院合作"
   },
