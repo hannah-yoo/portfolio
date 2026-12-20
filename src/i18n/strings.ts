@@ -48,6 +48,9 @@ const strings = {
   "footer.emailCopied": { cn: "已复制邮箱地址", hk: "已複製電郵地址", tw: "已複製電子郵件地址", jp: "メールアドレスをコピーしました" },
   "footer.social": { cn: "社交链接", hk: "社交連結", tw: "社群連結", jp: "ソーシャルリンク" },
 
+  "keywords.label": { cn: "按关键词浏览作品", hk: "按關鍵字瀏覽作品", tw: "依關鍵字瀏覽作品", jp: "キーワードで作品を見る" },
+  "keywords.all": { cn: "全部作品", hk: "全部作品", tw: "全部作品", jp: "すべての作品" },
+
   "collection.taggedWith": { cn: "带有此标签的作品", hk: "標有此標籤的作品", tw: "帶有此標籤的作品", jp: "このタグが付いた作品" },
   "collection.emptyTagHeading": { cn: "还没有作品", hk: "未有作品", tw: "還沒有作品", jp: "まだ作品がありません" },
   "collection.emptyTagNote": { cn: "还没有使用此标签的作品。", hk: "暫時未有使用此標籤的作品。", tw: "還沒有使用此標籤的作品。", jp: "このタグが付いた作品はまだありません。" },

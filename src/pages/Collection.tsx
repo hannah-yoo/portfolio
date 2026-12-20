@@ -1,11 +1,18 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { PageTransition } from "@/components/animations/PageTransition";
 import { MasonryGrid } from "@/components/layout/MasonryGrid";
 import { PortfolioFooter } from "@/components/navigation/PortfolioChrome";
+import { KeywordTabs } from "@/components/projects/KeywordTabs";
 import { ProjectImageFrame } from "@/components/projects/ProjectImageFrame";
 import { getAllProjects, loadProjects } from "@/data/projects";
+import {
+  getPortfolioKeywords,
+  getProjectsByKeyword,
+  normalizeKeyword,
+  type Keyword,
+} from "@/data/keywords";
 import { Project } from "@/types";
 import { resolveAssetUrl } from "@/lib/utils";
 import { getCollections } from "@/data/projects";
@@ -102,31 +109,12 @@ const WorkCard = ({ project, index }: { project: Project; index: number }) => {
 };
 
 const Collection = ({ kind }: CollectionProps) => {
-  const { tag } = useParams<{ tag: string }>();
+  const { tag: routeTag } = useParams<{ tag: string }>();
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [projects, setProjects] = useState<Project[]>(getAllProjects());
   const details = kind ? getCollections().find((collection) => collection.category === kind) : undefined;
   const { lang, localized } = useLanguage();
-  const normalizeTag = (value: string) => value.trim().normalize("NFKC").toLocaleLowerCase();
-  const tagProjects = tag
-    ? projects.filter((project) =>
-        project.tags?.some((projectTag) => normalizeTag(projectTag) === normalizeTag(tag))
-      )
-    : [];
-  const localizedTag = tag
-    ? tagProjects
-        .map((project) => {
-          const index = project.tags?.findIndex(
-            (projectTag) => normalizeTag(projectTag) === normalizeTag(tag)
-          ) ?? -1;
-          if (index < 0) return undefined;
-          if (lang === "cn") return project.tagsCn?.[index];
-          if (lang === "hk") return project.tagsHk?.[index];
-          if (lang === "tw") return project.tagsTw?.[index];
-          if (lang === "jp") return project.tagsJp?.[index];
-          return project.tagsKo?.[index];
-        })
-        .find(Boolean)
-    : undefined;
 
   useEffect(() => {
     let active = true;
@@ -140,15 +128,41 @@ const Collection = ({ kind }: CollectionProps) => {
     };
   }, []);
 
+  // Keyword bar: Editorial Design pinned first, then the remaining tags.
+  const keywords = useMemo(() => getPortfolioKeywords(projects), [projects]);
+  const keywordByKey = useMemo(
+    () => new Map(keywords.map((keyword) => [keyword.key, keyword])),
+    [keywords]
+  );
+
+  // A keyword view comes either from a shared `/tags/:tag` link or from the
+  // `?tag=` query of a work index page (Design / Fine Arts).
+  const queryTag = routeTag ? null : searchParams.get("tag");
+  const queryKeyword = queryTag ? keywordByKey.get(normalizeKeyword(queryTag)) : undefined;
+  const routeKeyword = routeTag ? keywordByKey.get(normalizeKeyword(routeTag)) : undefined;
+  const activeKeyword = routeTag ? routeKeyword : queryKeyword;
+  // On a `/tags/:tag` route the raw tag still filters when it is not a known keyword.
+  const activeKey = routeTag ? normalizeKeyword(routeTag) : queryKeyword?.key ?? null;
+  const tagView = Boolean(routeTag) || Boolean(queryKeyword);
+
   const collectionProjects = useMemo(() => {
-    if (tag) {
-      return projects.filter((project) =>
-        project.tags?.some((projectTag) => normalizeTag(projectTag) === normalizeTag(tag))
-      );
-    }
+    if (activeKey) return getProjectsByKeyword(projects, activeKey);
     if (!kind) return [];
     return projects.filter((project) => project.category === kind);
-  }, [kind, projects, tag]);
+  }, [kind, projects, activeKey]);
+  const hasCollectionWorks = !kind || projects.some((project) => project.category === kind);
+
+  const handleSelectKeyword = (keyword: Keyword | null) => {
+    if (routeTag) {
+      navigate(keyword ? `/tags/${encodeURIComponent(keyword.tag)}` : "/design");
+      return;
+    }
+    const next = new URLSearchParams(searchParams);
+    if (keyword) next.set("tag", keyword.tag);
+    else next.delete("tag");
+    if (next.toString() === searchParams.toString()) return;
+    setSearchParams(next);
+  };
 
   const collectionTitle = details?.title;
   const collectionTitleKo = details?.titleKo;
@@ -169,25 +183,42 @@ const Collection = ({ kind }: CollectionProps) => {
     details?.descriptionJp
   );
 
+  const keywordLocalized = activeKeyword
+    ? pickLocalized(
+        lang,
+        activeKeyword.tag,
+        activeKeyword.cn,
+        activeKeyword.hk,
+        activeKeyword.tw,
+        activeKeyword.jp
+      )
+    : routeTag ?? "";
+  const headingBase = tagView ? activeKeyword?.tag ?? routeTag ?? "" : collectionTitle;
+  const headingKo = tagView ? activeKeyword?.ko : collectionTitleKo;
+  const headingLocalized = tagView ? keywordLocalized : collectionTitleLocalized;
+  // A keyword without a Korean name (or an unknown tag) stays on the title's own line.
+  const headingClassName = headingKo ? bilingualLayoutClass(headingBase, headingKo) : undefined;
+  const showKeywordTabs = hasCollectionWorks || Boolean(activeKey);
+
   return (
     <PageTransition>
       <div className="portfolio-shell">
-        <main id="main-content" className={`portfolio-page${tag ? " portfolio-tag-page" : ""}`}>
+        <main id="main-content" className={`portfolio-page${tagView ? " portfolio-tag-page" : ""}`}>
           <div className="portfolio-page-heading">
             <div className="collection-heading-copy">
               <h1 className="portfolio-title project-title-bilingual">
                 {localized ? (
-                  <span>{tag ? localizedTag || tag : collectionTitleLocalized}</span>
+                  <span>{headingLocalized}</span>
                 ) : (
-                  <span className={bilingualLayoutClass(tag ?? collectionTitle, tag ? localizedTag : collectionTitleKo)}>
-                    {tag ?? collectionTitle}
-                    {(tag ? localizedTag : collectionTitleKo) && (
-                      <span className="project-inline-ko" lang="ko">{tag ? localizedTag : collectionTitleKo}</span>
+                  <span className={headingClassName}>
+                    {headingBase}
+                    {headingKo && (
+                      <span className="project-inline-ko" lang="ko">{headingKo}</span>
                     )}
                   </span>
                 )}
               </h1>
-              {tag ? (
+              {tagView ? (
                 localized ? (
                   <div className="collection-description">
                     <p className="collection-description-en">{t(lang, "collection.taggedWith")}</p>
@@ -211,6 +242,14 @@ const Collection = ({ kind }: CollectionProps) => {
             </div>
           </div>
 
+          {showKeywordTabs && (
+            <KeywordTabs
+              keywords={keywords}
+              activeKey={activeKey}
+              onSelect={handleSelectKeyword}
+            />
+          )}
+
           {collectionProjects.length > 0 ? (
             <MasonryGrid
               items={collectionProjects}
@@ -220,7 +259,7 @@ const Collection = ({ kind }: CollectionProps) => {
           ) : (
             <div className="portfolio-empty">
               {localized ? (
-                tag ? (
+                tagView ? (
                   <>
                     <h2>{t(lang, "collection.emptyTagHeading")}</h2>
                     <p>{t(lang, "collection.emptyTagNote")}</p>
@@ -231,7 +270,7 @@ const Collection = ({ kind }: CollectionProps) => {
                     <p className="portfolio-empty-note">{t(lang, "collection.emptyNote")}</p>
                   </>
                 )
-              ) : tag ? (
+              ) : tagView ? (
                 <>
                   <h2 className="project-bilingual-line">
                     <span>No projects yet</span>
