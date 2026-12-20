@@ -1216,6 +1216,39 @@ html[data-lang="jp"] .lightbox * {
   margin-bottom: 28px;
 }
 
+/* Tag views ("이 태그가 포함된 작업"): a quiet way back to the page they were
+   opened from, since the tag page previously landed without the site header. */
+.portfolio-tag-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--portfolio-muted);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.portfolio-tag-back:hover {
+  color: var(--portfolio-foreground);
+}
+
+.portfolio-tag-back:focus-visible {
+  outline: 2px solid var(--portfolio-foreground);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.portfolio-tag-back svg {
+  width: 14px;
+  height: 14px;
+}
+
 .collection-heading-copy {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);

@@ -44,7 +44,9 @@ function AnimatedRoutes() {
     "/articles",
   ]);
   const showPortfolioHeader =
-    portfolioRoutes.has(location.pathname) || location.pathname.startsWith("/projects/");
+    portfolioRoutes.has(location.pathname) ||
+    location.pathname.startsWith("/projects/") ||
+    location.pathname.startsWith("/tags/");
 
   return (
     <>

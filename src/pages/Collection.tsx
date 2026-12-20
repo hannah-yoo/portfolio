@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import { PageTransition } from "@/components/animations/PageTransition";
 import { MasonryGrid } from "@/components/layout/MasonryGrid";
 import { PortfolioFooter } from "@/components/navigation/PortfolioChrome";
@@ -164,6 +165,19 @@ const Collection = ({ kind }: CollectionProps) => {
     setSearchParams(next);
   };
 
+  // Back to the page the tag view was opened from (a detail page's tag pill,
+  // a previous keyword tab). A tag page opened directly has no in-app history
+  // to step back into, so it falls back to the work index.
+  const historyIndex = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+  const handleBack = () => {
+    if (historyIndex > 0) {
+      navigate(-1);
+      return;
+    }
+    // Opened directly (shared link): go to the unfiltered work index instead.
+    navigate("/design", { replace: true });
+  };
+
   const collectionTitle = details?.title;
   const collectionTitleKo = details?.titleKo;
   const collectionTitleLocalized = pickLocalized(
@@ -205,6 +219,19 @@ const Collection = ({ kind }: CollectionProps) => {
       <div className="portfolio-shell">
         <main id="main-content" className={`portfolio-page${tagView ? " portfolio-tag-page" : ""}`}>
           <div className="portfolio-page-heading">
+            {tagView && (
+              <button type="button" className="portfolio-tag-back" onClick={handleBack}>
+                <ArrowLeft aria-hidden="true" />
+                {localized ? (
+                  <span>{t(lang, "collection.back")}</span>
+                ) : (
+                  <span className="bilingual-inline">
+                    <span>Back</span>
+                    <span className="project-inline-ko" lang="ko">뒤로</span>
+                  </span>
+                )}
+              </button>
+            )}
             <div className="collection-heading-copy">
               <h1 className="portfolio-title project-title-bilingual">
                 {localized ? (

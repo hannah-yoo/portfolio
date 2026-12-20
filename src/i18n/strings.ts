@@ -52,6 +52,7 @@ const strings = {
   "keywords.all": { cn: "全部作品", hk: "全部作品", tw: "全部作品", jp: "すべての作品" },
 
   "collection.taggedWith": { cn: "带有此标签的作品", hk: "標有此標籤的作品", tw: "帶有此標籤的作品", jp: "このタグが付いた作品" },
+  "collection.back": { cn: "返回", hk: "返回", tw: "返回", jp: "戻る" },
   "collection.emptyTagHeading": { cn: "还没有作品", hk: "未有作品", tw: "還沒有作品", jp: "まだ作品がありません" },
   "collection.emptyTagNote": { cn: "还没有使用此标签的作品。", hk: "暫時未有使用此標籤的作品。", tw: "還沒有使用此標籤的作品。", jp: "このタグが付いた作品はまだありません。" },
   "collection.emptyHeading": { cn: "准备中", hk: "準備中", tw: "準備中", jp: "準備中" },
