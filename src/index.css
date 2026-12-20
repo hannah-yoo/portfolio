@@ -24,6 +24,8 @@ All colors MUST be HSL.
   --portfolio-tag-inset: hsl(0 0% 100% / 90%);
   --portfolio-tag-shadow: hsl(0 0% 0% / 8%);
   --portfolio-tag-shadow-hover: hsl(0 0% 0% / 14%);
+  --portfolio-support-well: hsl(33 36% 94%);
+  --portfolio-support-glow: hsl(28 72% 52% / 0.16);
 
   /* Portfolio Design System - Primary Colors */
   --brand-black: hsl(0 0% 9%);
@@ -112,6 +114,8 @@ All colors MUST be HSL.
   --portfolio-tag-inset: hsl(60 2% 100% / 7%);
   --portfolio-tag-shadow: hsl(0 0% 0% / 38%);
   --portfolio-tag-shadow-hover: hsl(0 0% 0% / 55%);
+  --portfolio-support-well: hsl(28 10% 13%);
+  --portfolio-support-glow: hsl(28 72% 52% / 0.26);
 
   /* Dark mode: invert neutrals, keep accents */
   --brand-black: hsl(0 0% 98%);
@@ -958,6 +962,248 @@ html[data-lang="jp"] .lightbox * {
   color: var(--portfolio-foreground);
   font-size: 16px;
   text-decoration: none;
+}
+
+/* Buy Me a Coffee support card at the foot of the About page */
+.about-support {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.about-support-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 20px;
+  margin-bottom: 14px;
+}
+
+.about-support-heading h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.21;
+}
+
+.about-support-heading > span {
+  color: var(--portfolio-muted);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.about-support-card {
+  display: grid;
+  grid-template-columns: clamp(116px, 12vw, 168px) minmax(0, 1fr);
+  max-width: 760px;
+  overflow: hidden;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 8px;
+  background: var(--portfolio-surface);
+  transition:
+    border-color 180ms ease,
+    box-shadow 200ms ease;
+}
+
+.about-support-card:hover {
+  border-color: var(--portfolio-ruler);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 6%);
+}
+
+.dark .about-support-card:hover {
+  box-shadow: 0 10px 28px rgb(0 0 0 / 40%);
+}
+
+.about-support-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 18px 12px 10px;
+  background:
+    radial-gradient(ellipse at 50% 62%, var(--portfolio-support-glow), transparent 68%),
+    var(--portfolio-support-well);
+}
+
+.about-support-art::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--portfolio-border);
+}
+
+.about-support-art img {
+  display: block;
+  width: 100%;
+  max-width: 128px;
+  height: auto;
+  transition: transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.about-support-card:hover .about-support-art img {
+  transform: translateY(-2px) rotate(-1.5deg);
+}
+
+.about-support-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 22px 26px 24px;
+}
+
+.about-support-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.35;
+}
+
+.about-support-title.bilingual-inline {
+  column-gap: 0.5em;
+}
+
+.about-support-title .project-inline-ko {
+  color: var(--portfolio-muted);
+  font-weight: 500;
+}
+
+.about-support-copy {
+  margin: 0;
+  max-width: 480px;
+  color: var(--portfolio-subtle);
+  font-size: 14px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.about-support-copy-ko {
+  color: var(--portfolio-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.about-support-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 8px;
+}
+
+.about-support-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--portfolio-foreground);
+  border-radius: 999px;
+  padding: 9px 16px;
+  background: var(--portfolio-foreground);
+  color: var(--portfolio-background);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.about-support-cta:hover {
+  background: var(--portfolio-surface);
+  color: var(--portfolio-foreground);
+  box-shadow: 0 5px 14px rgb(0 0 0 / 10%);
+  transform: translateY(-1px);
+}
+
+.about-support-cta:active {
+  box-shadow: none;
+  transform: translateY(0);
+}
+
+.about-support-cta:focus-visible {
+  outline: 2px solid var(--portfolio-foreground);
+  outline-offset: 2px;
+}
+
+.about-support-cta svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  transition: transform 160ms ease;
+}
+
+.about-support-cta:hover svg {
+  transform: translate(1px, -1px);
+}
+
+.about-support-cta .bilingual-inline .project-inline-ko {
+  display: inline;
+  margin: 0;
+  font-size: 0.92em;
+  opacity: 0.72;
+}
+
+@media (max-width: 700px) {
+  .about-support-card {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+
+  .about-support-art {
+    padding: 12px 8px 6px;
+  }
+
+  .about-support-body {
+    padding: 16px 16px 18px;
+  }
+
+  .about-support-title {
+    font-size: 16px;
+  }
+
+  .about-support-copy {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .about-support-copy-ko {
+    font-size: 12.5px;
+  }
+
+  .about-support-cta {
+    padding: 8px 13px;
+    font-size: 12.5px;
+  }
+
+  .about-support-cta .bilingual-inline {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 0;
+    column-gap: 0;
+    line-height: 1.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-support-art img,
+  .about-support-cta,
+  .about-support-cta svg {
+    transition: none !important;
+  }
+
+  .about-support-card:hover .about-support-art img,
+  .about-support-cta:hover svg,
+  .about-support-cta:hover,
+  .about-support-cta:active {
+    transform: none !important;
+  }
 }
 
 .portfolio-page {

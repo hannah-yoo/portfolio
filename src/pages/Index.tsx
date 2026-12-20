@@ -8,7 +8,8 @@ import { SignatureWordmark } from "@/components/about/SignatureWordmark";
 import { getCv, loadCv, CvContent, CvEntry } from "@/data/cv";
 import { designer } from "@/data/designer";
 import { useTheme } from "next-themes";
-import { List, ListFilter, Moon, Sun } from "lucide-react";
+import { ArrowUpRight, List, ListFilter, Moon, Sun } from "lucide-react";
+import icedCoffeeIllustration from "@/assets/bmac-iced-coffee.webp";
 import { bilingualLayoutClass } from "@/lib/bilingual";
 import { pickLocalized, useLanguage } from "@/i18n/LanguageContext";
 import { t, type UiKey } from "@/i18n/strings";
@@ -69,6 +70,9 @@ const cvGroupLabelKeys: Record<CvGroupKey, UiKey> = {
   exhibition: "cv.group.exhibition",
   other: "cv.group.other",
 };
+
+const SUPPORT_URL = "https://www.buymeacoffee.com/hannahyoo";
+const SUPPORT_DISPLAY_URL = "buymeacoffee.com/hannahyoo";
 
 const normalizeCvCategory = (category?: string) =>
   (category || "").toLowerCase().replace(/\s+/g, " ").trim();
@@ -371,6 +375,74 @@ const Index = () => {
             </section>
           )}
 
+          <section className="about-support" aria-labelledby="support-heading">
+            <div className="about-support-heading">
+              <h2 id="support-heading">{localized ? t(lang, "about.support") : "Support"}</h2>
+              <span>{SUPPORT_DISPLAY_URL}</span>
+            </div>
+            <div className="about-support-card">
+              <div className="about-support-art">
+                <img
+                  src={icedCoffeeIllustration}
+                  alt={
+                    localized
+                      ? t(lang, "about.supportImageAlt")
+                      : "Illustration of iced coffee in a glass with a straw"
+                  }
+                  width={317}
+                  height={571}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div className="about-support-body">
+                {localized ? (
+                  <>
+                    <h3 className="about-support-title">{t(lang, "about.supportTitle")}</h3>
+                    <p className="about-support-copy">{t(lang, "about.supportCopy")}</p>
+                  </>
+                ) : (
+                  <>
+                    <h3 className="about-support-title bilingual-inline">
+                      <span>Buy me a coffee</span>
+                      <span lang="ko" className="project-inline-ko">
+                        커피 한 잔 사 주세요
+                      </span>
+                    </h3>
+                    <p className="about-support-copy">
+                      If my independent publishing and design work made your day a little better,
+                      you can buy me an iced coffee. Every cup goes toward paper, printing, and the
+                      next issue.
+                    </p>
+                    <p className="about-support-copy about-support-copy-ko" lang="ko">
+                      독립출판과 디자인 작업을 이어 가고 있어요. 응원하고 싶다면 아이스커피 한 잔 사 주세요.
+                      한 잔 한 잔이 다음 권호의 종이와 인쇄비가 돼요.
+                    </p>
+                  </>
+                )}
+                <div className="about-support-actions">
+                  <a
+                    className="about-support-cta"
+                    href={SUPPORT_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {localized ? (
+                      <span>{t(lang, "about.supportCta")}</span>
+                    ) : (
+                      <span className="bilingual-inline">
+                        <span>Buy me an iced coffee</span>
+                        <span lang="ko" className="project-inline-ko">
+                          아이스커피 한 잔 사기
+                        </span>
+                      </span>
+                    )}
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
         </main>
         <PortfolioFooter />
         <SignatureWordmark />
