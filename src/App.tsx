@@ -17,6 +17,15 @@ import { LanguageProvider } from "@/i18n/LanguageContext";
 const queryClient = new QueryClient();
 
 /**
+ * Old project slugs that should keep working after a title change.
+ * CVs and cover letters already sent out link to the previous English title
+ * slug, so those URLs redirect to the current one.
+ */
+const legacyProjectSlugRedirects: Record<string, string> = {
+  "wardrobes-spaces-documents": "wardrobes-yards-records",
+};
+
+/**
  * AnimatedRoutes Component
  * 
  * Handles route animations using AnimatePresence from framer-motion.
@@ -50,6 +59,22 @@ function AnimatedRoutes() {
           <Route path="/tags/:tag" element={<Collection />} />
           <Route path="/articles" element={<Navigate to="/fine-arts" replace />} />
           <Route path="/contact" element={<Contact />} />
+          {Object.entries(legacyProjectSlugRedirects).map(([legacySlug, currentSlug]) => (
+            <Route
+              key={legacySlug}
+              path={`/projects/${legacySlug}`}
+              element={
+                <Navigate
+                  to={{
+                    pathname: `/projects/${currentSlug}`,
+                    search: location.search,
+                    hash: location.hash,
+                  }}
+                  replace
+                />
+              }
+            />
+          ))}
           <Route path="/projects/:slug" element={<ProjectDetail />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

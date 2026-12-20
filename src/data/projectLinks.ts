@@ -17,7 +17,7 @@ export interface ProjectExternalLink {
  * sync never overwrites them.
  */
 export const projectExternalLinks: Record<string, ProjectExternalLink[]> = {
-  "wardrobes-spaces-documents": [
+  "wardrobes-yards-records": [
     {
       label: "eBook preview",
       labelKo: "이북 미리보기",
