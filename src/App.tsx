@@ -23,6 +23,7 @@ const queryClient = new QueryClient();
  */
 const legacyProjectSlugRedirects: Record<string, string> = {
   "wardrobes-spaces-documents": "wardrobes-yards-records",
+  "birthday-cafe-pop-up": "o-si-bana-artist-pop-up-cafe",
 };
 
 /**
