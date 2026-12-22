@@ -8,6 +8,15 @@ import { Project } from "@/types";
 export const PINNED_KEYWORDS = ["editorial design"];
 
 /**
+ * Artworks that lead a keyword view (normalized keyword key → project slugs).
+ * The listed artworks come first, in this order, and the rest keep their
+ * Airtable order so selecting the keyword always opens on the same lead work.
+ */
+export const KEYWORD_LEAD_SLUGS: Record<string, string[]> = {
+  drawing: ["frozen-pollock-fisheries"],
+};
+
+/**
  * Compatibility forms, case and spacing should not split one keyword into two
  * tabs (or drop an artwork from a keyword view it belongs to).
  */
@@ -102,7 +111,19 @@ export const getPortfolioKeywords = (projects: Project[]): Keyword[] => {
 };
 
 /** All artworks that carry the keyword (any column, any section of the portfolio). */
-export const getProjectsByKeyword = (projects: Project[], keywordKey: string): Project[] =>
-  projects.filter((project) =>
+export const getProjectsByKeyword = (projects: Project[], keywordKey: string): Project[] => {
+  const matches = projects.filter((project) =>
     project.tags?.some((tag) => normalizeKeyword(String(tag ?? "")) === keywordKey)
   );
+  const leadSlugs = KEYWORD_LEAD_SLUGS[keywordKey];
+  if (!leadSlugs?.length) return matches;
+
+  const bySlug = new Map(matches.map((project) => [project.slug, project]));
+  const lead = leadSlugs
+    .map((slug) => bySlug.get(slug))
+    .filter((project): project is Project => Boolean(project));
+  if (lead.length === 0) return matches;
+
+  const leadSet = new Set(lead);
+  return [...lead, ...matches.filter((project) => !leadSet.has(project))];
+};
