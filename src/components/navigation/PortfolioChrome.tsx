@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import { designer } from "@/data/designer";
 import { getCv } from "@/data/cv";
-import { getCollections } from "@/data/projects";
+import { getCollections, getProjectBySlug } from "@/data/projects";
 import {
   LANGUAGE_LABELS,
   LANGUAGE_OPTIONS,
@@ -57,8 +57,17 @@ export const PortfolioHeader = () => {
   const { pathname } = useLocation();
   const { lang, localized } = useLanguage();
   const activePath = pathname === "/about" || pathname === "/cv" ? "/" : pathname;
+  // Project detail pages highlight the collection the work belongs to.
+  const projectSlug = pathname.startsWith("/projects/")
+    ? pathname.slice("/projects/".length).split("/")[0]
+    : null;
+  const activeProject = projectSlug ? getProjectBySlug(projectSlug) : undefined;
+  const navPath =
+    activeProject && (activeProject.category === "design" || activeProject.category === "fine-arts")
+      ? `/${activeProject.category}`
+      : activePath;
   const prefersReducedMotion = useReducedMotion();
-  const activeIndex = navigationItems.findIndex(({ to }) => to === activePath);
+  const activeIndex = navigationItems.findIndex(({ to }) => to === navPath);
   const centerIndex = activeIndex >= 0 ? activeIndex : 1;
   const navRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
