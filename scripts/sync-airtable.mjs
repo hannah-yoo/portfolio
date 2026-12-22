@@ -33,6 +33,8 @@ const airtableViewId = process.env.AIRTABLE_VIEW_ID || "viwraXnT87X1NKzpC";
 const outputPath = path.join(rootDir, "src", "data", "airtable-projects.json");
 const collectionsOutputPath = path.join(rootDir, "src", "data", "airtable-collections.json");
 const cvOutputPath = path.join(rootDir, "src", "data", "airtable-cv.json");
+const aboutOutputPath = path.join(rootDir, "src", "data", "airtable-about.json");
+const aboutTableName = process.env.AIRTABLE_ABOUT_TABLE_NAME || "about";
 const sheetId =
   process.env.PORTFOLIO_SHEET_ID || "1rVz650MRdZYBrJ2hRc6OZKyToFWlKnPh-RhWhufHxus";
 // Chinese / Japanese artwork text kept in the repo. English, Korean, photos and
@@ -233,6 +235,50 @@ const extractImages = (value, projectSlug, groupId) => {
 };
 
 const TO_BE_INDICATED = "To be indicated";
+
+// About portrait: optional Airtable table (default `about`) with one record and
+// an attachment field (default `Portrait`). Field names are matched loosely so
+// `Portrait`, `Profile photo`, `사진` etc. all work.
+const aboutPortraitAliases = [
+  "portrait",
+  "profile portrait",
+  "profile photo",
+  "profile picture",
+  "profile",
+  "photo",
+  "picture",
+  "image",
+  "프로필 사진",
+  "프로필",
+  "사진",
+];
+
+const findAttachmentUrl = (fields, aliases) => {
+  const entries = Object.keys(fields).map((name) => ({
+    name,
+    key: normalizeKey(name),
+    singular: singularizeKey(normalizeKey(name)),
+  }));
+
+  for (const alias of aliases) {
+    const aliasKey = normalizeKey(alias);
+    const aliasSingular = singularizeKey(aliasKey);
+    const matches = entries.filter(
+      (entry) => entry.key === aliasKey || entry.singular === aliasSingular
+    );
+    for (const match of matches) {
+      const value = fields[match.name];
+      const attachments = Array.isArray(value) ? value : value ? [value] : [];
+      for (const attachment of attachments) {
+        if (typeof attachment === "string" && attachment.trim()) return attachment.trim();
+        const url = attachment && typeof attachment === "object" ? attachment.url : "";
+        if (typeof url === "string" && url.trim()) return url.trim();
+      }
+    }
+  }
+
+  return "";
+};
 
 const normalizeRecord = async ({ id, fields }) => {
   const title = asText(findField(fields, fieldAliases.title), TO_BE_INDICATED);
@@ -868,6 +914,85 @@ const readExistingCollections = async () => {
   }
 };
 
+const readExistingAbout = async () => {
+  try {
+    const existing = JSON.parse(await readFile(aboutOutputPath, "utf8"));
+    return existing && typeof existing === "object" && !Array.isArray(existing) ? existing : {};
+  } catch {
+    return {};
+  }
+};
+
+const writeAboutPortrait = async (portrait) => {
+  const current = await readExistingAbout();
+  const next = { ...current, portrait };
+  await mkdir(path.dirname(aboutOutputPath), { recursive: true });
+  await writeFile(aboutOutputPath, `${JSON.stringify(next, null, 2)}\n`);
+};
+
+// Fetches the About portrait attachment from the Airtable `about` table (or
+// AIRTABLE_ABOUT_TABLE_NAME). Best-effort: a missing table, missing token
+// access or network error only logs a warning, leaving the existing
+// airtable-about.json value (and the bundled WebP fallback) in place.
+const syncAboutPortrait = async () => {
+  const url = `https://api.airtable.com/v0/${baseId}/${encodeURIComponent(aboutTableName)}`;
+  const records = [];
+  let offset;
+
+  try {
+    do {
+      const requestUrl = new URL(url);
+      if (offset) requestUrl.searchParams.set("offset", offset);
+
+      const response = await fetch(requestUrl, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (response.status === 404) {
+        console.log(
+          `ℹ️  [Sync] Airtable table "${aboutTableName}" not found — keeping the bundled About portrait fallback.`
+        );
+        return;
+      }
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`Airtable API error (HTTP ${response.status} ${response.statusText}): ${errorText}`);
+      }
+
+      const payload = await response.json();
+      records.push(...(payload.records || []));
+      offset = payload.offset;
+    } while (offset);
+
+    let portrait = "";
+    for (const record of records) {
+      const found = findAttachmentUrl(record.fields || {}, aboutPortraitAliases);
+      if (found) {
+        portrait = found;
+        break;
+      }
+    }
+
+    await writeAboutPortrait(portrait);
+
+    if (portrait) {
+      console.log(
+        `✓ [Sync] About portrait from Airtable table "${aboutTableName}" (${records.length} record(s)).`
+      );
+    } else {
+      console.log(
+        `ℹ️  [Sync] Airtable table "${aboutTableName}" has no portrait attachment — using the bundled fallback.`
+      );
+    }
+  } catch (error) {
+    console.warn(
+      `⚠️  [Sync] Could not fetch the About portrait from Airtable table "${aboutTableName}": ${error.message}`
+    );
+    console.warn("ℹ️  [Sync] Keeping the existing About portrait value / bundled fallback.");
+  }
+};
+
 // Writes airtable-cv.json and airtable-collections.json from the Google Sheet
 // (`cv` and `intro` tabs). CV and intro text lives only in the Google Sheet now
 // that the Airtable `cv` / `intro` tables are retired; if the sheet cannot be
@@ -942,6 +1067,7 @@ async function syncAirtable() {
     console.warn("\n⚠️  [Sync] PORTFOLIO_TOKEN is not set locally.");
     console.warn("👉 Add your token to .env to fetch artworks from Airtable:");
     console.warn("   PORTFOLIO_TOKEN=patXXXXXXXXXXXXXXX.XXXXXXXXXXXXX\n");
+    console.log("ℹ️  [Sync] Skipped Airtable About portrait fetch (no token) — the bundled WebP fallback stays.");
 
     if (existsSync(outputPath)) {
       try {
@@ -1029,6 +1155,9 @@ async function syncAirtable() {
     } catch (writeError) {
       console.warn(`⚠️  [Sync] Could not update airtable-cv.json: ${writeError.message}`);
     }
+
+    // About portrait attachment from the Airtable `about` table.
+    await syncAboutPortrait();
   } catch (err) {
     console.error(`\n❌ [Sync] Error fetching from Airtable:`, err.message);
     if (isCI) {
@@ -1041,6 +1170,7 @@ async function syncAirtable() {
       await mkdir(path.dirname(outputPath), { recursive: true });
       await writeFile(outputPath, "[]\n");
     }
+    await syncAboutPortrait();
   }
 }
 

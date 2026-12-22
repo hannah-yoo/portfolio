@@ -57,9 +57,22 @@
 
 ## Airtable 테이블
 
-Airtable Base(`Portfolio_HannahYoo`)에는 `collections` 테이블만 있다. 예전 `cv`·`intro` 테이블은 삭제했고, CV와 소개 글은 위 Google Sheet의 `cv`·`intro` 탭에서만 관리한다.
+Airtable Base(`Portfolio_HannahYoo`)에는 `collections`와 `about` 두 테이블이 있다. 예전 `cv`·`intro` 테이블은 삭제했고, CV와 소개 글은 위 Google Sheet의 `cv`·`intro` 탭에서만 관리한다.
 
 `collections`는 테이블 이름이다. 테이블 안 각 행은 작품 한 개다.
+
+## About 테이블: `about`
+
+About 페이지 1열(이름·소개·`Dark` 버튼 아래)에 들어가는 프로필 사진을 관리한다. 레코드는 하나만 두면 된다.
+
+| 필드 | Airtable 유형 | 용도 |
+| --- | --- | --- |
+| `Name` | 한 줄 텍스트 | 사람이 알아보기 위한 이름 (예: `Hannah Yoo`). 사이트는 읽지 않는다 |
+| `Portrait` | 첨부파일 | About 페이지 프로필 사진. 첫 번째 첨부를 사용한다. `Profile photo`, `Photo`, `사진`, `프로필 사진` 같은 이름의 필드도 인식한다 |
+
+- 빌드할 때 `about` 테이블의 `Portrait` 첨부를 읽어 `src/data/airtable-about.json`에 쓰고, 이어서 다른 첨부 이미지와 같은 방식으로 `public/media/<해시>.webp`로 내려받아 내장한다. 이때 JPEG는 최대 너비 1200px·화질 90 WebP로 변환한다.
+- `about` 테이블이 없거나 `Portrait`가 비어 있거나 Airtable에 접속하지 못하면, 빌드는 저장소에 들어 있는 `src/assets/hannah-yoo-portrait.webp`를 그대로 쓴다. 사진을 교체하면 다음 빌드부터 바뀐 사진이 자동으로 올라온다(매시간 예약 빌드 또는 수동 `workflow_dispatch`).
+- 테이블 이름을 바꾸려면 `AIRTABLE_ABOUT_TABLE_NAME` 환경 변수를 쓴다.
 
 ## 작품 테이블: `collections`
 
@@ -116,7 +129,7 @@ AIRTABLE_TABLE_NAME=collections
 AIRTABLE_VIEW_ID=viwraXnT87X1NKzpC
 ```
 
-로컬에서 `npm run sync`(또는 `npm run build`)를 실행하면 Google Sheet의 `cv`·`intro`·`project-lang` 탭을 먼저 읽고, 이어서 Airtable에서 작품 데이터를 받아 `src/data/airtable-projects.json`, `src/data/airtable-cv.json`, `src/data/airtable-collections.json`을 갱신한다. `airtable-projects.json`에는 `project-lang` 탭의 cn·hk·tw·jp 번역이 들어가고, 시트를 읽지 못하면 `src/data/project-translations-zh-ja.json`의 번역을 보조 병합한다. 스크립트는 Airtable 레코드나 시트를 수정하지 않는다.
+로컬에서 `npm run sync`(또는 `npm run build`)를 실행하면 Google Sheet의 `cv`·`intro`·`project-lang` 탭을 먼저 읽고, 이어서 Airtable에서 작품 데이터를 받아 `src/data/airtable-projects.json`, `src/data/airtable-cv.json`, `src/data/airtable-collections.json`을 갱신한다. 이어서 Airtable `about` 테이블의 `Portrait` 첨부를 `src/data/airtable-about.json`에 쓴다. `airtable-projects.json`에는 `project-lang` 탭의 cn·hk·tw·jp 번역이 들어가고, 시트를 읽지 못하면 `src/data/project-translations-zh-ja.json`의 번역을 보조 병합한다. 스크립트는 Airtable 레코드나 시트를 수정하지 않는다.
 
 `PORTFOLIO_TOKEN`이 없는 로컬에서는 Airtable에 접속하지 않고 기존 `airtable-projects.json`의 사진·구조를 그대로 둔 채 cn·hk·tw·jp 번역만 보완 병합한다. GitHub Actions에서는 Airtable 최신 글·사진·순서에 cn·hk·tw·jp 번역을 보완 병합한다. 시트 공유가 풀려 시트를 읽지 못하면 CV·소개는 저장소에 이미 들어 있는 `src/data/airtable-cv.json`·`src/data/airtable-collections.json` 값을 그대로 유지하고, 번역은 `src/data/project-translations-zh-ja.json`을 쓴다. 빌드는 Airtable `collections`만 읽고, 삭제된 `cv`·`intro` 테이블은 호출하지 않는다.
 

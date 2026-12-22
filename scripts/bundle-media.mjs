@@ -15,6 +15,12 @@ const DOWNLOAD_CONCURRENCY = 4;
 const DOWNLOAD_RETRIES = 3;
 const LOCAL_MEDIA_PREFIX = "media/";
 
+// The About portrait (airtable-about.json) keeps the film grain of the source
+// photo, so it uses the same quality and maximum width as the bundled
+// fallback (src/assets/hannah-yoo-portrait.webp).
+const ABOUT_MEDIA_FILE = "airtable-about.json";
+const ABOUT_MEDIA_OPTIONS = { webpQuality: 90, maxWidth: 1200 };
+
 const EXT_BY_FORMAT = {
   webp: "webp",
   png: "png",
@@ -97,7 +103,7 @@ async function fetchAttachment(url) {
 
 const getFileKey = (url) => createHash("sha256").update(url).digest("hex").slice(0, 16);
 
-async function processAttachment(url, { mediaDir, webpQuality = WEBP_QUALITY }) {
+async function processAttachment(url, { mediaDir, webpQuality = WEBP_QUALITY, maxWidth }) {
   const { buffer, contentType } = await fetchAttachment(url);
   const metadata = await sharp(buffer).metadata().catch(() => null);
   const detectedFormat = (metadata?.format || "").toLowerCase();
@@ -115,7 +121,9 @@ async function processAttachment(url, { mediaDir, webpQuality = WEBP_QUALITY }) 
   let converted = false;
 
   if (isJpeg) {
-    output = await sharp(buffer).rotate().webp({ quality: webpQuality }).toBuffer();
+    let pipeline = sharp(buffer).rotate();
+    if (maxWidth) pipeline = pipeline.resize({ width: maxWidth, withoutEnlargement: true });
+    output = await pipeline.webp({ quality: webpQuality }).toBuffer();
     fileName = `${key}.webp`;
     converted = true;
   } else if (format && EXT_BY_FORMAT[format]) {
@@ -234,12 +242,19 @@ export async function bundleMedia({
   const fileNames = dataFileNames ?? (await listDataFiles(dataDir));
   const dataEntries = [];
   const remoteUrls = new Set();
+  const urlOptions = new Map();
 
   for (const name of fileNames) {
     const filePath = path.join(dataDir, name);
     const raw = await readFile(filePath, "utf8");
     const data = JSON.parse(raw);
-    collectRemoteUrls(data, isRemoteUrl, remoteUrls);
+    const fileUrls = new Set();
+    collectRemoteUrls(data, isRemoteUrl, fileUrls);
+    const fileOptions = name.toLowerCase() === ABOUT_MEDIA_FILE ? ABOUT_MEDIA_OPTIONS : null;
+    for (const url of fileUrls) {
+      remoteUrls.add(url);
+      if (fileOptions) urlOptions.set(url, fileOptions);
+    }
     dataEntries.push({ name, filePath, raw, data });
   }
 
@@ -254,7 +269,12 @@ export async function bundleMedia({
     await runPool(urlList, concurrency, async (url) => {
       let result;
       try {
-        result = await processAttachment(url, { mediaDir, webpQuality });
+        const options = urlOptions.get(url);
+        result = await processAttachment(url, {
+          mediaDir,
+          webpQuality: options?.webpQuality ?? webpQuality,
+          maxWidth: options?.maxWidth,
+        });
       } catch (error) {
         throw new Error(`[Media] ${error.message} — source: ${new URL(url).host}`);
       }

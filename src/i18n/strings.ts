@@ -33,6 +33,12 @@ const strings = {
     tw: "插著吸管的冰咖啡玻璃杯插畫",
     jp: "ストローを挿したアイスコーヒーのイラスト",
   },
+  "about.portraitAlt": {
+    cn: "Hannah Yoo 的肖像照",
+    hk: "Hannah Yoo 的肖像照",
+    tw: "Hannah Yoo 的肖像照",
+    jp: "Hannah Yoo の肖像写真",
+  },
 
   "cv.toggle.experienceOnly": { cn: "仅工作经历", hk: "只顯示工作經驗", tw: "僅顯示工作經驗", jp: "職務経歴のみ" },
   "cv.toggle.all": { cn: "全部", hk: "全部", tw: "全部", jp: "すべて" },

@@ -10,6 +10,8 @@ import { designer } from "@/data/designer";
 import { useTheme } from "next-themes";
 import { ArrowUpRight, List, ListFilter, Moon, Sun } from "lucide-react";
 import icedCoffeeIllustration from "@/assets/bmac-iced-coffee.webp";
+import { airtableAboutPortrait, bundledAboutPortrait } from "@/data/about";
+import { resolveAssetUrl } from "@/lib/utils";
 import { bilingualLayoutClass } from "@/lib/bilingual";
 import { pickLocalized, useLanguage } from "@/i18n/LanguageContext";
 import { t, type UiKey } from "@/i18n/strings";
@@ -121,6 +123,11 @@ const Index = () => {
   const prefersReducedMotion = useReducedMotion();
   const { resolvedTheme, setTheme } = useTheme();
   const { lang, localized } = useLanguage();
+  const [portraitFailed, setPortraitFailed] = useState(false);
+  const aboutPortraitSrc =
+    airtableAboutPortrait && !portraitFailed
+      ? resolveAssetUrl(airtableAboutPortrait)
+      : bundledAboutPortrait;
 
   useEffect(() => {
     let active = true;
@@ -262,6 +269,20 @@ const Index = () => {
                 <span>{themeLabel}</span>
               </button>
             </div>
+            <figure className="about-portrait">
+              <img
+                src={aboutPortraitSrc}
+                alt={
+                  localized
+                    ? t(lang, "about.portraitAlt")
+                    : "Portrait of Hannah Yoo 유해나 프로필 사진"
+                }
+                width={1200}
+                height={1799}
+                decoding="async"
+                onError={() => setPortraitFailed(true)}
+              />
+            </figure>
           </section>
 
           {cvGroups.length > 0 && (
