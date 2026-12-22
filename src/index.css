@@ -1251,15 +1251,19 @@ html[data-lang="jp"] .lightbox * {
 
 /* The heading shares its baseline with the bottom line of the description
    block, not its first: the bilingual description is two lines (EN over KO),
-   and aligning first lines lets the Korean line hang below the title. The
-   plain `baseline` declaration stays as the fallback for engines without
-   `last baseline`. */
+   and aligning first lines lets the Korean line hang below the title. Engines
+   without `last baseline` keep the first-line alignment above. */
 .collection-heading-copy {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   align-items: baseline;
-  align-items: last baseline;
   column-gap: clamp(18px, 2.25vw, 33px);
+}
+
+@supports (align-items: last baseline) {
+  .collection-heading-copy {
+    align-items: last baseline;
+  }
 }
 
 .collection-heading-copy > * {
