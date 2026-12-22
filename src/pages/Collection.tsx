@@ -151,6 +151,26 @@ const Collection = ({ kind }: CollectionProps) => {
     if (!kind) return [];
     return projects.filter((project) => project.category === kind);
   }, [kind, projects, activeKey]);
+
+  // The filter bar only offers tags with at least two works. On a work index
+  // (Design / Fine Arts) the count is taken inside that collection, so a tag
+  // with a single work there does not get a tab; a tag view (`/tags/:tag`) and
+  // the unfiltered portfolio count all works. The tag that is open stays in
+  // the bar even when it falls under the threshold, so a shared tag link
+  // (`?tag=` or `/tags/…`) still shows which filter is applied.
+  const visibleKeywords = useMemo(() => {
+    const scopedProjects = kind
+      ? projects.filter((project) => project.category === kind)
+      : projects;
+    const visibleKeys = new Set(
+      getPortfolioKeywords(scopedProjects)
+        .filter((keyword) => keyword.count >= 2)
+        .map((keyword) => keyword.key)
+    );
+    return keywords.filter(
+      (keyword) => visibleKeys.has(keyword.key) || keyword.key === activeKey
+    );
+  }, [keywords, projects, kind, activeKey]);
   const hasCollectionWorks = !kind || projects.some((project) => project.category === kind);
 
   const handleSelectKeyword = (keyword: Keyword | null) => {
@@ -271,7 +291,7 @@ const Collection = ({ kind }: CollectionProps) => {
 
           {showKeywordTabs && (
             <KeywordTabs
-              keywords={keywords}
+              keywords={visibleKeywords}
               activeKey={activeKey}
               onSelect={handleSelectKeyword}
             />
